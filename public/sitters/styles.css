@@ -350,6 +350,4 @@ button,input,select{font:inherit}
   .scene{filter:drop-shadow(0 calc(14*var(--u)) calc(22*var(--u)) rgba(30,45,20,.18))}
   /* content sits a little further in, inside the island's rounded sides */
   .hero-in{left:calc(130*var(--u));top:calc(120*var(--u));width:calc(1470*var(--u))}
-  /* the corgi's cropped side follows the island's right edge (until a full-body dog replaces it) */
-  .scene-dog{-webkit-mask:url(assets/island-dog.svg) 0 0/100% 100% no-repeat;mask:url(assets/island-dog.svg) 0 0/100% 100% no-repeat;border-radius:0}
 }
