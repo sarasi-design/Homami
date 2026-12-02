@@ -114,8 +114,13 @@ button,input,select{font:inherit}
 .band.b2{--bh:127;background-image:var(--band-2)}
 
 /* ---------- CTA strip ---------- */
+/* sticky at the bottom of the window: slides up once the hero button has scrolled out of view */
 .strip{background:var(--dark-grey);color:#fff;min-height:calc(100*var(--u));display:flex;align-items:center;justify-content:space-between;
-  gap:16px;padding:12px calc(32*var(--u))}
+  gap:16px;padding:12px max(calc(32*var(--u)),calc((100vw - 100cqw) / 2 + 32*var(--u)));
+  position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(105%);visibility:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),visibility 0s .35s;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.strip.show{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+
 .strip b{display:block;font-weight:600;font-size:max(16px,calc(24*var(--u)))}
 .strip span{font-size:max(12px,calc(14*var(--u)))}
 .strip .btn{height:max(44px,calc(56*var(--u)));padding:0 calc(32*var(--u));font-size:max(15px,calc(24*var(--u)))}
@@ -292,9 +297,9 @@ button,input,select{font:inherit}
 .scene-dog{border-bottom-right-radius:3.52% 5.33%}
 @media (min-width:1441px){
   .page>.step:not(.s1){background:var(--bg,#fff);box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax)}
-  .page>.step[aria-labelledby=s4]>.media img{-webkit-mask:linear-gradient(90deg,transparent,#000 7%);mask:linear-gradient(90deg,transparent,#000 7%)}
+  /* the pink bed bleeds off the left edge of the window, as in Figma */
+  .page>.step[aria-labelledby=s4]>.media{translate:calc((100cqw - 100vw) / 2) 0}
   .page>.band{margin-inline:calc(50% - 50vw)}
-  .page>.strip{box-shadow:0 0 0 100vmax var(--dark-grey);clip-path:inset(0 -100vmax)}
   .page>.stage{overflow:visible;clip-path:inset(0 -100vmax);isolation:isolate;background:none}
   .page>.stage::before{inset:0 calc(50% - 50vw)}
   .page>.stage::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
@@ -304,3 +309,37 @@ button,input,select{font:inherit}
 .hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
 .hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
 .hero>.vid-toggle:hover{opacity:1}
+
+/* ---------- sign-up panel (opens from every "Become a founding sitter" button) ---------- */
+.panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;
+  overflow-y:auto;overscroll-behavior:contain;background-color:var(--dark-grey);
+  background-image:linear-gradient(rgba(38,38,37,.7),rgba(38,38,37,.7)),var(--pattern);
+  background-size:auto,calc(1728*var(--u)) auto;background-position:0 0,calc((100vw - 100cqw) / 2) calc(-97*var(--u));
+  background-repeat:no-repeat,repeat;background-attachment:local,local}
+.panel::backdrop{background:rgba(20,20,18,.45)}
+.panel .stage{background:none;max-width:100cqw;margin-inline:auto;min-height:max(100%,calc(986*var(--u)));overflow:visible}
+.panel .stage::before{display:none}
+.panel-close{position:fixed;top:max(16px,calc(28*var(--u)));right:max(16px,calc(28*var(--u)));z-index:5;width:48px;height:48px;border-radius:50%;
+  border:0;background:#fff;color:var(--dark-sage);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.panel-close svg{width:22px;height:22px}
+.panel-close:focus-visible{outline:3px solid var(--ring-on-dark);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .panel[open]{animation:panel-up .5s cubic-bezier(.2,.7,.3,1)}
+  .panel[open]::backdrop{animation:fade-in .5s ease}
+  .panel.closing{animation:panel-down .32s cubic-bezier(.5,0,.75,0) forwards}
+  .panel.closing::backdrop{animation:fade-in .32s ease reverse forwards}
+  @keyframes panel-up{from{transform:translateY(100%)}}
+  @keyframes panel-down{to{transform:translateY(100%)}}
+  @keyframes fade-in{from{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.strip,.strip.show{transition:none}}
+@media (max-width:1023px){
+  .panel{background-size:auto,1150px auto;background-position:0 0,left top}
+  .panel .stage{min-height:100%;padding-top:72px}
+}
+@media (max-width:699px){
+  .strip{padding:12px 16px;flex-wrap:nowrap}
+  .strip span{display:none}
+  .strip b{font-size:15px}
+  .strip .btn{height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
+}

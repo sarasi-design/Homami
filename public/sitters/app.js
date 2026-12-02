@@ -13,9 +13,9 @@
 const MEDIA = {
   hero: {
     // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
-    // wind gust on the trees, made from the still (assets/video/hero-bg.mp4 is the earlier park video with dogs)
+    // a small flock of birds crosses the still park (only the birds move; starts and ends on the still)
     // video plays only with the desktop layout (1024px and up); smaller screens keep the still
-    dog: { img: 'assets/hero-bg.webp', alt: '', video: 'assets/video/hero-wind.mp4', videoMinWidth: 1024, replayEvery: 6 }
+    dog: { img: 'assets/hero-bg.webp', alt: '', video: 'assets/video/hero-birds.mp4', videoMinWidth: 1024, replayEvery: 10 }
   },
   'hero-dog': {
     // cut-out animal lying on the wave, in front of the garden and behind the phone
@@ -299,5 +299,60 @@ const MEDIA = {
     } else {
       $('#badge').textContent = 'Founding sitter · ' + province;
     }
+  }
+
+  // ---------- sign-up panel ----------
+  const panel = $('#join-panel');
+  const strip = $('.strip');
+  const syncStripHeight = () => { if (strip) document.documentElement.style.setProperty('--strip-h', strip.offsetHeight + 'px'); };
+  let heroCtaGone = false, formInView = false;
+  const updateStrip = () => {
+    if (!strip) return;
+    const show = heroCtaGone && !formInView && !(panel && panel.open);
+    strip.classList.toggle('show', show);
+    strip.inert = !show;
+  };
+  if (panel) {
+    const card = $('#signup'), home = $('#join'), panelStage = $('.stage', panel);
+    const openPanel = () => {
+      if (panel.open) return;
+      panel.classList.remove('closing');
+      panelStage.appendChild(card);          // one form: it moves into the panel and back
+      panel.showModal();
+      panel.scrollTop = 0;
+      updateStrip();
+    };
+    const closePanel = () => {
+      if (!panel.open || panel.classList.contains('closing')) return;
+      const done = () => { panel.classList.remove('closing'); panel.close(); };
+      if (!motionOK()) return done();
+      panel.classList.add('closing');
+      panel.addEventListener('animationend', done, { once: true });
+      setTimeout(() => { if (panel.open && panel.classList.contains('closing')) done(); }, 500);
+    };
+    panel.addEventListener('close', () => { home.appendChild(card); updateStrip(); });
+    panel.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });   // Esc
+    $('.panel-close', panel).addEventListener('click', closePanel);
+    // every "Become a founding sitter" link opens the panel instead of jumping down the page
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href="#join"]');
+      if (!a || a.dataset.toast || panel.contains(a)) return;
+      e.preventDefault();
+      openPanel();
+    });
+    if (location.hash === '#join') { history.replaceState(null, '', location.pathname + location.search); openPanel(); }
+  }
+  // the bottom bar slides up once the hero button has scrolled out of view
+  const heroCta = $('.hero .cta-row .btn');
+  if (strip && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+      heroCtaGone = !en.isIntersecting && en.boundingClientRect.top < 0;
+      updateStrip();
+    }).observe(heroCta);
+    // ...and slides away again once the form at the bottom of the page comes into view
+    const formSection = $('#join');
+    if (formSection) new IntersectionObserver(([en]) => { formInView = en.isIntersecting; updateStrip(); }).observe(formSection);
+    syncStripHeight();
+    window.addEventListener('resize', syncStripHeight);
   }
 }
