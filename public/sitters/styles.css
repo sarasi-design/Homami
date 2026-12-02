@@ -343,3 +343,11 @@ button,input,select{font:inherit}
   .strip b{font-size:15px}
   .strip .btn{height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
 }
+
+/* Desktop hero: the park is an island of lawn floating on the page (assets/island.svg); smaller screens keep the wave */
+@media (min-width:1024px){
+  .scene-bg{-webkit-mask-image:url(assets/island.svg);mask-image:url(assets/island.svg)}
+  .scene{filter:drop-shadow(0 calc(14*var(--u)) calc(22*var(--u)) rgba(30,45,20,.18))}
+  /* the corgi's cropped side follows the island's right edge (until a full-body dog replaces it) */
+  .scene-dog{-webkit-mask:url(assets/island-dog.svg) 0 0/100% 100% no-repeat;mask:url(assets/island-dog.svg) 0 0/100% 100% no-repeat;border-radius:0}
+}
