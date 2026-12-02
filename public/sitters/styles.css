@@ -35,7 +35,7 @@ body{margin:0;background:#fff;color:var(--dark-grey);font:16px/1.4 var(--sans);o
 img,video{display:block;max-width:100%}
 picture{display:contents}
 button,input,select{font:inherit}
-.page{max-width:1440px;margin:0 auto;container-type:inline-size;position:relative}
+.page{max-width:1280px;margin:0 auto;container-type:inline-size;position:relative}
 .page>*{--u:calc(100cqw / 1728);--cu:max(var(--u),0.8px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
@@ -71,7 +71,7 @@ button,input,select{font:inherit}
 .scene-ext{display:none}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .scene-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.25) 14%,rgba(15,22,10,0) 30%),linear-gradient(90deg,rgba(15,22,10,.55) 0%,rgba(15,22,10,.4) 30%,rgba(15,22,10,.12) 55%,rgba(15,22,10,0) 70%)}
-.scene-dog{position:absolute;left:calc(910/1728*100%);top:calc(400/1038*100%);width:calc(818/1728*100%);height:auto}
+.scene-dog{position:absolute;left:calc(906/1728*100%);top:calc(396/1038*100%);width:calc(1047/1728*100%);height:auto}
 .hero-in{z-index:1}
 .hero-in{position:absolute;left:calc(76*var(--u));top:calc(71*var(--u));width:calc(1566*var(--u));
   display:flex;flex-direction:column;gap:calc(60*var(--u))}
@@ -291,11 +291,10 @@ button,input,select{font:inherit}
 .scene-bg video{opacity:0;transition:opacity .9s ease}.scene-bg.playing video{opacity:1}.scene-bg.playing img{visibility:visible}
 .page>.s1>.copy,.page>.s1>.media{animation:none}
 
-/* The design is laid out on a 1728 grid and drawn at most 1440px wide. On wider screens the hero stays
+/* The design is laid out on a 1728 grid and drawn at most 1280px wide. On wider screens the hero stays
    a fixed card (rounded bottom corners come from assets/wave.svg), while section colours, dog bands,
    the dark strip and the form background run to the edges of the window. */
-.scene-dog{border-bottom-right-radius:3.52% 5.33%}
-@media (min-width:1441px){
+@media (min-width:1281px){
   .page>.step:not(.s1){background:var(--bg,#fff);box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax)}
   /* the pink bed bleeds off the left edge of the window, as in Figma */
   .page>.step[aria-labelledby=s4]>.media{translate:calc((100cqw - 100vw) / 2) 0}
@@ -353,5 +352,5 @@ button,input,select{font:inherit}
   /* the video is a flat rectangle: cut it to the island's own outline */
   .scene-bg video{-webkit-mask:url(assets/hero-island.webp) 0 0/100% 100% no-repeat;mask:url(assets/hero-island.webp) 0 0/100% 100% no-repeat}
   .scene-bg::after{display:none}
-  .scene-dog{left:calc(1461/3088*100%);top:calc(388/910*100%);width:calc(818/3088*100%)}
+  .scene-dog{left:calc(1457/3088*100%);top:calc(384/910*100%);width:calc(1047/3088*100%)}
 }
