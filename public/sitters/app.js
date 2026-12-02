@@ -1,0 +1,278 @@
+/* =========================================================================
+   MEDIA — the only place to change section visuals.
+   For each slot and each pet:
+     img    still image (also the poster while a video loads)        required
+     stack  image used under 1024px, if it needs a different crop     optional
+     video  looping .mp4 (muted, no sound needed)                     optional
+     alt    description (leave '' for decorative images)
+   A cat entry can be left out: that slot keeps the dog version.
+   Cat mode switches on by itself as soon as at least one cat entry exists.
+   ========================================================================= */
+const MEDIA = {
+  hero: {
+    // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
+    dog: { img: 'assets/hero-bg.webp', alt: '' /*, video: 'assets/video/hero-bg.mp4' */ }
+  },
+  'hero-dog': {
+    // cut-out animal lying on the wave, in front of the garden and behind the phone
+    dog: { img: 'assets/hero-dog.webp', alt: '' }
+  },
+  s1: {
+    dog: { img: 'assets/s-01.webp', alt: "The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." }
+  },
+  s2: {
+    dog: { img: 'assets/s-02.webp', alt: 'The invite screen with a personal link to copy or share, next to a pastel rope toy.' }
+  },
+  s3: {
+    dog: { img: 'assets/s-03.webp', alt: 'The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy.' }
+  },
+  s4: {
+    dog: { img: 'assets/s-04.webp', alt: 'A recommendation card for Daniel, recommended by Anna, Francesca and 3 others, on a pink dog bed with a toy bone.' }
+  },
+  founding: {
+    dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
+  },
+  'stage-dog': {
+    dog: { img: 'assets/corgi-portrait.webp', alt: '' }
+  }
+};
+
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const motionOK = () => !motionQuery.matches && !saveData;
+
+  // ---------- toast ----------
+  const toastEl = $('#toast');
+  let toastTimer;
+  const toast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  };
+  $$('[data-toast]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); toast(el.dataset.toast); }));
+
+  // ---------- storage (may be unavailable) ----------
+  const tryGet = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
+  const trySet = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
+  const local = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const session = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
+
+  // ---------- media slots: image, or video over its poster ----------
+  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg>';
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, { threshold: 0.15 }) : null;
+
+  const setVideo = (slot, src) => {
+    let v = $('video', slot), btn = $('.vid-toggle', slot);
+    if (!src || !motionOK()) {
+      if (v) { io && io.unobserve(v); v.remove(); }
+      if (btn) btn.remove();
+      slot.classList.remove('playing');
+      return;
+    }
+    if (v && v.getAttribute('src') === src) return;
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', () => slot.classList.add('playing'));
+      v.addEventListener('error', () => { slot.classList.remove('playing'); v.remove(); btn && btn.remove(); });
+      slot.appendChild(v);
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
+      btn.addEventListener('click', () => {
+        if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); btn.innerHTML = PAUSE; btn.setAttribute('aria-label', 'Pause animation'); }
+        else { v.dataset.userPaused = '1'; v.pause(); btn.innerHTML = PLAY; btn.setAttribute('aria-label', 'Play animation'); }
+      });
+      slot.appendChild(btn);
+      io && io.observe(v);
+    }
+    const img = $('img', slot);
+    if (img && img.naturalWidth) v.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight);
+    else if (img) img.addEventListener('load', () => v.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight), { once: true });
+    v.poster = img ? (img.currentSrc || img.src) : '';
+    v.src = src;
+  };
+
+  const renderSlot = (slot, pet) => {
+    const entry = MEDIA[slot.dataset.media];
+    if (!entry) return;
+    const m = entry[pet] || entry.dog;
+    const img = slot.tagName === 'IMG' ? slot : $('img', slot);
+    const source = slot.tagName === 'IMG' ? null : $('source', slot);
+    if (img && img.getAttribute('src') !== m.img) img.src = m.img;
+    if (img) img.alt = m.alt || '';
+    if (source) source.srcset = m.stack || m.img;
+    if (slot.tagName !== 'IMG') setVideo(slot, m.video);
+  };
+
+  const catReady = Object.values(MEDIA).some(e => e.cat);
+  const applyPet = (pet) => {
+    if (pet === 'cat' && !catReady) pet = 'dog';
+    document.documentElement.dataset.pet = pet;
+    $$('[data-media]').forEach(s => renderSlot(s, pet));
+    $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
+  };
+  applyPet(document.documentElement.dataset.pet || 'dog');
+
+  $$('.mode button').forEach(b => b.addEventListener('click', () => {
+    const pet = b.dataset.mode;
+    if (pet === 'cat' && !catReady) {
+      b.setAttribute('aria-pressed', 'true');
+      $$('.mode button').forEach(x => { if (x !== b) x.setAttribute('aria-pressed', 'false'); });
+      toast('Cat mode is coming soon. Dogs for now!');
+      setTimeout(() => applyPet('dog'), 1400);
+      return;
+    }
+    trySet(local, 'hm-pet', pet);
+    applyPet(pet);
+  }));
+  $$('.lang button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lang === 'es') toast('Español is coming soon.');
+  }));
+
+  // ---------- dog bands that slide with the scroll ----------
+  const bands = $$('.band');
+  let ticking = false;
+  const updateBands = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const small = window.innerWidth < 700;
+    bands.forEach(el => {
+      if (!motionOK()) { el.style.backgroundPositionX = '0px'; return; }
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const cs = getComputedStyle(el);
+      const tw = parseFloat(cs.getPropertyValue('--tw')) || 1104;
+      const bh = parseFloat(cs.getPropertyValue('--bh')) || el.clientHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const tile = el.clientHeight * (tw / bh);
+      const square = tile / 6;                       // one square of the pattern
+      const travel = square * (small ? 0.5 : 1);     // subtle: about one square in total
+      const dir = Number(el.dataset.dir) || 1;
+      el.style.backgroundPositionX = ((p - 0.5) * travel * dir).toFixed(1) + 'px';
+    });
+  };
+  if (bands.length) {
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBands); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateBands();
+  }
+  const onMotionChange = () => { updateBands(); applyPet(document.documentElement.dataset.pet || 'dog'); };
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+
+  // ---------- sign-up form ----------
+  const form = $('#signup');
+  if (form) {
+    const provinces = ['A Coruña','Álava','Albacete','Alicante','Almería','Asturias','Ávila','Badajoz','Baleares','Barcelona','Bizkaia','Burgos','Cáceres','Cádiz','Cantabria','Castellón','Ceuta','Ciudad Real','Córdoba','Cuenca','Gipuzkoa','Girona','Granada','Guadalajara','Huelva','Huesca','Jaén','La Rioja','Las Palmas','León','Lleida','Lugo','Madrid','Málaga','Melilla','Murcia','Navarra','Ourense','Palencia','Pontevedra','Salamanca','Santa Cruz de Tenerife','Segovia','Sevilla','Soria','Tarragona','Teruel','Toledo','Valencia','Valladolid','Zamora','Zaragoza'];
+    const sel = $('#province');
+    provinces.sort((a, b) => a.localeCompare(b, 'es')).forEach(p => {
+      const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o);
+    });
+
+    const TAKEN_EMAIL = 'sara@example.com';           // demo: shows the "already registered" state
+    const FULL_PROVINCE = 'Barcelona';                 // demo: shows "founding spots taken"
+
+    const rules = {
+      first: v => v.trim() ? '' : 'Add your first name.',
+      last: v => v.trim() ? '' : 'Add your last name.',
+      email: v => {
+        if (!v.trim()) return 'Add your email address.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Enter a valid email address.';
+        if (v.trim().toLowerCase() === TAKEN_EMAIL) return 'taken';
+        return '';
+      },
+      province: v => v ? '' : 'Choose your province.',
+      password: v => v.length >= 8 ? '' : 'Use at least 8 characters.'
+    };
+    const touched = new Set();
+    const inputOf = name => form.querySelector(`[data-f="${name}"] input, [data-f="${name}"] select`);
+
+    const show = (name) => {
+      const field = form.querySelector(`[data-f="${name}"]`);
+      const input = inputOf(name);
+      const msg = rules[name](input.value);
+      const err = field.querySelector('.err');
+      const hint = field.querySelector('.hint');
+      field.classList.toggle('bad', !!msg);
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      const ids = [hint && !msg ? hint.id : null, msg ? err.id : null].filter(Boolean);
+      if (ids.length) input.setAttribute('aria-describedby', ids.join(' ')); else input.removeAttribute('aria-describedby');
+      if (msg === 'taken') {
+        err.textContent = 'You already have an account with this email. ';
+        const a = document.createElement('a'); a.href = '#join'; a.textContent = 'Sign in';
+        a.addEventListener('click', e => { e.preventDefault(); toast('Sign in is part of the app, not this prototype.'); });
+        err.appendChild(a);
+      } else if (msg) err.textContent = msg;
+      return !msg;
+    };
+
+    Object.keys(rules).forEach(name => {
+      const input = inputOf(name);
+      input.addEventListener('blur', () => { if (input.value) touched.add(name); if (touched.has(name)) show(name); });
+      input.addEventListener('input', () => { if (touched.has(name)) show(name); });
+      input.addEventListener('change', () => { touched.add(name); show(name); });
+    });
+
+    const eye = $('.eye', form), pw = $('#password');
+    eye.addEventListener('click', () => {
+      const on = pw.type === 'password';
+      pw.type = on ? 'text' : 'password';
+      eye.setAttribute('aria-pressed', String(on));
+      eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
+      eye.querySelector('img').style.opacity = on ? '.45' : '1';
+    });
+
+    const terms = $('#terms'), termsRow = $('#terms-row');
+    const showTerms = () => {
+      const bad = !terms.checked;
+      termsRow.classList.toggle('bad', bad);
+      terms.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) terms.setAttribute('aria-describedby', 'terms-err'); else terms.removeAttribute('aria-describedby');
+      return !bad;
+    };
+    terms.addEventListener('change', () => { if (termsRow.classList.contains('bad')) showTerms(); });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let firstBad = null;
+      Object.keys(rules).forEach(name => {
+        touched.add(name);
+        if (!show(name) && !firstBad) firstBad = inputOf(name);
+      });
+      if (!showTerms() && !firstBad) firstBad = terms;
+      if (firstBad) { firstBad.focus(); return; }
+      trySet(session, 'hm-email', $('#email').value.trim());
+      trySet(session, 'hm-province', sel.value);
+      trySet(session, 'hm-full', sel.value === FULL_PROVINCE ? '1' : '0');
+      window.location.href = 'confirm.html';
+    });
+  }
+
+  // ---------- confirmation page ----------
+  const done = $('#done');
+  if (done) {
+    const province = tryGet(session, 'hm-province') || 'Málaga';
+    const email = tryGet(session, 'hm-email');
+    const full = tryGet(session, 'hm-full') === '1';
+    if (email) $('#sent').textContent = 'We sent a link to ' + email + '.';
+    if (full) {
+      $('#badge').remove();
+      $('#intro').textContent = `The 50 founding spots in ${province} are already taken, but your account is ready. Bring your clients and let their recommendations bring you new ones.`;
+    } else {
+      $('#badge').textContent = 'Founding sitter · ' + province;
+    }
+  }
+}

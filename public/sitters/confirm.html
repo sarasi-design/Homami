@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in · Homami</title>
+<meta name="description" content="Your Homami founding sitter account is ready.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22450f">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/merriweather-latin-700-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="pet.js"></script>
+<script src="confirm-guard.js"></script>
+</head>
+<body>
+<main class="page">
+  <section class="stage top-band on-dark" aria-labelledby="done-title">
+    <div class="stage-left">
+      <div class="lockup">
+        <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
+        <span class="tag">Home of the best pet sitters</span>
+      </div>
+      <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701">
+    </div>
+
+    <div class="card" id="done">
+      <span class="badge" id="badge">Founding sitter</span>
+      <h1 id="done-title">You’re in!</h1>
+      <p class="intro" id="intro">Your clients come with you, commission-free. Their recommendations bring you new ones.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><span class="t"><b>Confirm your email</b><span class="d" id="sent">We sent a link to your inbox.</span></span><span class="tagr">Check your inbox</span></li>
+        <li><span class="n">2</span><span class="t"><b>Set up your sitter profile</b><span class="d">What you offer, where, your prices. 5 minutes.</span></span></li>
+      </ol>
+      <div class="actions">
+        <button class="btn" type="button" data-toast="The app opens here. This page is a prototype.">Set up my profile</button>
+        <button class="linkbtn" type="button" data-toast="Email sent again.">Resend email</button>
+      </div>
+      <p class="small" style="text-align:left"><a href="index.html" style="color:inherit">Back to the landing page</a></p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
