@@ -103,7 +103,7 @@
 
   <div class="band b2" data-dir="1" aria-hidden="true"></div>
 
-  <div class="strip on-dark">
+  <div class="strip on-dark" inert>
     <div><b>0% commission. Forever.</b><span>Founding membership is limited to 50 sitters in your province.</span></div>
     <a class="btn light" href="#join">Become a founding sitter</a>
   </div>
@@ -174,6 +174,20 @@
       </div>
     </form>
   </section>
+
+  <!-- Sign-up panel: the buttons open it; the form above moves in while it's open -->
+  <dialog class="panel" id="join-panel" aria-labelledby="join-title">
+    <button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="stage on-dark">
+      <div class="stage-left">
+        <div class="lockup">
+          <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
+          <span class="tag">Home of the best pet sitters</span>
+        </div>
+        <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701" loading="lazy">
+      </div>
+    </div>
+  </dialog>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>

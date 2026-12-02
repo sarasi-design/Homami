@@ -300,4 +300,59 @@ const MEDIA = {
       $('#badge').textContent = 'Founding sitter · ' + province;
     }
   }
+
+  // ---------- sign-up panel ----------
+  const panel = $('#join-panel');
+  const strip = $('.strip');
+  const syncStripHeight = () => { if (strip) document.documentElement.style.setProperty('--strip-h', strip.offsetHeight + 'px'); };
+  let heroCtaGone = false, formInView = false;
+  const updateStrip = () => {
+    if (!strip) return;
+    const show = heroCtaGone && !formInView && !(panel && panel.open);
+    strip.classList.toggle('show', show);
+    strip.inert = !show;
+  };
+  if (panel) {
+    const card = $('#signup'), home = $('#join'), panelStage = $('.stage', panel);
+    const openPanel = () => {
+      if (panel.open) return;
+      panel.classList.remove('closing');
+      panelStage.appendChild(card);          // one form: it moves into the panel and back
+      panel.showModal();
+      panel.scrollTop = 0;
+      updateStrip();
+    };
+    const closePanel = () => {
+      if (!panel.open || panel.classList.contains('closing')) return;
+      const done = () => { panel.classList.remove('closing'); panel.close(); };
+      if (!motionOK()) return done();
+      panel.classList.add('closing');
+      panel.addEventListener('animationend', done, { once: true });
+      setTimeout(() => { if (panel.open && panel.classList.contains('closing')) done(); }, 500);
+    };
+    panel.addEventListener('close', () => { home.appendChild(card); updateStrip(); });
+    panel.addEventListener('cancel', e => { e.preventDefault(); closePanel(); });   // Esc
+    $('.panel-close', panel).addEventListener('click', closePanel);
+    // every "Become a founding sitter" link opens the panel instead of jumping down the page
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href="#join"]');
+      if (!a || a.dataset.toast || panel.contains(a)) return;
+      e.preventDefault();
+      openPanel();
+    });
+    if (location.hash === '#join') { history.replaceState(null, '', location.pathname + location.search); openPanel(); }
+  }
+  // the bottom bar slides up once the hero button has scrolled out of view
+  const heroCta = $('.hero .cta-row .btn');
+  if (strip && heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+      heroCtaGone = !en.isIntersecting && en.boundingClientRect.top < 0;
+      updateStrip();
+    }).observe(heroCta);
+    // ...and slides away again once the form at the bottom of the page comes into view
+    const formSection = $('#join');
+    if (formSection) new IntersectionObserver(([en]) => { formInView = en.isIntersecting; updateStrip(); }).observe(formSection);
+    syncStripHeight();
+    window.addEventListener('resize', syncStripHeight);
+  }
 }
