@@ -3,7 +3,10 @@
   "buildCommand": "npm run build && npm run build-storybook -- --quiet -o dist/storybook",
   "outputDirectory": "dist",
   "framework": null,
-  "redirects": [{ "source": "/storybook", "destination": "/storybook/", "permanent": false }],
+  "redirects": [
+    { "source": "/storybook", "destination": "/storybook/", "permanent": false },
+    { "source": "/sitters", "destination": "/sitters/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
