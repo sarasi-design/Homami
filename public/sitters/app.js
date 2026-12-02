@@ -4,6 +4,8 @@
      img    still image (also the poster while a video loads)        required
      stack  image used under 1024px, if it needs a different crop     optional
      video  looping .mp4 (muted, no sound needed)                     optional
+     replayEvery  seconds to rest on the last frame between plays     optional
+     videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
    A cat entry can be left out: that slot keeps the dog version.
    Cat mode switches on by itself as soon as at least one cat entry exists.
@@ -11,7 +13,9 @@
 const MEDIA = {
   hero: {
     // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
-    dog: { img: 'assets/hero-bg.webp', alt: '' /*, video: 'assets/video/hero-bg.mp4' */ }
+    // wind gust on the trees, made from the still (assets/video/hero-bg.mp4 is the earlier park video with dogs)
+    // video plays only with the desktop layout (1024px and up); smaller screens keep the still
+    dog: { img: 'assets/hero-bg.webp', alt: '', video: 'assets/video/hero-wind.mp4', videoMinWidth: 1024, replayEvery: 6 }
   },
   'hero-dog': {
     // cut-out animal lying on the wave, in front of the garden and behind the phone
@@ -68,13 +72,15 @@ const MEDIA = {
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(en => {
       const v = en.target;
-      if (en.isIntersecting && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
+      v._visible = en.isIntersecting;
+      // while a video is resting between plays (see replayEvery) it stays on its last frame
+      if (en.isIntersecting && !v.dataset.userPaused && !v.dataset.resting && motionOK()) v.play().catch(() => {});
       else v.pause();
     });
   }, { threshold: 0.15 }) : null;
 
-  const setVideo = (slot, src) => {
-    let v = $('video', slot), btn = $('.vid-toggle', slot);
+  const setVideo = (slot, src, replayEvery) => {
+    let v = $('video', slot), btn = $('.vid-toggle', slot) || (slot.closest('[aria-hidden="true"]') && $('.hero > .vid-toggle'));
     if (!src || !motionOK()) {
       if (v) { io && io.unobserve(v); v.remove(); }
       if (btn) btn.remove();
@@ -84,18 +90,34 @@ const MEDIA = {
     if (v && v.getAttribute('src') === src) return;
     if (!v) {
       v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.muted = true; v.loop = !replayEvery; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.addEventListener('playing', () => slot.classList.add('playing'));
+      if (replayEvery) {
+        // play once, rest on the last frame, then play again after `replayEvery` seconds
+        v.addEventListener('ended', () => {
+          v.dataset.resting = '1';
+          clearTimeout(v._rest);
+          v._rest = setTimeout(() => {
+            delete v.dataset.resting;
+            v.currentTime = 0;
+            if (v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
+          }, replayEvery * 1000);
+        });
+      }
       v.addEventListener('error', () => { slot.classList.remove('playing'); v.remove(); btn && btn.remove(); });
       slot.appendChild(v);
       btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
       btn.addEventListener('click', () => {
-        if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); btn.innerHTML = PAUSE; btn.setAttribute('aria-label', 'Pause animation'); }
-        else { v.dataset.userPaused = '1'; v.pause(); btn.innerHTML = PLAY; btn.setAttribute('aria-label', 'Play animation'); }
+        if (v.dataset.userPaused) {
+          delete v.dataset.userPaused;
+          if (!v.dataset.resting) v.play().catch(() => {});
+          btn.innerHTML = PAUSE; btn.setAttribute('aria-label', 'Pause animation');
+        } else { v.dataset.userPaused = '1'; v.pause(); btn.innerHTML = PLAY; btn.setAttribute('aria-label', 'Play animation'); }
       });
-      slot.appendChild(btn);
+      // the hero scene is aria-hidden, so its button lives on the hero itself
+      (slot.closest('[aria-hidden="true"]') ? slot.closest('.hero') || slot : slot).appendChild(btn);
       io && io.observe(v);
     }
     const img = $('img', slot);
@@ -114,7 +136,8 @@ const MEDIA = {
     if (img && img.getAttribute('src') !== m.img) img.src = m.img;
     if (img) img.alt = m.alt || '';
     if (source) source.srcset = m.stack || m.img;
-    if (slot.tagName !== 'IMG') setVideo(slot, m.video);
+    const wideEnough = !m.videoMinWidth || window.matchMedia(`(min-width:${m.videoMinWidth}px)`).matches;
+    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough ? m.video : null, m.replayEvery);
   };
 
   const catReady = Object.values(MEDIA).some(e => e.cat);
@@ -172,6 +195,8 @@ const MEDIA = {
   }
   const onMotionChange = () => { updateBands(); applyPet(document.documentElement.dataset.pet || 'dog'); };
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
+  const wideQuery = window.matchMedia('(min-width:1024px)');
+  if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
 
   // ---------- sign-up form ----------
   const form = $('#signup');
