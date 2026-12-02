@@ -35,7 +35,7 @@ body{margin:0;background:#fff;color:var(--dark-grey);font:16px/1.4 var(--sans);o
 img,video{display:block;max-width:100%}
 picture{display:contents}
 button,input,select{font:inherit}
-.page{max-width:1440px;margin:0 auto;container-type:inline-size;position:relative}
+.page{max-width:1280px;margin:0 auto;container-type:inline-size;position:relative}
 .page>*{--u:calc(100cqw / 1728);--cu:max(var(--u),0.8px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
@@ -291,10 +291,10 @@ button,input,select{font:inherit}
 .scene-bg video{opacity:0;transition:opacity .9s ease}.scene-bg.playing video{opacity:1}.scene-bg.playing img{visibility:visible}
 .page>.s1>.copy,.page>.s1>.media{animation:none}
 
-/* The design is laid out on a 1728 grid and drawn at most 1440px wide. On wider screens the hero stays
+/* The design is laid out on a 1728 grid and drawn at most 1280px wide. On wider screens the hero stays
    a fixed card (rounded bottom corners come from assets/wave.svg), while section colours, dog bands,
    the dark strip and the form background run to the edges of the window. */
-@media (min-width:1441px){
+@media (min-width:1281px){
   .page>.step:not(.s1){background:var(--bg,#fff);box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax)}
   /* the pink bed bleeds off the left edge of the window, as in Figma */
   .page>.step[aria-labelledby=s4]>.media{translate:calc((100cqw - 100vw) / 2) 0}
