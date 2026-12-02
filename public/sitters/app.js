@@ -13,9 +13,9 @@
 const MEDIA = {
   hero: {
     // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
-    // wind gust on the trees, made from the still (assets/video/hero-bg.mp4 is the earlier park video with dogs)
+    // a small flock of birds crosses the still park (only the birds move; starts and ends on the still)
     // video plays only with the desktop layout (1024px and up); smaller screens keep the still
-    dog: { img: 'assets/hero-bg.webp', alt: '', video: 'assets/video/hero-wind.mp4', videoMinWidth: 1024, replayEvery: 6 }
+    dog: { img: 'assets/hero-bg.webp', alt: '', video: 'assets/video/hero-birds.mp4', videoMinWidth: 1024, replayEvery: 10 }
   },
   'hero-dog': {
     // cut-out animal lying on the wave, in front of the garden and behind the phone
