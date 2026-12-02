@@ -35,7 +35,7 @@ body{margin:0;background:#fff;color:var(--dark-grey);font:16px/1.4 var(--sans);o
 img,video{display:block;max-width:100%}
 picture{display:contents}
 button,input,select{font:inherit}
-.page{max-width:1728px;margin:0 auto;container-type:inline-size;position:relative}
+.page{max-width:1440px;margin:0 auto;container-type:inline-size;position:relative}
 .page>*{--u:calc(100cqw / 1728);--cu:max(var(--u),0.8px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ring);outline-offset:3px}
@@ -267,4 +267,40 @@ button,input,select{font:inherit}
   .tools .lang{display:none}
   .steps li{flex-wrap:wrap}.steps .tagr{flex-basis:100%;padding-left:60px}
 }
+/* Steps: as each section scrolls in, the text slides in from its outer side and the app image from the other, meeting in the middle.
+   Decorative only: browsers without scroll-driven animations (or with reduced motion on) just show everything in place. */
+@media (prefers-reduced-motion:no-preference){
+  @supports ((animation-timeline:view()) and (animation-range:entry)){
+    @keyframes slide-in-x{from{translate:var(--from) 0;opacity:0}}
+    .step{view-timeline:--step}
+    .step:not(.s1){background:var(--bg,#fff)}
+    .step>.copy,.step>.media{--d:min(12vw,160px);--from:var(--d);animation:slide-in-x auto cubic-bezier(.2,.7,.3,1) both;animation-timeline:--step;animation-range:entry 5% cover 45%}
+    .step>.copy{--from:calc(-1 * var(--d))}
+    .step.left>.copy{--from:var(--d)}
+    .step.left>.media{--from:calc(-1 * var(--d))}
+  }
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero>.vid-toggle{right:calc(56*var(--u));bottom:auto;top:calc(190*var(--u))}
+.hero-in{pointer-events:none}.hero-in :is(a,button,h1,p,label,input){pointer-events:auto}
+.scene-bg video{opacity:0;transition:opacity .9s ease}.scene-bg.playing video{opacity:1}.scene-bg.playing img{visibility:visible}
+.page>.s1>.copy,.page>.s1>.media{animation:none}
+
+/* The design is laid out on a 1728 grid and drawn at most 1440px wide. On wider screens the hero stays
+   a fixed card (rounded bottom corners come from assets/wave.svg), while section colours, dog bands,
+   the dark strip and the form background run to the edges of the window. */
+.scene-dog{border-bottom-right-radius:3.52% 5.33%}
+@media (min-width:1441px){
+  .page>.step:not(.s1){background:var(--bg,#fff);box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax)}
+  .page>.step[aria-labelledby=s4]>.media img{-webkit-mask:linear-gradient(90deg,transparent,#000 7%);mask:linear-gradient(90deg,transparent,#000 7%)}
+  .page>.band{margin-inline:calc(50% - 50vw)}
+  .page>.strip{box-shadow:0 0 0 100vmax var(--dark-grey);clip-path:inset(0 -100vmax)}
+  .page>.stage{overflow:visible;clip-path:inset(0 -100vmax);isolation:isolate;background:none}
+  .page>.stage::before{inset:0 calc(50% - 50vw)}
+  .page>.stage::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+    background:var(--pattern) calc((100vw - 100cqw) / 2) calc(-97 * var(--u)) / calc(1728*var(--u)) auto repeat}
+}
+/* hero pause button: out of sight until the pointer is over the hero, it gets keyboard focus, or the animation is paused */
+.hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
+.hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
+.hero>.vid-toggle:hover{opacity:1}
