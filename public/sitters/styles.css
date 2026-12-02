@@ -292,7 +292,8 @@ button,input,select{font:inherit}
 .scene-dog{border-bottom-right-radius:3.52% 5.33%}
 @media (min-width:1441px){
   .page>.step:not(.s1){background:var(--bg,#fff);box-shadow:0 0 0 100vmax var(--bg,#fff);clip-path:inset(0 -100vmax)}
-  .page>.step[aria-labelledby=s4]>.media img{-webkit-mask:linear-gradient(90deg,transparent,#000 7%);mask:linear-gradient(90deg,transparent,#000 7%)}
+  /* the pink bed bleeds off the left edge of the window, as in Figma */
+  .page>.step[aria-labelledby=s4]>.media{translate:calc((100cqw - 100vw) / 2) 0}
   .page>.band{margin-inline:calc(50% - 50vw)}
   .page>.strip{box-shadow:0 0 0 100vmax var(--dark-grey);clip-path:inset(0 -100vmax)}
   .page>.stage{overflow:visible;clip-path:inset(0 -100vmax);isolation:isolate;background:none}
