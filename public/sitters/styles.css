@@ -30,7 +30,7 @@ HOW TO CHANGE VISUALS
   /* add the cat files when they exist, e.g. --band-1:url(assets/cat/band-1.webp); */
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:#fff;color:var(--dark-grey);font:16px/1.4 var(--sans);overflow-x:clip}
 img,video{display:block;max-width:100%}
 picture{display:contents}
@@ -342,4 +342,16 @@ button,input,select{font:inherit}
   .strip span{display:none}
   .strip b{font-size:15px}
   .strip .btn{height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
+}
+
+/* Desktop hero: the lawn island from Figma (3088 x 910 on the 1728 grid, its top-left at -551, -28).
+   It is wider than the page, so its round ends show on wide screens; the corgi lies on its right side. */
+@media (min-width:1024px){
+  .scene{left:calc(-551*var(--u));top:calc(-28*var(--u));width:calc(3088*var(--u));height:calc(910*var(--u))}
+  .scene-bg{-webkit-mask:none;mask:none}
+  .scene-bg :is(img,video){object-fit:fill}
+  /* the video is a flat rectangle: cut it to the island's own outline */
+  .scene-bg video{-webkit-mask:url(assets/hero-island.webp) 0 0/100% 100% no-repeat;mask:url(assets/hero-island.webp) 0 0/100% 100% no-repeat}
+  .scene-bg::after{display:none}
+  .scene-dog{left:calc(1461/3088*100%);top:calc(388/910*100%);width:calc(818/3088*100%)}
 }
