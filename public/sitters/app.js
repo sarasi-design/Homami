@@ -2,7 +2,7 @@
    MEDIA — the only place to change section visuals.
    For each slot and each pet:
      img    still image (also the poster while a video loads)        required
-     stack  image used under 1024px, if it needs a different crop     optional
+     stack  image used under 1280px, if it needs a different crop     optional
      video  looping .mp4 (muted, no sound needed)                     optional
      replayEvery  seconds to rest on the last frame between plays     optional
      videoMinWidth  only play the video from this screen width up     optional
@@ -14,9 +14,9 @@ const MEDIA = {
   hero: {
     // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
     // a small flock of birds crosses the still park (only the birds move; starts and ends on the still)
-    // video plays only with the desktop layout (1024px and up); smaller screens keep the still
+    // video plays only with the desktop layout (1280px and up); smaller screens keep the still
     // desktop: the lawn island from Figma ("Frame 23"), birds fly across it; smaller screens: the park photo under the wave
-    dog: { img: 'assets/hero-bg.webp', wide: 'assets/hero-island.webp', alt: '', video: 'assets/video/hero-island-birds.mp4', videoMinWidth: 1024, replayEvery: 10 }
+    dog: { img: 'assets/hero-bg.webp', wide: 'assets/hero-island.webp', alt: '', video: 'assets/video/hero-island-birds.mp4', videoMinWidth: 1280, replayEvery: 10 }
   },
   'hero-dog': {
     // cut-out animal lying on the wave, in front of the garden and behind the phone
@@ -196,7 +196,7 @@ const MEDIA = {
   }
   const onMotionChange = () => { updateBands(); applyPet(document.documentElement.dataset.pet || 'dog'); };
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
-  const wideQuery = window.matchMedia('(min-width:1024px)');
+  const wideQuery = window.matchMedia('(min-width:1280px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
 
   // ---------- sign-up form ----------
