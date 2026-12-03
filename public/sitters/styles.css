@@ -234,6 +234,20 @@ button,input,select{font:inherit}
 @media (max-width:1279px){
   :root{--gutter:40px;--fs-h1:46px;--fs-sub:19px;--fs-h2:34px;--fs-lead:18px;--logo:170px;--sec-pad:64px;--col-gap:40px;--copy-gap:14px}
   .page>*{--u:1px;--cu:1px}
+  .stage{min-height:0;padding:40px 16px 0;background-size:1150px auto;background-position:left top;display:flex;flex-direction:column;align-items:center}
+  .stage.top-band{padding-top:110px}
+  .stage.top-band::before{top:70px}
+  .stage-left{display:contents}
+  .lockup{position:relative;z-index:1;order:-1;gap:12px;color:#fff;text-align:center}
+  .lockup img{width:34px}.lockup img.word{width:185px}.lockup .tag{font-size:17px}
+  .stage-left .dog{position:relative;z-index:1;order:2;left:auto;translate:none;width:min(380px,80%);margin-top:24px}
+  .band{height:110px}
+  .card,.top-band .card{margin:28px 0 0;width:100%;max-width:640px;padding:28px 22px;gap:22px;font-size:16px}
+  .card h1{font-size:44px}
+  .card .intro{font-size:18px}
+}
+/* ---------- phones and small tablets: the hero stacks (text over the photo, dog below, wave at the bottom) ---------- */
+@media (max-width:1023px){
   /* scene keeps its proportions; we show its right side (the dog) and stretch the dark hedge up behind the text */
   .page>.hero{--sw:max(100cqw,min(192cqw,1280px));--sh:calc(var(--sw) * 1038 / 1728);--oh:calc(var(--sh) * 233 / 1038)}
   .hero{height:auto;display:flex;flex-direction:column;background:#1f2b14}
@@ -252,17 +266,12 @@ button,input,select{font:inherit}
   .hero-text{gap:28px}
   /* section 01 starts below the part of the scene that hangs under the hero */
   .page>.s1{--sh:calc(max(100cqw,min(192cqw,1280px)) * 1038 / 1728);padding-top:calc(var(--sh) * 233 / 1038)}
-  .stage{min-height:0;padding:40px 16px 0;background-size:1150px auto;background-position:left top;display:flex;flex-direction:column;align-items:center}
-  .stage.top-band{padding-top:110px}
-  .stage.top-band::before{top:70px}
-  .stage-left{display:contents}
-  .lockup{position:relative;z-index:1;order:-1;gap:12px;color:#fff;text-align:center}
-  .lockup img{width:34px}.lockup img.word{width:185px}.lockup .tag{font-size:17px}
-  .stage-left .dog{position:relative;z-index:1;order:2;left:auto;translate:none;width:min(380px,80%);margin-top:24px}
-  .band{height:110px}
-  .card,.top-band .card{margin:28px 0 0;width:100%;max-width:640px;padding:28px 22px;gap:22px;font-size:16px}
-  .card h1{font-size:44px}
-  .card .intro{font-size:18px}
+}
+/* small desktops (1024-1279px): island hero, text a size smaller so it stays on the lawn */
+@media (min-width:1024px) and (max-width:1279px){
+  :root{--fs-h1:42px;--fs-sub:18px}
+  .hero-in{gap:24px}.hero-text{gap:24px}
+  .hero .btn.lg{min-height:48px;padding:0 24px;font-size:16px}
 }
 /* phones: one column, text above its picture */
 @media (max-width:699px){
@@ -312,12 +321,12 @@ button,input,select{font:inherit}
 .hero>.vid-toggle:hover{opacity:1}
 
 /* ---------- desktop hero: the lawn island from Figma ----------
-   3088 x 910 on the 1728 grid, top-left at -551, -28. The hero is drawn at most 1280px wide, so on wide
+   From 1024px up. 3088 x 910 on the 1728 grid, top-left at -551, -28. The hero is drawn at most 1280px wide, so on wide
    screens the island's round ends show with white around; the corgi lies on its right side. */
-@media (min-width:1280px){
+@media (min-width:1024px){
   .page>.hero{--u:calc(min(100cqw,1280px) / 1728);max-width:1280px;margin-inline:auto}
   /* hero text lines up with the sections below */
-  .hero-in{left:max(var(--gutter) - (100cqw - 1280px) / 2,0px);right:max(var(--gutter) - (100cqw - 1280px) / 2,0px)}
+  .hero-in{left:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px)}
   .scene{left:calc(-551*var(--u));top:calc(-28*var(--u));width:calc(3088*var(--u));height:calc(910*var(--u))}
   /* the island outline is a vector shape (assets/island.svg), so its edge stays sharp at any size; it cuts both the photo and the video */
   .scene-bg{-webkit-mask:url(assets/island.svg) 0 0/100% 100% no-repeat;mask:url(assets/island.svg) 0 0/100% 100% no-repeat}
