@@ -269,9 +269,9 @@ button,input,select{font:inherit}
   .hero-photo::after{display:none}
   .hero-dog{left:calc(1644/3088*100%);top:calc(159/910*100%);width:calc(545/3088*100%)}
   .hero-in{left:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px)}
-  .hero-text{padding-left:0}
-  /* the top bar spans the page, up to 1420px, wider than the text */
+  /* the top bar spans the page, up to 1420px; the title starts at the same left edge as the logo */
   .topbar{align-self:center;width:min(100cqw - 2 * var(--gutter),1420px)}
+  .hero-text{padding-left:0;margin-left:calc((100% - min(100cqw - 2 * var(--gutter),1420px)) / 2)}
 }
 /* phones and small tablets: the card grows with its text; the corgi sits below it and runs off the bottom edge */
 @media (max-width:1023px){
