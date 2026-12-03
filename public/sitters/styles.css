@@ -267,7 +267,7 @@ button,input,select{font:inherit}
     -webkit-mask:url(assets/island.svg) 0 0/100% 100% no-repeat;mask:url(assets/island.svg) 0 0/100% 100% no-repeat}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
-  .hero-dog{left:calc(1731/3088*100%);top:calc(159/910*100%);width:calc(545/3088*100%)}
+  .hero-dog{left:calc(1587/3088*100%);top:calc(206/910*100%);width:calc(722/3088*100%)}
   .hero-in{left:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px)}
   /* the top bar spans the page, up to 1420px; the title starts at the same left edge as the logo */
   .topbar{align-self:center;width:min(100cqw - 2 * var(--gutter),1420px)}
@@ -288,7 +288,7 @@ button,input,select{font:inherit}
   .hero-text{padding-left:0;max-width:640px;gap:28px}
   .hero-text p,.hero h1{text-shadow:0 1px 12px rgba(0,0,0,.25)}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
-  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(62%,360px);margin:12px 8% calc(var(--wh) * 0.09) auto}
+  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(86%,500px);margin:0 2% calc(var(--wh) * 0.06) auto}
 }
 /* phones: one column, text above its picture */
 @media (max-width:699px){
