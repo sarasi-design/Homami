@@ -26,7 +26,7 @@ HOW TO CHANGE VISUALS
   --serif:"Merriweather",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;
   --wrap:1280px;--fs-small:15px;
   /* fixed sizes per format (desktop here; tablet and phone at the bottom): text, icons and buttons don't resize with the window */
-  --gutter:64px;--fs-h1:60px;--fs-sub:22px;--fs-h2:44px;--fs-lead:20px;--logo:200px;
+  --gutter:64px;--fs-h1:56px;--fs-sub:22px;--fs-h2:44px;--fs-lead:20px;--logo:200px;
   --sec-pad:96px;--col-gap:80px;--copy-gap:16px;--sec-h:540px;
   /* pet-dependent backgrounds (dog = default) */
   --band-1:url(assets/band-1.webp);--band-2:url(assets/band-2.webp);--pattern:url(assets/pattern.webp);
@@ -259,16 +259,16 @@ button,input,select{font:inherit}
   .hero .btn.lg{min-height:48px;padding:0 24px;font-size:16px}
 }
 /* desktop (1024px+): the lawn island from Figma ("Frame 23"), 3088 x 910 on the 1728 grid at -551, -28, drawn
-   at most 1280px wide so its round ends show on wide screens. The island outline (assets/island.svg) masks the
+   at most 1420px wide (like the top bar) so its round ends show on wide screens. The island outline (assets/island.svg) masks the
    photo and the corgi together, so the corgi's chest disappears under the island's edge. */
 @media (min-width:1024px){
-  .page>.hero{--u:calc(min(100cqw,1280px) / 1728);width:min(100%,1280px);aspect-ratio:auto;height:calc(683*var(--u));overflow:visible;border-radius:0;background:none}
+  .page>.hero{--u:calc(min(100cqw,1420px) / 1728);width:min(100%,1420px);aspect-ratio:auto;height:calc(683*var(--u));overflow:visible;border-radius:0;background:none}
   .scene{inset:auto;left:calc(-551*var(--u));top:calc(-28*var(--u));width:calc(3088*var(--u));height:calc(910*var(--u));
     -webkit-mask:url(assets/island.svg) 0 0/100% 100% no-repeat;mask:url(assets/island.svg) 0 0/100% 100% no-repeat}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
-  .hero-dog{left:calc(1644/3088*100%);top:calc(159/910*100%);width:calc(545/3088*100%)}
-  .hero-in{left:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px)}
+  .hero-dog{left:calc(1731/3088*100%);top:calc(159/910*100%);width:calc(545/3088*100%)}
+  .hero-in{left:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px)}
   /* the top bar spans the page, up to 1420px; the title starts at the same left edge as the logo */
   .topbar{align-self:center;width:min(100cqw - 2 * var(--gutter),1420px)}
   .hero-text{padding-left:0;margin-left:calc((100% - min(100cqw - 2 * var(--gutter),1420px)) / 2)}
