@@ -4,7 +4,8 @@
      img    still image (also the poster while a video loads)        required
      stack  image used under 1024px, if it needs a different crop     optional
      video  looping .mp4 (muted, no sound needed)                     optional
-     replayEvery  seconds to rest on the last frame between plays     optional
+     replayEvery  seconds to rest on the last frame between plays,    optional
+                  or [min, max] for a different random rest each time
      transparent  the video has a see-through background (.webm); browsers that
                   can't show that (Safari, iPhone and iPad) keep the still image   optional
      videoMinWidth  only play the video from this screen width up     optional
@@ -22,8 +23,9 @@ const MEDIA = {
     dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
   'hero-dog': {
-    // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s loop)
-    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, alt: '' }
+    // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s)
+    // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
+    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' }
   },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
@@ -88,7 +90,7 @@ const MEDIA = {
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.addEventListener('playing', () => slot.classList.add('playing'));
       if (replayEvery) {
-        // play once, rest on the last frame, then play again after `replayEvery` seconds
+        // play once, rest on the last frame, then play again after `replayEvery` seconds (or a random time in [min, max])
         v.addEventListener('ended', () => {
           v.dataset.resting = '1';
           clearTimeout(v._rest);
@@ -96,7 +98,7 @@ const MEDIA = {
             delete v.dataset.resting;
             v.currentTime = 0;
             if (v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
-          }, replayEvery * 1000);
+          }, (Array.isArray(replayEvery) ? replayEvery[0] + Math.random() * (replayEvery[1] - replayEvery[0]) : replayEvery) * 1000);
         });
       }
       v.addEventListener('error', () => { slot.classList.remove('playing'); v.remove(); btn && btn.remove(); });
