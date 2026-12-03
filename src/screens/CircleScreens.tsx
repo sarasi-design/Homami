@@ -481,7 +481,7 @@ export function PersonPage({ person, pets, sitter, onBack, onMessage, requests, 
             )}
             {requests && requests.length > 0 && (
               <section className="flex flex-col gap-m">
-                <h2 className="text-body text-dark-grey">Needs pet care</h2>
+                <h2 className="text-title text-dark-grey">Needs pet care</h2>
                 {requests.map((r) => (
                   <RequestCard
                     key={r.id}
@@ -498,14 +498,14 @@ export function PersonPage({ person, pets, sitter, onBack, onMessage, requests, 
             )}
             {sitter && (
               <section className="flex flex-col gap-m">
-                <h2 className="text-body text-dark-grey">Pet sitting</h2>
+                <h2 className="text-title text-dark-grey">Pet sitting</h2>
                 <OffersSection sitter={sitter} />
               </section>
             )}
             {sitter && (recommend || (recommendations && recommendations.length > 0)) && (
               <section aria-labelledby="recs-title" className="flex flex-col gap-m">
                 <div className="flex items-center justify-between gap-s">
-                  <h2 id="recs-title" className="text-body text-dark-grey">
+                  <h2 id="recs-title" className="text-title text-dark-grey">
                     Recommended by
                   </h2>
                   {recommend?.done && (
@@ -536,7 +536,7 @@ export function PersonPage({ person, pets, sitter, onBack, onMessage, requests, 
             {sitter && (
               <section aria-labelledby="reviews-title" className="flex flex-col gap-m">
                 <div className="flex items-center justify-between gap-s">
-                  <h2 id="reviews-title" className="text-body text-dark-grey">
+                  <h2 id="reviews-title" className="text-title text-dark-grey">
                     Reviews
                   </h2>
                   {review && (
@@ -589,7 +589,7 @@ export function PersonPage({ person, pets, sitter, onBack, onMessage, requests, 
             )}
             {pets !== null && (
               <section className="flex flex-col gap-m">
-                <h2 className="text-body text-dark-grey">{person.name}’s pets</h2>
+                <h2 className="text-title text-dark-grey">{person.name}’s pets</h2>
                 {pets && pets.length > 0 ? <PetsSection pets={pets} /> : pets ? <Note>No pets added yet.</Note> : null}
               </section>
             )}

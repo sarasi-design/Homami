@@ -10,7 +10,7 @@ import type { TagColor } from './Tag'
  *   on  — its pastel colour (same as the read-only Tag) and a check icon
  * Square shape and Medium size like offer Tags; the tap area is extended invisibly to 44px.
  */
-const onColors: Record<Exclude<TagColor, 'plain'>, string> = {
+const onColors: Record<Exclude<TagColor, 'plain' | 'outline'>, string> = {
   neutral: 'bg-light-grey',
   sage: 'bg-light-sage',
   gold: 'bg-pale-gold',
@@ -24,7 +24,7 @@ export interface SelectableTagProps extends Omit<ButtonHTMLAttributes<HTMLButton
   label: string
   selected: boolean
   onChange: (selected: boolean) => void
-  color?: Exclude<TagColor, 'plain'>
+  color?: Exclude<TagColor, 'plain' | 'outline'>
 }
 
 export function SelectableTag({ label, selected, onChange, color = 'neutral', className, ...rest }: SelectableTagProps) {
