@@ -10,24 +10,13 @@
      videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
    A cat entry can be left out: that slot keeps the dog version.
+   Steps 01-03 aren't slots: each is a scene of separate layers (phone + toy) written in index.html.
    Cat mode switches on by itself as soon as at least one cat entry exists.
    ========================================================================= */
 const MEDIA = {
   hero: {
     // the park photo: inside the lawn island from 1024px up (wide), in the wave-edged card below that
     dog: { img: 'assets/hero-photo-1420.webp', wide: 'assets/hero-island.webp', alt: '' }
-  },
-  s1: {
-    dog: { img: 'assets/s-01.webp', alt: "The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." }
-  },
-  s2: {
-    dog: { img: 'assets/s-02.webp', alt: 'The invite screen with a personal link to copy or share, next to a pastel rope toy.' }
-  },
-  s3: {
-    dog: { img: 'assets/s-03.webp', alt: 'The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy.' }
-  },
-  s4: {
-    dog: { img: 'assets/s-04.webp', alt: 'A recommendation card for Daniel, recommended by Anna, Francesca and 3 others, on a pink dog bed with a toy bone.' }
   },
   founding: {
     dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
@@ -203,6 +192,68 @@ const MEDIA = {
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
   const wideQuery = window.matchMedia('(min-width:1024px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
+
+  // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
+  const ball = $('.toy-ball');
+  const chicken = $('.toy-chicken');
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  // 02: the ball drops in from above and lands behind the phone. It follows the scroll, so it climbs back up if you
+  // scroll up. It falls like a real ball: slow at first, then faster until it lands.
+  const updateBall = () => {
+    if (!ball) return;
+    if (!motionOK()) { ball.style.removeProperty('--fall'); ball.style.removeProperty('--spin'); return; }
+    const r = ball.parentElement.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < -50 || r.top > vh + 50) return;
+    const p = clamp((vh - r.top) / (vh * 0.65), 0, 1);   // 0: box just entering, 1: box well in view (landed)
+    const left = 1 - p * p;
+    ball.style.setProperty('--fall', (-150 * left).toFixed(1) + '%');
+    ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
+  };
+  // 03: the chicken leans with the scroll speed (left when scrolling down, a little right when scrolling up), then
+  // springs back upright with a small rubbery wobble when the scroll stops.
+  let tilt = 0, tiltVel = 0, speed = 0, lastT = 0, chickenRunning = false, chickenVisible = false;
+  let lastScrollY = window.scrollY, lastScrollT = 0;
+  const trackSpeed = () => {                               // scroll speed in px per second, from the scroll events
+    const now = performance.now(), y = window.scrollY;
+    if (lastScrollT && now - lastScrollT < 200) speed = speed * 0.5 + ((y - lastScrollY) / Math.max(8, now - lastScrollT)) * 1000 * 0.5;
+    lastScrollY = y; lastScrollT = now;
+  };
+  const stepChicken = (t) => {
+    const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016;
+    lastT = t;
+    speed *= Math.pow(0.001, dt);                          // fades out within a few frames once the scroll stops
+    const target = clamp(-speed * 0.006, -12, 6);          // degrees; negative leans left
+    tiltVel += (140 * (target - tilt) - 5 * tiltVel) * dt;  // spring towards the target, lightly damped: it wobbles
+    tilt += tiltVel * dt;
+    if (Math.abs(tilt) < 0.05 && Math.abs(tiltVel) < 0.05 && Math.abs(speed) < 5) {
+      tilt = tiltVel = speed = 0; chickenRunning = false; lastT = 0;
+      chicken.style.removeProperty('--tilt');
+      return;
+    }
+    chicken.style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
+    requestAnimationFrame(stepChicken);
+  };
+  const wakeChicken = () => {
+    if (!chicken || !chickenVisible || !motionOK()) return;
+    trackSpeed();
+    if (chickenRunning) return;
+    chickenRunning = true; lastT = 0;
+    requestAnimationFrame(stepChicken);
+  };
+  if (chicken && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => { chickenVisible = en.isIntersecting; }).observe(chicken.parentElement);
+  }
+  if (ball || chicken) {
+    let toyTicking = false;
+    window.addEventListener('scroll', () => {
+      wakeChicken();
+      if (!toyTicking) { toyTicking = true; requestAnimationFrame(() => { toyTicking = false; updateBall(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', updateBall);
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateBall);
+    updateBall();
+  }
 
   // ---------- sign-up form ----------
   const form = $('#signup');

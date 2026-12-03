@@ -129,6 +129,16 @@ button,input,select{font:inherit}
 .step.flip .step-grid>.media{justify-self:start}
 .crop{overflow:hidden;aspect-ratio:var(--mw)/calc(var(--mh) - var(--my,0))}
 .crop :is(img,video){width:calc(1728 / var(--mw) * 100%);max-width:none;margin-left:calc(var(--mx) / var(--mw) * -100%);margin-top:calc(var(--my,0) / var(--mw) * -100%)}
+/* Steps 01-03 are layered pictures (.layers): the phone and its toy are separate layers, placed with their Figma coordinates
+   (--x/--y/--w, in the section's px) inside a --mw x --mh box. The phones are drawn longer than the box: the box cuts
+   them at the section's bottom edge, so they always touch the base on every screen size. */
+.media.layers{overflow:hidden;aspect-ratio:var(--mw)/var(--mh)}
+.media.layers>img{position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+  width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
+/* 02: the rope ball drops in behind the phone as the section scrolls in; 03: the rubber chicken leans with the
+   scroll and wobbles back when it stops. Both are moved by app.js (toys), only with motion allowed. */
+.toy-ball{transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
+.toy-chicken{transform-origin:49.9% 70.2%;transform:rotate(var(--tilt,0deg))}
 /* the dog bed runs off the left edge of the page, as in the design */
 .step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
 /* section 01: the phone fills the full height and may use the space up to the page edge */
