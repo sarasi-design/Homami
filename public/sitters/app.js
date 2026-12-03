@@ -357,4 +357,12 @@ const MEDIA = {
     syncStripHeight();
     window.addEventListener('resize', syncStripHeight);
   }
+
+  // ---------- hero photo on phones and tablets ----------
+  // the photo runs from the top of the hero down to the wave; tell the CSS how far above the wave the hero starts
+  const heroEl = document.querySelector('.hero'), sceneEl = document.querySelector('.hero .scene');
+  const syncHeroExt = () => { if (heroEl && sceneEl) heroEl.style.setProperty('--ext', Math.max(0, Math.ceil(sceneEl.offsetTop)) + 'px'); };
+  syncHeroExt();
+  window.addEventListener('resize', syncHeroExt);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeroExt);
 }

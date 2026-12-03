@@ -238,7 +238,11 @@ button,input,select{font:inherit}
   .page>.hero{--sw:max(100cqw,min(192cqw,1280px));--sh:calc(var(--sw) * 1038 / 1728);--oh:calc(var(--sh) * 233 / 1038)}
   .hero{height:auto;display:flex;flex-direction:column;background:#1f2b14}
   .scene{left:auto;right:0;top:auto;bottom:calc(-1 * var(--oh) - var(--sh) * 122 / 1038);width:var(--sw);height:var(--sh)}
-  .scene-ext{display:block;position:absolute;left:0;bottom:100%;width:100%;aspect-ratio:1728/1110;background:linear-gradient(rgba(15,22,10,.3),rgba(15,22,10,.3)),url(assets/hero-bg-ext.webp) center bottom/100% auto no-repeat}
+  /* the photo runs up behind the text as one piece (no mirrored copy); only its bottom edge is cut by the wave */
+  .scene-bg{top:auto;bottom:0;height:calc(var(--sh) + var(--ext,600px) + 2px);
+    -webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--sh) + 1px) no-repeat,url(assets/wave.svg) 0 100%/100% var(--sh) no-repeat;
+    mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--sh) + 1px) no-repeat,url(assets/wave.svg) 0 100%/100% var(--sh) no-repeat}
+  .scene-bg :is(img,video){object-position:right bottom}
   .scene-bg::after{content:"";position:absolute;inset:0;background:rgba(15,22,10,.3)}
   .scene-dog{z-index:2}
   .hero-in{position:relative;z-index:3;left:auto;right:auto;top:auto;width:min(720px,100% - 2 * var(--gutter));margin-inline:var(--gutter) auto;padding:20px 0 calc(var(--sh) * 0.3);gap:36px}
