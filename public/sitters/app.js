@@ -207,7 +207,8 @@ const MEDIA = {
     if (r.bottom < -50 || r.top > vh + 50) return;
     const p = clamp((vh - r.top) / (vh * 0.65), 0, 1);   // 0: box just entering, 1: box well in view (landed)
     const left = 1 - p * p;
-    ball.style.setProperty('--fall', (-150 * left).toFixed(1) + '%');
+    const drop = parseFloat(getComputedStyle(ball).getPropertyValue('--drop')) || 150;   // % of the ball's height
+    ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
   };
   // 03: the chicken leans with the scroll speed (left when scrolling down, a little right when scrolling up), then
