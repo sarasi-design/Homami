@@ -5,6 +5,8 @@
      stack  image used under 1024px, if it needs a different crop     optional
      video  looping .mp4 (muted, no sound needed)                     optional
      replayEvery  seconds to rest on the last frame between plays     optional
+     transparent  the video has a see-through background (.webm); browsers that
+                  can't show that (Safari, iPhone and iPad) keep the still image   optional
      videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
    A cat entry can be left out: that slot keeps the dog version.
@@ -30,6 +32,10 @@ const MEDIA = {
   founding: {
     dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
+  'hero-dog': {
+    // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s loop)
+    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, alt: '' }
+  },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
   }
@@ -41,6 +47,11 @@ const MEDIA = {
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const motionOK = () => !motionQuery.matches && !saveData;
+  // see-through .webm video plays in Chrome, Edge and Firefox. Safari and every iPhone/iPad browser (all WebKit)
+  // would show it on a black box, so there the slot keeps its still image.
+  const ua = navigator.userAgent;
+  const webkitOnly = /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg|OPR/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+  const transparentVideoOK = !webkitOnly && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
 
   // ---------- toast ----------
   const toastEl = $('#toast');
@@ -131,7 +142,8 @@ const MEDIA = {
     if (img) img.alt = m.alt || '';
     if (source) source.srcset = m.wide || m.stack || m.img;
     const wideEnough = !m.videoMinWidth || window.matchMedia(`(min-width:${m.videoMinWidth}px)`).matches;
-    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough ? m.video : null, m.replayEvery);
+    const canShow = !m.transparent || transparentVideoOK;
+    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery);
   };
 
   const catReady = Object.values(MEDIA).some(e => e.cat);

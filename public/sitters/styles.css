@@ -80,6 +80,11 @@ button,input,select{font:inherit}
 /* corgi position from Figma: ears at the top of the hedge, chest running off the bottom edge */
 .scene{position:absolute;inset:0}
 .hero-dog{position:absolute;left:65.2%;top:17.2%;width:27.8%;height:auto;pointer-events:none}
+/* the corgi video (assets/hero-corgi.webm) is cropped wider and taller than the still, with room for the head tilt:
+   placed so the dog lines up exactly with the still image, and shown only once it plays (no jump while it loads) */
+.hero-dog img{display:block}
+.hero-dog video{left:9.53%;top:-11.92%;width:92%;height:auto;aspect-ratio:680/756;object-fit:contain}
+.hero-dog:not(.playing) video{opacity:0}
 .hero-in{position:absolute;z-index:2;left:40px;right:40px;top:36px;display:flex;flex-direction:column;gap:32px}
 /* the title lines up with the sections below; the top bar is wider */
 .hero-text{padding-left:max(0px,max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2) - 40px)}
@@ -337,6 +342,8 @@ button,input,select{font:inherit}
 .hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
 .hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
 .hero>.vid-toggle:hover{opacity:1}
+/* phones and small tablets: the title runs across the top, so the button sits by the corgi, bottom right */
+@media (max-width:1023px){.hero>.vid-toggle{top:auto;right:var(--gutter);bottom:calc(var(--wh) * 0.3)}}
 
 
 /* ---------- sign-up panel (opens from every "Become a founding sitter" button) ---------- */
