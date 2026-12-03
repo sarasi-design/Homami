@@ -163,8 +163,8 @@ button,input,select{font:inherit}
 
 /* ---------- scrolling dog bands ---------- */
 .band{--tw:1104;height:131px;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
-.band.b1{--bh:131;background-image:var(--band-1)}
-.band.b2{--bh:127;background-image:var(--band-2)}
+.band.b1{--bh:166;background-image:var(--band-1)}
+.band.b2{--bh:166;background-image:var(--band-2)}
 
 /* ---------- CTA strip ---------- */
 .strip{background:var(--dark-grey);color:#fff;padding-block:16px}
