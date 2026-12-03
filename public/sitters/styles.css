@@ -268,10 +268,9 @@ button,input,select{font:inherit}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
   .hero-dog{left:calc(1587/3088*100%);top:calc(206/910*100%);width:calc(722/3088*100%)}
-  .hero-in{left:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1420px) / 2,0px),0px)}
-  /* the top bar spans the page, up to 1420px; the title starts at the same left edge as the logo */
-  .topbar{align-self:center;width:min(100cqw - 2 * var(--gutter),1420px)}
-  .hero-text{padding-left:0;margin-left:calc((100% - min(100cqw - 2 * var(--gutter),1420px)) / 2)}
+  /* logo, switches and text sit on the same column as the sections below (max 1280px, page margins) */
+  .hero-in{--edge:calc(max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2));left:var(--edge);right:var(--edge)}
+  .hero-text{padding-left:0}
 }
 /* phones and small tablets: the card grows with its text; the corgi sits below it and runs off the bottom edge */
 @media (max-width:1023px){
