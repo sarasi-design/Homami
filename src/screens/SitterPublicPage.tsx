@@ -69,12 +69,12 @@ export function SitterPublicPage({ page, onContact, onRecommend, onLogIn }: Sitt
             </div>
 
             <section className="flex flex-col gap-m">
-              <h2 className="text-body text-dark-grey">Pet sitting</h2>
+              <h2 className="text-title text-dark-grey">Pet sitting</h2>
               <OffersSection sitter={page.sitter} />
             </section>
 
             <section aria-labelledby="recs-title" className="flex flex-col gap-m">
-              <h2 id="recs-title" className="text-body text-dark-grey">
+              <h2 id="recs-title" className="text-title text-dark-grey">
                 Recommended by
               </h2>
               {page.recommendations.length > 0 ? (

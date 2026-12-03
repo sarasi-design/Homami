@@ -131,7 +131,7 @@ export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAd
 
         <section className="flex flex-col gap-m">
           <div className="flex min-h-[36px] items-center justify-between gap-s">
-            <h2 className="text-body text-dark-grey">Your pets</h2>
+            <h2 className="text-title text-dark-grey">Your pets</h2>
             {onAddPet && pets.length > 0 && <IconButton icon={Plus} label="Add a pet" size="small" onClick={onAddPet} />}
           </div>
           <PetsSection pets={pets} onAdd={onAddPet} onOpen={onOpenPet} />
@@ -142,7 +142,7 @@ export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAd
         {onNewRequest && (
           <section className="flex flex-col gap-m">
             <div className="flex min-h-[36px] items-center justify-between gap-s">
-              <h2 className="text-body text-dark-grey">Your pet care requests</h2>
+              <h2 className="text-title text-dark-grey">Your pet care requests</h2>
               {requests && requests.length > 0 && <IconButton icon={Plus} label="Create a request" size="small" onClick={onNewRequest} />}
             </div>
             {requests && requests.length > 0 ? (
@@ -174,7 +174,7 @@ export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAd
 
         {onSitter && (
           <section className="flex flex-col gap-m">
-            <h2 className="text-body text-dark-grey">Pet sitting</h2>
+            <h2 className="text-title text-dark-grey">Pet sitting</h2>
             {sitter ? (
               <OffersSection
                 sitter={sitter}
@@ -198,7 +198,7 @@ export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAd
 
         {sitter && recommendations && (
           <section aria-labelledby="my-recs-title" className="flex flex-col gap-m">
-            <h2 id="my-recs-title" className="text-body text-dark-grey">
+            <h2 id="my-recs-title" className="text-title text-dark-grey">
               Recommended by{recs && recs.length > 0 ? ` (${recs.length})` : ''}
             </h2>
             {fresh.length > 0 && (

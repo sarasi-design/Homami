@@ -23,7 +23,7 @@ type Story = StoryObj<typeof Tag>
 
 export const Playground: Story = {}
 
-const colors = ['neutral', 'sage', 'gold', 'glicine', 'peach', 'salmon', 'bubble', 'plain'] as const
+const colors = ['neutral', 'outline', 'sage', 'gold', 'glicine', 'peach', 'salmon', 'bubble', 'plain'] as const
 
 /** Every colour in both shapes and both sizes. */
 export const AllStyles: Story = {
@@ -71,9 +71,9 @@ export const InContext: Story = {
       <div>
         <p className="text-overline text-medium-grey mb-s">Offers on a profile</p>
         <div className="flex flex-wrap gap-s">
-          <Tag color="sage" shape="square">Pet sitting exchange</Tag>
-          <Tag color="gold" shape="square">Pet sitting at your place</Tag>
-          <Tag color="glicine" shape="square">Paid pet sitting</Tag>
+          <Tag color="outline" shape="square" size="small">Pet sitting exchange</Tag>
+          <Tag color="outline" shape="square" size="small">Pet sitting at your place</Tag>
+          <Tag color="outline" shape="square" size="small">Paid pet sitting</Tag>
         </div>
       </div>
       <div>
