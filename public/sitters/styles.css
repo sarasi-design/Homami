@@ -95,8 +95,9 @@ button,input,select{font:inherit}
 .lang button:first-child{border-right:1px solid #fff;border-radius:0}
 .mode{display:flex;background:#1a2c0c;border:2px solid #fff;border-radius:120px;padding:0}
 .mode button{display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:120px;
-  padding:8px 24px;cursor:pointer;transition:background .2s}
-.mode button img{width:28px;height:28px}
+  padding:4px 14px;min-height:32px;cursor:pointer;transition:background .2s}
+/* small control: clearly smaller than the main button */
+.mode button img{width:22px;height:22px}
 .mode button[aria-pressed=true]{background:#fff}
 .mode button img.g,.mode button[aria-pressed=true] img.w{display:none}
 .mode button[aria-pressed=true] img.g{display:block}
@@ -268,7 +269,6 @@ button,input,select{font:inherit}
   .hero-in{position:relative;z-index:3;left:auto;right:auto;top:auto;width:min(720px,100% - 2 * var(--gutter));margin-inline:var(--gutter) auto;padding:20px 0 calc(var(--sh) * 0.3);gap:36px}
   .hero-text p,.hero h1{text-shadow:0 1px 12px rgba(0,0,0,.25)}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
-  .mode button{padding:6px 16px;min-height:40px}.mode button img{width:26px;height:26px}
   .hero-text{gap:28px}
   /* section 01 starts below the part of the scene that hangs under the hero */
   .page>.s1{--sh:calc(max(100cqw,min(192cqw,1280px)) * 1038 / 1728);padding-top:calc(var(--sh) * 233 / 1038);height:calc(var(--sec-h) + var(--sh) * 233 / 1038)}
