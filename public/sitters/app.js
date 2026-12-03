@@ -16,7 +16,8 @@ const MEDIA = {
     // a small flock of birds crosses the still park (only the birds move; starts and ends on the still)
     // video plays only with the desktop layout (1280px and up); smaller screens keep the still
     // desktop: the lawn island from Figma ("Frame 23"), birds fly across it; smaller screens: the park photo under the wave
-    dog: { img: 'assets/hero-bg.webp', wide: 'assets/hero-island.webp', alt: '', video: 'assets/video/hero-island-birds.mp4', videoMinWidth: 1280, replayEvery: 10 }
+    // the birds video was made on the previous park photo: switched off until it's remade on the new one
+    dog: { img: 'assets/hero-bg.webp', wide: 'assets/hero-island.webp', alt: '' /*, video: 'assets/video/hero-island-birds.mp4', videoMinWidth: 1280, replayEvery: 10 */ }
   },
   'hero-dog': {
     // cut-out animal lying on the wave, in front of the garden and behind the phone
