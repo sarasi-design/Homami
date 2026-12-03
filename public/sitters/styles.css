@@ -27,7 +27,7 @@ HOW TO CHANGE VISUALS
   --wrap:1280px;--fs-small:15px;
   /* fixed sizes per format (desktop here; tablet and phone at the bottom): text, icons and buttons don't resize with the window */
   --gutter:64px;--fs-h1:60px;--fs-sub:22px;--fs-h2:44px;--fs-lead:20px;--logo:200px;
-  --sec-pad:96px;--col-gap:80px;--copy-gap:16px;
+  --sec-pad:96px;--col-gap:80px;--copy-gap:16px;--sec-h:540px;
   /* pet-dependent backgrounds (dog = default) */
   --band-1:url(assets/band-1.webp);--band-2:url(assets/band-2.webp);--pattern:url(assets/pattern.webp);
 }
@@ -40,7 +40,7 @@ body{margin:0;background:#fff;color:var(--dark-grey);font:16px/1.4 var(--sans);o
 img,video{display:block;max-width:100%}
 picture{display:contents}
 button,input,select{font:inherit}
-.page{container-type:inline-size;position:relative}
+.page{container-type:inline-size;position:relative;overflow-x:clip}
 .wrap{width:min(var(--wrap),100% - 2 * var(--gutter));margin-inline:auto}
 .page>*{--u:calc(100cqw / 1728);--cu:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -108,7 +108,9 @@ button,input,select{font:inherit}
 /* ---------- step sections: one grid for all of them ---------- */
 /* Text column + image column. Images are the Figma exports, cropped to their subject with --mx/--mw/--mh/--my
    (x, width, height, top trim in the 1728 canvas) and never shown larger than designed. */
-.step{position:relative;background:var(--bg,#fff)}
+/* every section has the same fixed height per format (as in the Figma); pictures sit on its bottom edge */
+.step{position:relative;background:var(--bg,#fff);height:var(--sec-h)}
+.step-grid{height:100%}
 .s1{z-index:2;background:none}
 .step-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--col-gap);align-items:center}
 .step.flip .copy{order:2}
@@ -116,13 +118,15 @@ button,input,select{font:inherit}
 .copy .num{margin:0;font:600 17px/1 var(--sans);letter-spacing:.04em;color:var(--primary-sage)}
 .copy h2{margin:0;font:700 var(--fs-h2)/1.14 var(--serif);color:var(--dark-sage);text-wrap:balance}
 .copy .desc{margin:0;font-size:var(--fs-lead);line-height:1.5;color:var(--medium-grey);max-width:28em;text-wrap:pretty}
-.step-grid>.media{align-self:end;justify-self:end;width:100%;max-width:calc(var(--mw,943) * 1px)}
+.step-grid>.media{align-self:end;justify-self:end;width:100%;max-width:min(calc(var(--mw,943) * 1px),calc(var(--sec-h) * var(--mw,943) / (var(--mh,647) - var(--my,0))))}
 .step.flip .step-grid>.media{justify-self:start}
 .crop{overflow:hidden;aspect-ratio:var(--mw)/calc(var(--mh) - var(--my,0))}
 .crop :is(img,video){width:calc(1728 / var(--mw) * 100%);max-width:none;margin-left:calc(var(--mx) / var(--mw) * -100%);margin-top:calc(var(--my,0) / var(--mw) * -100%)}
-.founding .step-grid>.media{max-width:520px}
 /* the dog bed runs off the left edge of the page, as in the design */
-.step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:calc(var(--mw) * 1px + var(--b))}
+.step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
+/* section 01: the phone fills the full height, so it touches the island above; it may use the space up to the page edge */
+.s1 .step-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.s1 .step-grid>.media{--r:max(var(--gutter),(100cqw - var(--wrap)) / 2);justify-self:start;margin-right:calc(-1 * var(--r));width:min(calc(var(--sec-h) * 943 / 647),calc(100% + var(--r)));max-width:none}
 
 /* ---------- scrolling dog bands ---------- */
 .band{--tw:1104;height:131px;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
@@ -232,7 +236,7 @@ button,input,select{font:inherit}
 
 /* ---------- smaller screens: the hero stacks (text over the garden, dog below) ---------- */
 @media (max-width:1279px){
-  :root{--gutter:40px;--fs-h1:46px;--fs-sub:19px;--fs-h2:34px;--fs-lead:18px;--logo:170px;--sec-pad:64px;--col-gap:40px;--copy-gap:14px}
+  :root{--gutter:40px;--fs-h1:46px;--fs-sub:19px;--fs-h2:34px;--fs-lead:18px;--logo:170px;--sec-pad:64px;--col-gap:40px;--copy-gap:14px;--sec-h:440px}
   .page>*{--u:1px;--cu:1px}
   .stage{min-height:0;padding:40px 16px 0;background-size:1150px auto;background-position:left top;display:flex;flex-direction:column;align-items:center}
   .stage.top-band{padding-top:110px}
@@ -265,7 +269,7 @@ button,input,select{font:inherit}
   .mode button{padding:6px 16px;min-height:40px}.mode button img{width:26px;height:26px}
   .hero-text{gap:28px}
   /* section 01 starts below the part of the scene that hangs under the hero */
-  .page>.s1{--sh:calc(max(100cqw,min(192cqw,1280px)) * 1038 / 1728);padding-top:calc(var(--sh) * 233 / 1038)}
+  .page>.s1{--sh:calc(max(100cqw,min(192cqw,1280px)) * 1038 / 1728);padding-top:calc(var(--sh) * 233 / 1038);height:calc(var(--sec-h) + var(--sh) * 233 / 1038)}
 }
 /* small desktops (1024-1279px): island hero, text a size smaller so it stays on the lawn */
 @media (min-width:1024px) and (max-width:1279px){
@@ -275,6 +279,9 @@ button,input,select{font:inherit}
 }
 /* phones: one column, text above its picture */
 @media (max-width:699px){
+  .step{height:auto}
+  .s1 .step-grid{grid-template-columns:minmax(0,1fr)}
+  .s1 .step-grid>.media{justify-self:center;margin-right:0;width:100%;max-width:560px}
   :root{--gutter:20px;--fs-h1:36px;--fs-sub:17px;--fs-h2:28px;--fs-lead:17px;--logo:150px;--sec-pad:48px;--copy-gap:12px}
   .band{height:84px}
   .step-grid{grid-template-columns:minmax(0,1fr)}
