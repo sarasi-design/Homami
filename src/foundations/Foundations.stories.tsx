@@ -87,7 +87,7 @@ const textStyles: [string, string, string][] = [
   ['Title Large Semibold', 'text-title-large-semibold', '24 / 550 / 1.3'],
   ['Title Large', 'text-title-large', '24 / Medium / 1.3'],
   ['Title Bold (page titles)', 'text-title-bold', '24 / SemiBold / 1.3'],
-  ['Title', 'text-title', '20 / Medium in code (Regular in Figma) / 1.3'],
+  ['Title', 'text-title', '20 / Medium / 1.3'],
   ['Heading / Name', 'text-heading-name', '16 / SemiBold / 1.3'],
   ['Body', 'text-body', '16 / Medium / 22px'],
   ['Body Bold', 'text-body-bold', '16 / SemiBold / 22px'],
