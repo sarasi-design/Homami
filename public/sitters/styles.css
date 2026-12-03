@@ -267,7 +267,7 @@ button,input,select{font:inherit}
     -webkit-mask:url(assets/island.svg) 0 0/100% 100% no-repeat;mask:url(assets/island.svg) 0 0/100% 100% no-repeat}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
-  .hero-dog{left:calc(1678/3088*100%);top:calc(273/910*100%);width:calc(480/3088*100%)}
+  .hero-dog{left:calc(1644/3088*100%);top:calc(159/910*100%);width:calc(545/3088*100%)}
   .hero-in{left:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px)}
   .hero-text{padding-left:0}
   /* the top bar spans the page, up to 1420px, wider than the text */
