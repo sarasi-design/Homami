@@ -12,16 +12,8 @@
    ========================================================================= */
 const MEDIA = {
   hero: {
-    // the garden behind the hero text; its bottom edge is cut by assets/wave.svg
-    // a small flock of birds crosses the still park (only the birds move; starts and ends on the still)
-    // video plays only with the desktop layout (1024px and up); smaller screens keep the still
-    // desktop: the lawn island from Figma ("Frame 23"), birds fly across it; smaller screens: the park photo under the wave
-    // the birds video was made on the previous park photo: switched off until it's remade on the new one
-    dog: { img: 'assets/hero-bg.webp', wide: 'assets/hero-island.webp', alt: '' /*, video: 'assets/video/hero-island-birds.mp4', videoMinWidth: 1024, replayEvery: 10 */ }
-  },
-  'hero-dog': {
-    // cut-out animal lying on the wave, in front of the garden and behind the phone
-    dog: { img: 'assets/hero-dog.webp', alt: '' }
+    // the park photo behind the hero text (Figma "Frame 24"); the corgi on top is a plain image, not a slot
+    dog: { img: 'assets/hero-photo-1420.webp', alt: '' }
   },
   s1: {
     dog: { img: 'assets/s-01.webp', alt: "The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." }
@@ -358,12 +350,4 @@ const MEDIA = {
     syncStripHeight();
     window.addEventListener('resize', syncStripHeight);
   }
-
-  // ---------- hero photo on phones and tablets ----------
-  // the photo runs from the top of the hero down to the wave; tell the CSS how far above the wave the hero starts
-  const heroEl = document.querySelector('.hero'), sceneEl = document.querySelector('.hero .scene');
-  const syncHeroExt = () => { if (heroEl && sceneEl) heroEl.style.setProperty('--ext', Math.max(0, Math.ceil(sceneEl.offsetTop)) + 'px'); };
-  syncHeroExt();
-  window.addEventListener('resize', syncHeroExt);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeroExt);
 }
