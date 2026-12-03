@@ -166,6 +166,8 @@ button,input,select{font:inherit}
 .strip p{margin:0;font-size:var(--fs-lead);line-height:1.45;max-width:34em}
 .strip .btn{flex-shrink:0}
 .strip b{font-weight:600}
+/* the second sentence sits on its own line under the bold title */
+.strip p span{display:block}
 
 /* ---------- form / confirmation stage ---------- */
 .stage{position:relative;overflow:hidden;min-height:calc(986*var(--u));
