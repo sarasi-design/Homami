@@ -259,7 +259,8 @@ const MEDIA = {
       pw.type = on ? 'text' : 'password';
       eye.setAttribute('aria-pressed', String(on));
       eye.setAttribute('aria-label', on ? 'Hide password' : 'Show password');
-      eye.querySelector('img').style.opacity = on ? '.45' : '1';
+      // closed eye while the password is hidden, open eye while it shows
+      eye.querySelector('img').src = on ? 'assets/icon-eye-open.svg' : 'assets/icon-eye-closed.png';
     });
 
     const terms = $('#terms'), termsRow = $('#terms-row');
