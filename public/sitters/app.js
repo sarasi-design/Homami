@@ -12,8 +12,8 @@
    ========================================================================= */
 const MEDIA = {
   hero: {
-    // the park photo behind the hero text (Figma "Frame 24"); the corgi on top is a plain image, not a slot
-    dog: { img: 'assets/hero-photo-1420.webp', alt: '' }
+    // the park photo: inside the lawn island from 1024px up (wide), in the wave-edged card below that
+    dog: { img: 'assets/hero-photo-1420.webp', wide: 'assets/hero-island.webp', alt: '' }
   },
   s1: {
     dog: { img: 'assets/s-01.webp', alt: "The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." }

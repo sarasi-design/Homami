@@ -78,6 +78,7 @@ button,input,select{font:inherit}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
 /* corgi position from Figma: ears at the top of the hedge, chest running off the bottom edge */
+.scene{position:absolute;inset:0}
 .hero-dog{position:absolute;left:65.2%;top:17.2%;width:27.8%;height:auto;pointer-events:none}
 .hero-in{position:absolute;z-index:2;left:40px;right:40px;top:36px;display:flex;flex-direction:column;gap:32px}
 /* the title lines up with the sections below; the top bar is wider */
@@ -257,16 +258,37 @@ button,input,select{font:inherit}
   .hero-in{gap:24px}.hero-text{gap:24px}
   .hero .btn.lg{min-height:48px;padding:0 24px;font-size:16px}
 }
+/* desktop (1024px+): the lawn island from Figma ("Frame 23"), 3088 x 910 on the 1728 grid at -551, -28, drawn
+   at most 1280px wide so its round ends show on wide screens. The island outline (assets/island.svg) masks the
+   photo and the corgi together, so the corgi's chest disappears under the island's edge. */
+@media (min-width:1024px){
+  .page>.hero{--u:calc(min(100cqw,1280px) / 1728);width:min(100%,1280px);aspect-ratio:auto;height:calc(683*var(--u));overflow:visible;border-radius:0;background:none}
+  .scene{inset:auto;left:calc(-551*var(--u));top:calc(-28*var(--u));width:calc(3088*var(--u));height:calc(910*var(--u));
+    -webkit-mask:url(assets/island.svg) 0 0/100% 100% no-repeat;mask:url(assets/island.svg) 0 0/100% 100% no-repeat}
+  .hero-photo img{object-fit:fill}
+  .hero-photo::after{display:none}
+  .hero-dog{left:calc(1678/3088*100%);top:calc(273/910*100%);width:calc(480/3088*100%)}
+  .hero-in{left:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px);right:max(var(--gutter) - max((100cqw - 1280px) / 2,0px),0px)}
+  .hero-text{padding-left:0}
+  /* the top bar spans the page, up to 1420px, wider than the text */
+  .topbar{align-self:center;width:min(100cqw - 2 * var(--gutter),1420px)}
+}
 /* phones and small tablets: the card grows with its text; the corgi sits below it and runs off the bottom edge */
 @media (max-width:1023px){
-  .hero{aspect-ratio:auto;display:flex;flex-direction:column;border-radius:0 0 20px 20px}
+  .hero{aspect-ratio:auto;display:flex;flex-direction:column;border-radius:0;
+    /* the wave is drawn wider than the screen and anchored right, as before: its gentle right half shows */
+    --ww:max(100cqw,min(192cqw,1280px));--wh:calc(var(--ww) * 1038 / 1728);
+    -webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--wh) + 1px) no-repeat,url(assets/wave.svg) 100% 100%/var(--ww) var(--wh) no-repeat;
+    mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--wh) + 1px) no-repeat,url(assets/wave.svg) 100% 100%/var(--ww) var(--wh) no-repeat}
+  .scene{display:contents}
+  .hero-in{order:1}.hero-dog{order:2}
   .hero-photo img{object-position:72% center}
   .hero-photo::after{background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.25) 45%,rgba(15,22,10,0) 70%)}
   .hero-in{position:relative;left:auto;right:auto;top:auto;padding:20px var(--gutter) 0;gap:32px}
   .hero-text{padding-left:0;max-width:640px;gap:28px}
   .hero-text p,.hero h1{text-shadow:0 1px 12px rgba(0,0,0,.25)}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
-  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(62%,360px);margin:12px 8% -5% auto}
+  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(62%,360px);margin:12px 8% calc(var(--wh) * 0.09) auto}
 }
 /* phones: one column, text above its picture */
 @media (max-width:699px){
