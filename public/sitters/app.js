@@ -226,44 +226,11 @@ const MEDIA = {
     ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
   };
-  // 03: the chicken leans with the scroll speed (left when scrolling down, a little right when scrolling up), then
-  // springs back upright with a small rubbery wobble when the scroll stops.
-  let tilt = 0, tiltVel = 0, speed = 0, lastT = 0, chickenRunning = false, chickenVisible = false;
-  let lastScrollY = window.scrollY, lastScrollT = 0;
-  const trackSpeed = () => {                               // scroll speed in px per second, from the scroll events
-    const now = performance.now(), y = window.scrollY;
-    if (lastScrollT && now - lastScrollT < 200) speed = speed * 0.5 + ((y - lastScrollY) / Math.max(8, now - lastScrollT)) * 1000 * 0.5;
-    lastScrollY = y; lastScrollT = now;
-  };
-  const stepChicken = (t) => {
-    const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016;
-    lastT = t;
-    speed *= Math.pow(0.001, dt);                          // fades out within a few frames once the scroll stops
-    const target = clamp(-speed * 0.006, -12, 6);          // degrees; negative leans left
-    tiltVel += (140 * (target - tilt) - 5 * tiltVel) * dt;  // spring towards the target, lightly damped: it wobbles
-    tilt += tiltVel * dt;
-    if (Math.abs(tilt) < 0.05 && Math.abs(tiltVel) < 0.05 && Math.abs(speed) < 5) {
-      tilt = tiltVel = speed = 0; chickenRunning = false; lastT = 0;
-      chicken.style.removeProperty('--tilt');
-      return;
-    }
-    chicken.style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
-    requestAnimationFrame(stepChicken);
-  };
-  const wakeChicken = () => {
-    if (!chicken || !chickenVisible || !motionOK()) return;
-    trackSpeed();
-    if (chickenRunning) return;
-    chickenRunning = true; lastT = 0;
-    requestAnimationFrame(stepChicken);
-  };
-  if (chicken && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => { chickenVisible = en.isIntersecting; }).observe(chicken.parentElement);
-  }
-  if (ball || chicken) {
+  // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
+  playOnce(chicken && chicken.parentElement, 25);
+  if (ball) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
-      wakeChicken();
       if (!toyTicking) { toyTicking = true; requestAnimationFrame(() => { toyTicking = false; updateBall(); }); }
     }, { passive: true });
     window.addEventListener('resize', updateBall);

@@ -150,12 +150,15 @@ button,input,select{font:inherit}
 .step:has(.layers) .copy{position:relative;z-index:1}
 .media.layers>img{position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
-/* 02: the rope ball drops in behind the phone as the section scrolls in; 03: the rubber chicken leans with the
-   scroll and wobbles back when it stops. Both are moved by app.js (toys), only with motion allowed. */
+/* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
+   03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
+   (app.js adds .will-play / .in, only with motion allowed). */
 .toy-ball{--drop:150;transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
 /* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
 @media (max-width:699px){.toy-ball{--drop:80}}
-.toy-chicken{transform-origin:49.9% 70.2%;transform:rotate(var(--tilt,0deg))}
+.toy-chicken{transform-origin:49.9% 70.2%}
+@keyframes chicken-lean{40%{rotate:12deg}}
+.will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}
 /* 01: the phone is already there; the price cards pop in one after another, each a little bigger at first, then
    settling to its size. app.js adds .will-play (only with motion allowed) and .in once the picture is on screen. */
 .will-play .pop{opacity:0;transform:scale(1.08)}
