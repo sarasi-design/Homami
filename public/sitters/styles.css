@@ -110,18 +110,16 @@ button,input,select{font:inherit}
 .hero .sub{margin:16px 0 0;font-weight:400;font-size:var(--fs-sub);line-height:1.45;max-width:31em}
 /* CTA panel, as in Figma ("cta", 13794:7595 in "Frame 31", 13802:7666): button + offer, then a grey label with the
    founding-places line. One fixed size, in the same proportion to the hero title as in Figma (the site's title is
-   56px against Figma's 72, so the panel is Figma's x 0.78). */
+   56px against Figma's 72, so the panel is Figma's x 0.78; the label is rounded up to 13px to stay readable). */
 .cta-row{align-self:flex-start;display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:20px;
   background:var(--dark-grey);color:#fff;text-shadow:none;letter-spacing:.01em}
 .cta-top{display:flex;align-items:center;gap:20px}
 .cta-row .btn.lg{min-height:48px;padding:0 28px;font:600 17px/1.3 var(--sans);letter-spacing:.01em}
 .cta-row .btn:hover{background:var(--light-sage)}
 .cta-row p{margin:0}
-.offer{display:flex;align-items:center;gap:6px;font:600 25px/1.3 var(--sans);white-space:nowrap}
-.offer .pct{opacity:.9;font-size:31px}
-.offer .pct small{font-size:19px}
+.offer{font:600 17px/1.3 var(--sans);white-space:nowrap}
 .info{padding:3px 7px;border-radius:6px;background:#363636;color:var(--light-sage);text-align:center;
-  font:500 16px/1.3 var(--sans)}
+  font:500 13px/1.3 var(--sans)}
 .info b{font-weight:600}
 .info u{text-underline-offset:2px}
 
@@ -410,7 +408,7 @@ button,input,select{font:inherit}
 @media (min-width:1024px) and (max-width:1279px){
   .cta-row{gap:12px;padding:14px 16px;border-radius:16px}.cta-top{gap:14px}
   .cta-row .btn.lg{min-height:40px;padding:0 20px;font-size:14px}
-  .offer{font-size:19px}.offer .pct{font-size:24px}.offer .pct small{font-size:15px}.info{font-size:12.5px}
+  .offer{font-size:14px}.info{font-size:12px}
 }
 @media (max-width:1023px){.cta-top{flex-wrap:wrap}}
 @media (max-width:699px){
@@ -418,7 +416,7 @@ button,input,select{font:inherit}
   .cta-top{flex-direction:column;align-items:stretch;gap:16px}
   .cta-row .btn.lg{width:100%}
   .offer{white-space:normal}
-  .info{text-align:left;padding:6px 10px}
+  .info{text-align:left;padding:6px 10px;font-size:14px}
 }
 /* laptops (1280-1439px): a little less space between title, text and panel, so the panel stays on the lawn */
 @media (min-width:1280px) and (max-width:1439px){.hero-text{gap:24px}}
