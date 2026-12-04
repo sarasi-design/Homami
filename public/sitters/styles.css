@@ -106,7 +106,7 @@ button,input,select{font:inherit}
 .mode button img.g,.mode button[aria-pressed=true] img.w{display:none}
 .mode button[aria-pressed=true] img.g{display:block}
 .hero-text{display:flex;flex-direction:column;gap:32px}
-.hero h1{margin:0;font:700 var(--fs-h1)/1.12 var(--serif);text-wrap:balance}
+.hero h1{margin:0;font:700 var(--fs-h1)/1.2 var(--serif);letter-spacing:.018em;text-wrap:balance}   /* Figma: line height 120%, letter spacing 1.8% */
 .hero .sub{margin:16px 0 0;font-weight:400;font-size:var(--fs-sub);line-height:1.45;max-width:31em}
 /* CTA panel, as in Figma ("cta", 13794:7595 in "Frame 31", 13802:7666): button + offer, then a grey label with the
    founding-places line. One fixed size, in the same proportion to the hero title as in Figma (the site's title is
