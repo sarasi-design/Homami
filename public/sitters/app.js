@@ -11,7 +11,7 @@
      videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
    A cat entry can be left out: that slot keeps the dog version.
-   Steps 01-03 aren't slots: each is a scene of separate layers (phone + toy) written in index.html.
+   Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html.
    Cat mode switches on by itself as soon as at least one cat entry exists.
    ========================================================================= */
 const MEDIA = {
@@ -195,14 +195,18 @@ const MEDIA = {
   const wideQuery = window.matchMedia('(min-width:1024px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
 
-  // ---------- step 01: the price cards pop in one after another, once, when the picture comes into view ----------
-  const popBox = $('.pop') && $('.pop').parentElement;
-  if (popBox && motionOK() && 'IntersectionObserver' in window) {
-    popBox.classList.add('will-pop');
+  // ---------- steps 01 and 04: play a short entrance once, when the picture is well into view ----------
+  // 01: the price cards pop in one after another. 04: the dog bed slides in, the card drops onto it, the friends' faces bubble up.
+  // The CSS only hides things once .will-play is on, so without JavaScript (or with reduced motion) everything just shows.
+  const playOnce = (box, bottomMargin) => {
+    if (!box || !motionOK() || !('IntersectionObserver' in window)) return;
+    box.classList.add('will-play');
     new IntersectionObserver(([en], obs) => {
-      if (en.isIntersecting) { popBox.classList.add('in'); obs.disconnect(); }
-    }, { threshold: 0.3, rootMargin: '0px 0px -35% 0px' }).observe(popBox);   // well into view, not just peeking in
-  }
+      if (en.isIntersecting) { box.classList.add('in'); obs.disconnect(); }
+    }, { threshold: 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(box);   // well into view, not just peeking in
+  };
+  playOnce($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
+  playOnce($('.friends'), 15);
 
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
   const ball = $('.toy-ball');

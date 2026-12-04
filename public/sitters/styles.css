@@ -157,10 +157,26 @@ button,input,select{font:inherit}
 @media (max-width:699px){.toy-ball{--drop:80}}
 .toy-chicken{transform-origin:49.9% 70.2%;transform:rotate(var(--tilt,0deg))}
 /* 01: the phone is already there; the price cards pop in one after another, each a little bigger at first, then
-   settling to its size. app.js adds .will-pop (only with motion allowed) and .in once the picture is on screen. */
-.will-pop .pop{opacity:0;transform:scale(1.08)}
-.will-pop.in .pop{opacity:1;transform:none;transition:opacity .35s ease-out,transform .6s cubic-bezier(.2,.8,.2,1);
+   settling to its size. app.js adds .will-play (only with motion allowed) and .in once the picture is on screen. */
+.will-play .pop{opacity:0;transform:scale(1.08)}
+.will-play.in .pop{opacity:1;transform:none;transition:opacity .35s ease-out,transform .6s cubic-bezier(.2,.8,.2,1);
   transition-delay:calc(var(--d) * .35s + .15s)}
+/* 04: the dog bed glides in from the left, the recommendation card drops onto it (the fluffy bed gives a little squish
+   as it lands), then the friends' faces bubble up one after another from the bottom and keep floating gently.
+   Separate translate / rotate / scale properties so the slide, the squish and the float don't overwrite each other. */
+.friends .bed{transform-origin:50% 85%}
+.friends .bubble{transform-origin:50% 60%}
+@keyframes bed-in{from{translate:-38% 0;rotate:-5deg;opacity:0}40%{opacity:1}}
+@keyframes bed-squish{35%{scale:1.012 .975}70%{scale:.996 1.006}}
+@keyframes rec-drop{0%{translate:0 -55%;opacity:0}45%{opacity:1}65%{translate:0 2.5%}82%{translate:0 -.8%}100%{translate:0 0}}
+@keyframes bubble-in{0%{scale:.2;opacity:0}55%{scale:1.12;opacity:1}78%{scale:.96}100%{scale:1}}
+@keyframes bubble-float{50%{translate:0 -4%}}
+.will-play.friends>img{opacity:0}
+.will-play.friends.in>img{opacity:1}
+.will-play.in .bed{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both,bed-squish .55s ease-out 1.2s}
+.will-play.in .rec{animation:rec-drop .75s cubic-bezier(.3,.6,.35,1) .55s both}
+.will-play.in .bubble{animation:bubble-in .6s cubic-bezier(.3,.7,.4,1) calc(1.35s + var(--d) * .2s) both,
+  bubble-float calc(5s + var(--d) * .7s) ease-in-out calc(2.1s + var(--d) * .2s) infinite}
 /* the dog bed runs off the left edge of the page, as in the design */
 .step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
 /* section 01: the phone fills the full height and may use the space up to the page edge */
@@ -365,13 +381,15 @@ button,input,select{font:inherit}
     .step.flip .step-grid>.media{--from:calc(-1 * var(--d))}
   }
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.friends>img{animation:none!important;opacity:1!important}}
 
 /* ---------- hero video (birds) and its pause button ---------- */
 .hero>.vid-toggle{right:calc(56*var(--u));bottom:auto;top:calc(190*var(--u))}
 .hero-in{pointer-events:none}.hero-in :is(a,button,h1,p,label,input){pointer-events:auto}
 /* section 01 sits on the hero, so it doesn't slide in */
 .s1 .copy,.s1 .step-grid>.media{animation:none}
+/* section 04's picture plays its own entrance (bed, card, faces), so the box itself doesn't slide */
+.s4 .step-grid>.media{animation:none}
 /* pause button: out of sight until the pointer is over the hero, it gets keyboard focus, or the animation is paused */
 .hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
 .hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
