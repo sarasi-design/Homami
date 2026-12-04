@@ -195,6 +195,15 @@ const MEDIA = {
   const wideQuery = window.matchMedia('(min-width:1024px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
 
+  // ---------- step 01: the price cards pop in one after another, once, when the picture comes into view ----------
+  const popBox = $('.pop') && $('.pop').parentElement;
+  if (popBox && motionOK() && 'IntersectionObserver' in window) {
+    popBox.classList.add('will-pop');
+    new IntersectionObserver(([en], obs) => {
+      if (en.isIntersecting) { popBox.classList.add('in'); obs.disconnect(); }
+    }, { threshold: 0.3, rootMargin: '0px 0px -35% 0px' }).observe(popBox);   // well into view, not just peeking in
+  }
+
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
   const ball = $('.toy-ball');
   const chicken = $('.toy-chicken');
