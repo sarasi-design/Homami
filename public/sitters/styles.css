@@ -165,9 +165,11 @@ button,input,select{font:inherit}
 .s1 .step-grid>.media{--r:max(var(--gutter),(100cqw - var(--wrap)) / 2);justify-self:start;margin-right:calc(-1 * var(--r));width:min(calc(var(--sec-h) * 943 / 647),calc(100% + var(--r)));max-width:none}
 
 /* ---------- scrolling dog bands ---------- */
-.band{--tw:1104;height:131px;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
-.band.b1{--bh:166;background-image:var(--band-1)}
-.band.b2{--bh:166;background-image:var(--band-2)}
+/* the band images are one row of six 368px squares (Figma "Frame 33", 13804:7680, 2x): shown with the same square
+   size as the form's dog pattern (184px x --u), so the dogs match it at every width */
+.band{--tw:2208;--bh:368;height:calc(184*var(--u));background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
+.band.b1{background-image:var(--band-1)}
+.band.b2{background-image:var(--band-2)}
 
 /* ---------- CTA strip ---------- */
 .strip{background:var(--dark-grey);color:#fff;padding-block:16px}
@@ -283,7 +285,6 @@ button,input,select{font:inherit}
   .lockup{position:relative;z-index:1;order:-1;gap:12px;color:#fff;text-align:center}
   .lockup img{width:34px}.lockup img.word{width:185px}.lockup .tag{font-size:17px}
   .stage-left .dog{position:relative;z-index:1;order:2;left:auto;translate:none;width:min(380px,80%);margin-top:24px}
-  .band{height:110px}
   .card,.top-band .card{margin:28px 0 0;width:100%;max-width:640px;padding:28px 22px;gap:22px;font-size:16px}
   .card h1{font-size:44px}
   .card .intro{font-size:18px}
@@ -331,7 +332,6 @@ button,input,select{font:inherit}
   .s1 .step-grid{grid-template-columns:minmax(0,1fr)}
   .s1 .step-grid>.media{justify-self:center;margin-right:0;width:100%;max-width:560px}
   :root{--gutter:20px;--fs-h1:36px;--fs-sub:17px;--fs-h2:28px;--fs-lead:17px;--logo:150px;--sec-pad:48px;--copy-gap:12px}
-  .band{height:84px}
   .step-grid{grid-template-columns:minmax(0,1fr)}
   .step.flip .copy{order:0}
   .copy{padding-block:var(--sec-pad) 24px}
@@ -422,3 +422,5 @@ button,input,select{font:inherit}
 }
 /* laptops (1280-1439px): a little less space between title, text and panel, so the panel stays on the lawn */
 @media (min-width:1280px) and (max-width:1439px){.hero-text{gap:24px}}
+/* tablets and phones: the form's dog pattern is drawn 1150px wide there, so the bands use the same square size */
+@media (max-width:1023px){.band{height:calc(184px * 1150 / 1728)}}
