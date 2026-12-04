@@ -152,16 +152,18 @@ button,input,select{font:inherit}
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
 /* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
    03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
-   (app.js adds .will-play / .in, only with motion allowed). */
+   (app.js adds .will-play / .in, only with motion allowed; .out plays it backwards when you scroll back up). */
 .toy-ball{--drop:150;transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
 /* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
 @media (max-width:699px){.toy-ball{--drop:80}}
 .toy-chicken{transform-origin:49.9% 70.2%}
 @keyframes chicken-lean{40%{rotate:12deg}}
 .will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}
+.will-play.out .toy-chicken{animation:chicken-lean 1.2s ease-in-out reverse}
 /* 01: the phone is already there; the price cards pop in one after another, each a little bigger at first, then
    settling to its size. app.js adds .will-play (only with motion allowed) and .in once the picture is on screen. */
 .will-play .pop{opacity:0;transform:scale(1.08)}
+.will-play.out .pop{transition:opacity .3s ease-in,transform .3s ease-in;transition-delay:calc((2 - var(--d)) * .12s)}   /* backwards, last card first */
 .will-play.in .pop{opacity:1;transform:none;transition:opacity .35s ease-out,transform .6s cubic-bezier(.2,.8,.2,1);
   transition-delay:calc(var(--d) * .35s + .15s)}
 /* 04: the dog bed glides in from the left, the recommendation card drops onto it (the fluffy bed gives a little squish
@@ -175,11 +177,15 @@ button,input,select{font:inherit}
 @keyframes bubble-in{0%{scale:.2;opacity:0}55%{scale:1.12;opacity:1}78%{scale:.96}100%{scale:1}}
 @keyframes bubble-float{50%{translate:0 -4%}}
 .will-play.friends>img{opacity:0}
-.will-play.friends.in>img{opacity:1}
+.will-play.friends:is(.in,.out)>img{opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
 .will-play.in .bed{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both,bed-squish .55s ease-out 1.2s}
 .will-play.in .rec{animation:rec-drop .75s cubic-bezier(.3,.6,.35,1) .55s both}
 .will-play.in .bubble{animation:bubble-in .6s cubic-bezier(.3,.7,.4,1) calc(1.35s + var(--d) * .2s) both,
   bubble-float calc(5s + var(--d) * .7s) ease-in-out calc(2.1s + var(--d) * .2s) infinite}
+/* scrolling back up: the same moves backwards and quicker, last in first out (faces, then card, then bed) */
+.will-play.out .bubble{animation:bubble-in .4s ease-in calc((2 - var(--d)) * .1s) reverse both}
+.will-play.out .rec{animation:rec-drop .5s ease-in .3s reverse both}
+.will-play.out .bed{animation:bed-in .7s ease-in .5s reverse both}
 /* the dog bed runs off the left edge of the page, as in the design */
 .step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
 /* section 01: the phone fills the full height and may use the space up to the page edge */

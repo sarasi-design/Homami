@@ -195,18 +195,24 @@ const MEDIA = {
   const wideQuery = window.matchMedia('(min-width:1024px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
 
-  // ---------- steps 01 and 04: play a short entrance once, when the picture is well into view ----------
-  // 01: the price cards pop in one after another. 04: the dog bed slides in, the card drops onto it, the friends' faces bubble up.
+  // ---------- steps 01, 03 and 04: a short entrance when the picture is well into view, played backwards on the way up ----------
+  // 01: the price cards pop in one after another. 03: the chicken leans right and back. 04: the dog bed slides in, the card
+  // drops onto it, the friends' faces bubble up. Like the rope ball in 02, scrolling back up undoes it (.out), so it plays
+  // again next time. Scrolling on down past it leaves it as it is.
   // The CSS only hides things once .will-play is on, so without JavaScript (or with reduced motion) everything just shows.
-  const playOnce = (box, bottomMargin) => {
+  const swap = (box, from, to) => { box.classList.remove(from); void box.offsetWidth; box.classList.add(to); };   // the reflow restarts the CSS animations
+  const playOnView = (box, bottomMargin) => {
     if (!box || !motionOK() || !('IntersectionObserver' in window)) return;
     box.classList.add('will-play');
-    new IntersectionObserver(([en], obs) => {
-      if (en.isIntersecting) { box.classList.add('in'); obs.disconnect(); }
+    new IntersectionObserver(([en]) => {
+      const played = box.classList.contains('in');
+      if (en.isIntersecting && !played) swap(box, 'out', 'in');
+      // back below the line = the visitor scrolled up (leaving through the top means they scrolled on down: keep it)
+      else if (!en.isIntersecting && played && en.boundingClientRect.bottom > en.rootBounds.bottom) swap(box, 'in', 'out');
     }, { threshold: 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(box);   // well into view, not just peeking in
   };
-  playOnce($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
-  playOnce($('.friends'), 15);
+  playOnView($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
+  playOnView($('.friends'), 15);
 
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
   const ball = $('.toy-ball');
@@ -227,7 +233,7 @@ const MEDIA = {
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
   };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
-  playOnce(chicken && chicken.parentElement, 25);
+  playOnView(chicken && chicken.parentElement, 25);
   if (ball) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
