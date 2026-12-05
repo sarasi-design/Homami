@@ -97,11 +97,11 @@ button,input,select{font:inherit}
   min-height:44px;padding:0 18px;cursor:pointer;opacity:.8}
 .lang button[aria-pressed=true]{opacity:1}
 .lang button:first-child{border-right:1px solid #fff;border-radius:0}
-.mode{display:flex;background:#1a2c0c;border:2px solid #fff;border-radius:120px;padding:0}
+/* dog / cat switch: Figma "switcher+text" (13597:6768), 168 x 48 with 32px icons, drawn x0.78 like the hero panel */
+.mode{display:flex;background:var(--dark-grey);border:2px solid #fff;border-radius:120px;padding:0}
 .mode button{display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:120px;
-  padding:4px 14px;min-height:32px;cursor:pointer;transition:background .2s}
-/* small control: clearly smaller than the main button */
-.mode button img{width:22px;height:22px}
+  padding:4px 20px;min-height:33px;cursor:pointer;transition:background .2s}
+.mode button img{width:25px;height:25px}
 .mode button[aria-pressed=true]{background:#fff}
 .mode button img.g,.mode button[aria-pressed=true] img.w{display:none}
 .mode button[aria-pressed=true] img.g{display:block}
@@ -111,17 +111,18 @@ button,input,select{font:inherit}
 /* CTA panel, as in Figma ("cta", 13794:7595 in "Frame 31", 13802:7666): button + offer, then a grey label with the
    founding-places line. One fixed size, in the same proportion to the hero title as in Figma (the site's title is
    56px against Figma's 72, so the panel is Figma's x 0.78; the label is rounded up to 13px to stay readable). */
-.cta-row{align-self:flex-start;display:flex;flex-direction:column;gap:20px;padding:20px;border-radius:20px;
+.cta-row{align-self:flex-start;display:flex;flex-direction:column;gap:19px;padding:19px;border-radius:19px;
   background:var(--dark-grey);color:#fff;text-shadow:none;letter-spacing:.01em}
-.cta-top{display:flex;align-items:center;gap:20px}
+.cta-top{display:flex;align-items:center;gap:19px}
 .cta-row .btn.lg{min-height:48px;padding:0 28px;font:600 17px/1.3 var(--sans);letter-spacing:.01em}
 .cta-row .btn:hover{background:var(--light-sage)}
 .cta-row p{margin:0}
-.offer{font:600 17px/1.3 var(--sans);white-space:nowrap}
-.info{padding:3px 7px;border-radius:6px;background:#363636;color:var(--light-sage);text-align:center;
-  font:500 13px/1.3 var(--sans)}
+/* "0% commission forever" is a link down to the founding section */
+.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.offer:hover{text-decoration-thickness:2px}
+.info{padding:3px 7px;border-radius:6px;background:#444443;color:var(--light-sage);text-align:center;
+  font:500 13px/1.3 var(--sans);letter-spacing:.01em}
 .info b{font-weight:600}
-.info u{text-underline-offset:2px}
 
 /* ---------- step sections: one grid for all of them ---------- */
 /* Text column + image column. Images are the Figma exports, cropped to their subject with --mx/--mw/--mh/--my
@@ -233,9 +234,11 @@ button,input,select{font:inherit}
 .top-band .card{margin-top:calc(158*var(--u))}
 
 .card .over{margin:0;font-weight:600;font-size:max(12px,calc(14*var(--cu)));color:var(--dark-sage);letter-spacing:.02em}
-.card h2{margin:calc(12*var(--cu)) 0;font:700 calc(32*var(--cu))/1.3 var(--serif);color:var(--dark-grey)}
+.card h2{margin:0 0 calc(12*var(--cu));font:700 calc(32*var(--cu))/1.3 var(--serif);color:var(--dark-grey)}
 .card .lead{margin:0;font-weight:500;font-size:max(14px,calc(16*var(--cu)));line-height:1.4;color:var(--medium-grey)}
-.benefit{background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
+.benefit{display:flex;gap:calc(12*var(--cu));align-items:flex-start;background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
+.benefit img{flex:none;width:39px;height:57px;margin:-1.5px}   /* Figma's icon box is 36 x 53.6; the drawing spills 1.5px around it */
+.benefit p{margin:0;display:flex;flex-direction:column;gap:4px;line-height:1.3}
 .benefit b{display:block;font-weight:600;font-size:calc(24*var(--cu));line-height:1.3}
 .benefit span{font-weight:500;font-size:max(12px,calc(14*var(--cu)))}
 .fields{display:flex;flex-direction:column;gap:calc(16*var(--cu))}
@@ -289,12 +292,15 @@ button,input,select{font:inherit}
   padding:12px 20px;border-radius:999px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* footer */
-.foot{background:var(--dark-grey);color:#fff}
-.foot-in{display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;padding-block:28px}
-.foot-logo{width:120px;height:auto}
-.foot p{margin:0;flex:1;min-width:220px;font-size:var(--fs-small);opacity:.85}
-.foot a{color:#fff;font-weight:600;font-size:var(--fs-small);text-underline-offset:3px}
+/* footer: Figma "footer-CTA" (13817:6250): logo and tagline on the left, "Back to top" on the right, 32px around */
+.foot{background:var(--dark-grey);color:#fff;border-top:1px solid #fff}
+.foot-in{display:flex;align-items:center;gap:16px;padding:max(24px,calc(32*var(--u)))}
+.foot-brand{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:max(12px,calc(16*var(--u)))}
+.foot-logo{display:block;width:max(140px,calc(182*var(--u)));height:auto}
+.foot p{margin:0;font:500 max(15px,calc(16*var(--u)))/1.375 var(--sans);color:#f2f1ee}
+.foot a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;
+  font:600 max(18px,calc(24*var(--u)))/1.3 var(--sans)}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* 404 */
 .nf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--light-sage)}
@@ -409,17 +415,13 @@ button,input,select{font:inherit}
 
 /* ---------- sign-up panel (opens from every "Become a founding sitter" button) ---------- */
 .panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;
-  overflow-y:auto;overscroll-behavior:contain;background-color:var(--dark-grey);
-  background-image:linear-gradient(rgba(38,38,37,.7),rgba(38,38,37,.7)),var(--pattern);
-  background-size:auto,1728px auto;background-position:0 0,left calc(-97px);
-  background-repeat:no-repeat,repeat;background-attachment:local,local}
+  overflow-y:auto;overscroll-behavior:contain;background:#fff}
 .panel::backdrop{background:rgba(20,20,18,.45)}
-.panel .stage{background:none;margin-inline:auto;min-height:100%;overflow:visible}
-.panel .stage::before{display:none}
+.panel .join{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .panel-close{position:fixed;top:24px;right:24px;z-index:5;width:48px;height:48px;border-radius:50%;
   border:0;background:#fff;color:var(--dark-sage);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .panel-close svg{width:22px;height:22px}
-.panel-close:focus-visible{outline:3px solid var(--ring-on-dark);outline-offset:3px}
+.panel-close:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .panel[open]{animation:panel-up .5s cubic-bezier(.2,.7,.3,1)}
   .panel[open]::backdrop{animation:fade-in .5s ease}
@@ -430,10 +432,7 @@ button,input,select{font:inherit}
   @keyframes fade-in{from{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){.strip,.strip.show{transition:none}}
-@media (max-width:1279px){
-  .panel{background-size:auto,1150px auto;background-position:0 0,left top}
-  .panel .stage{padding-top:72px}
-}
+@media (max-width:1279px){.panel .join{padding-top:72px}}
 
 /* hero CTA panel: same fixed size everywhere, except small desktops (1024-1279px), where the lawn is too short for
    it and the whole hero is already smaller (title 42px): there it shrinks with the title. Phones: it stacks. */
@@ -454,3 +453,30 @@ button,input,select{font:inherit}
 @media (min-width:1280px) and (max-width:1439px){.hero-text{gap:24px}}
 /* tablets and phones: the form's dog pattern is drawn 1150px wide there, so the bands use the same square size */
 @media (max-width:1023px){.band{height:calc(184px * 1150 / 1728)}}
+
+/* ---------- sign-up section: Figma "form" (13817:6612): white, the walking corgi on the left (791 of the 1728 grid),
+   the card on the right (677), 41 apart, 48 from the left edge and 172 from the right ---------- */
+.join{background:#fff;padding:calc(44*var(--u)) calc(172*var(--u)) calc(44*var(--u)) calc(48*var(--u))}   /* the frame is 996 tall: the 908 dog frame leaves 44 above and below */
+.join-in{display:grid;grid-template-columns:minmax(0,791fr) minmax(0,677fr);gap:calc(41*var(--u));align-items:center}
+/* the picture is the dog trimmed from Figma's 791 x 908 frame: 782 wide, 9px from its top, 58 from its bottom */
+.join-dog{display:block;width:calc(782 / 791 * 100%);height:auto;margin:calc(9*var(--u)) 0 calc(58*var(--u))}
+.join .card{margin:0;width:100%;max-width:677px}
+@media (max-width:1279px){
+  .join{padding:56px var(--gutter)}
+  .join-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px}
+  .join-dog{margin:0}
+  .join .card{margin:0;padding:28px 22px}
+}
+@media (max-width:899px){
+  .join-in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px}
+  .join-dog{width:min(300px,60%)}
+  .join .card{max-width:640px}
+}
+@media (max-width:699px){
+  .join{padding:40px 16px}
+  .join-dog{display:none}
+  .foot-in{padding:24px 20px}
+  .foot-logo{width:140px}
+  .foot p{font-size:15px}
+  .foot a{padding:0 4px;font-size:18px}
+}

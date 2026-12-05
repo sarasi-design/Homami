@@ -36,8 +36,8 @@
             <button type="button" aria-pressed="false" data-lang="es">ES</button>
           </div>
           <div class="mode" role="group" aria-label="Dog or cat mode">
-            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog mode"><img class="g" src="assets/icon-dog-green.png" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.png" alt="" width="32" height="32"></button>
-            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat mode"><img class="g" src="assets/icon-cat-green.png" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.png" alt="" width="32" height="32"></button>
+            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog mode"><img class="g" src="assets/icon-dog-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.svg" alt="" width="32" height="32"></button>
+            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat mode"><img class="g" src="assets/icon-cat-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.svg" alt="" width="32" height="32"></button>
           </div>
         </div>
       </div>
@@ -49,9 +49,9 @@
         <div class="cta-row">
           <div class="cta-top">
             <a class="btn light lg" href="#join">Become a founding sitter</a>
-            <p class="offer">0% commission forever</p>
+            <a class="offer" href="#founding">0% commission forever</a>
           </div>
-          <p class="info"><b>Founding places are limited to <u>50 per province</u>.</b> Claim yours before they go.</p>
+          <p class="info"><b>Founding places are limited to 50 per province.</b> Claim yours before they go.</p>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@
 
   <div class="band b2" data-dir="1" aria-hidden="true"></div>
 
-  <section class="step founding" style="--bg:#fff" aria-labelledby="s5">
+  <section class="step founding" id="founding" style="--bg:#fff" aria-labelledby="s5">
     <div class="wrap step-grid">
       <div class="copy">
         <h2 id="s5">0% Commission forever!</h2>
@@ -142,21 +142,15 @@
     </div>
   </div>
 
-  <section class="stage on-dark" id="join" aria-labelledby="join-title">
-    <div class="stage-left">
-      <div class="lockup">
-        <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
-        <span class="tag">Home of the best pet sitters</span>
-      </div>
-      <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701" loading="lazy">
-    </div>
-
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="join-in">
+    <img class="join-dog" src="assets/corgi-walking.webp" alt="" width="782" height="841" loading="lazy">
     <form class="card" id="signup" novalidate>
       <div>
-                <h2 id="join-title">Become a founding sitter</h2>
+        <h2 id="join-title">Become a founding sitter</h2>
         <p class="lead">Create your account and join the sitter community.</p>
       </div>
-      <div class="benefit"><b>0% commission. Forever.</b><span>Available to up to 50 founding sitters in your province.</span></div>
+      <div class="benefit"><img src="assets/icon-benefit.svg" alt="" width="39" height="57"><p><b>0% commission. Forever.</b><span>Available to up to 50 founding sitters in your province.</span></p></div>
 
       <div class="fields">
         <div class="row2">
@@ -206,25 +200,24 @@
         <p class="small">No download needed. Use the web app in your browser.</p>
       </div>
     </form>
+    </div>
   </section>
   <!-- Sign-up panel: the buttons open it; the form above moves in while it's open -->
   <dialog class="panel" id="join-panel" aria-labelledby="join-title">
     <button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <div class="stage on-dark">
-      <div class="stage-left">
-        <div class="lockup">
-          <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
-          <span class="tag">Home of the best pet sitters</span>
-        </div>
-        <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701" loading="lazy">
+    <div class="join">
+      <div class="join-in">
+        <img class="join-dog" src="assets/corgi-walking.webp" alt="" width="782" height="841" loading="lazy">
       </div>
     </div>
   </dialog>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <img src="assets/logo-word.svg" alt="Homami" width="185" height="50" class="foot-logo">
-      <p>Home of the best pet sitters</p>
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="assets/logo-foot.svg" alt="Homami" width="182" height="46" class="foot-logo">
+        <p>Home of the best pet sitters</p>
+      </div>
       <a href="#top">Back to top</a>
     </div>
   </footer>

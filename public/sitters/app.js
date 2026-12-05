@@ -360,7 +360,7 @@ const MEDIA = {
     strip.inert = !show;
   };
   if (panel) {
-    const card = $('#signup'), home = $('#join'), panelStage = $('.stage', panel);
+    const card = $('#signup'), home = $('#join'), panelStage = $('.join-in', panel);
     const openPanel = () => {
       if (panel.open) return;
       panel.classList.remove('closing');
