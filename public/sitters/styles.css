@@ -358,7 +358,7 @@ button,input,select{font:inherit}
   .hero-text{padding-left:0;max-width:640px;gap:28px}
   .hero-text p,.hero h1{text-shadow:0 1px 12px rgba(0,0,0,.25)}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
-  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(86%,500px);margin:0 2% calc(var(--wh) * 0.06) auto}
+  .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(60%,360px);margin:0 2% calc(var(--wh) * 0.06) auto}   /* medium: on phones the whole hero fits one screen */
 }
 /* phones and tablets held upright: one column, text above its picture. Side by side, the pictures were too small there.
    Each picture shows only its subject (--c0 to --c1, in the scene's Figma px): the empty space beside the phone or the dog
