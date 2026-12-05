@@ -27,6 +27,11 @@ const MEDIA = {
     // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
     dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' }
   },
+  founding: {
+    // the corgi with the diamond collar: lifts its chin proudly, the diamond sparkles, pants, back to the same pose (6 s)
+    // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
+    dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
+  },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
   }
