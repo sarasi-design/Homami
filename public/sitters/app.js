@@ -6,6 +6,7 @@
      video  looping .mp4 (muted, no sound needed)                     optional
      replayEvery  seconds to rest on the last frame between plays,    optional
                   or [min, max] for a different random rest each time
+     once   play one time and stay on the last frame (plays again when it comes back into view)   optional
      transparent  the video has a see-through background (.webm); browsers that
                   can't show that (Safari, iPhone and iPad) keep the still image   optional
      videoMinWidth  only play the video from this screen width up     optional
@@ -33,9 +34,10 @@ const MEDIA = {
     dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
   'join-dog': {
-    // the corgi by the sign-up form: wags its long tail, sits down and pants ~3 s, stands back up (the same clip backwards) and sits again.
-    // A plain mp4 on pure white (the section is white), so it plays everywhere, iPhone included, with its soft shadow.
-    dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', alt: '' }
+    // the corgi by the sign-up form: wags its long tail and sits down (6 s), then stays sitting on the last frame.
+    // Plays again when the form comes back into view. A plain mp4 on pure white (the section is white), so it plays
+    // everywhere, iPhone included, with its soft shadow.
+    dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' }
   },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
@@ -85,7 +87,7 @@ const MEDIA = {
     });
   }, { threshold: 0.15 }) : null;
 
-  const setVideo = (slot, src, replayEvery) => {
+  const setVideo = (slot, src, replayEvery, once) => {
     let v = $('video', slot), btn = $('.vid-toggle', slot) || (slot.closest('[aria-hidden="true"]') && $('.hero > .vid-toggle'));
     if (!src || !motionOK()) {
       if (v) { io && io.unobserve(v); v.remove(); }
@@ -96,9 +98,11 @@ const MEDIA = {
     if (v && v.getAttribute('src') === src) return;
     if (!v) {
       v = document.createElement('video');
-      v.muted = true; v.loop = !replayEvery; v.playsInline = true; v.preload = 'none';
+      v.muted = true; v.loop = !replayEvery && !once; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.addEventListener('playing', () => slot.classList.add('playing'));
+      // played once and done: the pause button has nothing left to pause
+      if (once) { v.addEventListener('ended', () => { if (btn) btn.hidden = true; }); v.addEventListener('play', () => { if (btn) btn.hidden = false; }); }
       if (replayEvery) {
         // play once, rest on the last frame, then play again after `replayEvery` seconds (or a random time in [min, max])
         v.addEventListener('ended', () => {
@@ -144,7 +148,7 @@ const MEDIA = {
     if (source) source.srcset = m.wide || m.stack || m.img;
     const wideEnough = !m.videoMinWidth || window.matchMedia(`(min-width:${m.videoMinWidth}px)`).matches;
     const canShow = !m.transparent || transparentVideoOK;
-    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery);
+    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery, m.once);
   };
 
   const catReady = Object.values(MEDIA).some(e => e.cat);

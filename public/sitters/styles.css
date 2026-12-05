@@ -487,3 +487,4 @@ button,input,select{font:inherit}
 .founding-dog video{left:calc(93 / 1199 * 100%);top:calc(-180 / 1030 * 100%);width:calc(900 / 1199 * 100%);height:auto;aspect-ratio:3/4;object-fit:contain}
 .founding-dog:not(.playing) video{opacity:0}
 .founding-dog .vid-toggle{bottom:auto;top:12px}   /* its bottom edge is cut by the section */
+.vid-toggle[hidden]{display:none}
