@@ -1,7 +1,7 @@
 /*
 VOICE   warm, playful, trustworthy: a neighbourhood word-of-mouth network for pet sitters
 IDEA    Sara's Figma landing. The hero is a 21:9 photo card (max 1420px); everything below it sits on a
-        real grid (1280px max, fluid type scale) so text and buttons keep sensible sizes at every width
+        real grid (1080px max, fluid type scale) so text and buttons keep sensible sizes at every width
 PICTURE photo sections exported from Figma; text, form and controls are live HTML
 COLOUR  Homami tokens: dark sage, primary sage, salmon, light sage, dark grey
 TYPE    Merriweather Bold for headlines, Work Sans for everything else
@@ -24,7 +24,7 @@ HOW TO CHANGE VISUALS
   --salmon:#fee7e9;--pale-gold:#fff7e6;--soft-grey:#cccbc9;--field-border:#8a8987;--medium-grey:#666664;
   --dark-grey:#262625;--error:#c84c22;--ring:#22450f;--ring-on-dark:#c9e3b3;
   --serif:"Merriweather",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;
-  --wrap:1280px;--fs-small:15px;
+  --wrap:1080px;--fs-small:15px;
   /* fixed sizes per format (desktop here; tablet and phone at the bottom): text, icons and buttons don't resize with the window */
   --gutter:64px;--fs-h1:56px;--fs-sub:22px;--fs-h2:44px;--fs-lead:20px;--logo:200px;
   --sec-pad:96px;--col-gap:80px;--copy-gap:16px;--sec-h:540px;
@@ -235,8 +235,8 @@ button,input,select{font:inherit}
 .card .over{margin:0;font-weight:600;font-size:max(12px,calc(14*var(--cu)));color:var(--dark-sage);letter-spacing:.02em}
 .card h2{margin:0 0 calc(12*var(--cu));font:700 calc(32*var(--cu))/1.3 var(--serif);color:var(--dark-grey)}
 .card .lead{margin:0;font-weight:500;font-size:max(14px,calc(16*var(--cu)));line-height:1.4;color:var(--medium-grey)}
-.benefit{display:flex;gap:calc(12*var(--cu));align-items:flex-start;background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
-.benefit img{flex:none;width:39px;height:57px;margin:-1.5px}   /* Figma's icon box is 36 x 53.6; the drawing spills 1.5px around it */
+.benefit{display:flex;gap:calc(12*var(--cu));align-items:center;background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
+.benefit img{flex:none;width:34.7px;height:50.7px;margin:-1.33px}   /* Figma's icon box is 32 x 47.7, centred; the drawing spills 1.33px around it */
 .benefit p{margin:0;display:flex;flex-direction:column;gap:4px;line-height:1.3}
 .benefit b{display:block;font-weight:600;font-size:calc(24*var(--cu));line-height:1.3}
 .benefit span{font-weight:500;font-size:max(12px,calc(14*var(--cu)))}
@@ -338,7 +338,7 @@ button,input,select{font:inherit}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
   .hero-dog{left:calc(1587/3088*100%);top:calc(206/910*100%);width:calc(722/3088*100%)}
-  /* logo, switches and text sit on the same column as the sections below (max 1280px, page margins) */
+  /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
   .hero-in{--edge:calc(max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2));left:var(--edge);right:var(--edge)}
   .hero-text{padding-left:0}
 }
@@ -512,3 +512,14 @@ button,input,select{font:inherit}
    left and the card on the right, then the footer */
 .done-page .card .back{text-align:left}
 .done-page .card .back a{color:inherit}
+
+/* wide screens: text sits in the 1080px column; pictures may reach up to 200px into the side margin
+   (on the side they're on), so they keep their size and the titles don't break onto extra lines */
+@media (min-width:1280px){
+  .step:not(.s1) .step-grid{--W:min(var(--wrap),100% - 2 * var(--gutter));--ext:clamp(0px,(100% - var(--W)) / 2 - 24px,200px);
+    width:calc(var(--W) + var(--ext));margin-left:calc((100% - var(--W)) / 2);margin-right:0}
+  .step.flip:not(.s1) .step-grid{margin-left:calc((100% - var(--W)) / 2 - var(--ext))}
+  /* the form lines up with the column's right edge; the dog may reach into the margin on its side */
+  .join{--side:calc((100cqw - var(--wrap)) / 2);padding-left:max(calc(48*var(--u)),var(--side) - 200px);padding-right:max(calc(172*var(--u)),var(--side))}
+  .foot-in{padding-inline:max(24px,calc(32*var(--u)),(100cqw - var(--wrap)) / 2)}
+}
