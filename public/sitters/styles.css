@@ -55,7 +55,7 @@ button,input,select{font:inherit}
 .btn:hover{background:#3b3b39}
 .btn:active{transform:scale(.98)}
 .btn.lg{min-height:56px;padding:0 30px;font-size:18px}
-.btn.light{background:#fff;color:var(--dark-sage)}
+.btn.light{background:#fff;color:var(--dark-grey)}
 .btn.light:hover{background:var(--light-sage)}
 
 /* ---------- media slots (image, or looping video on top of its poster) ---------- */
@@ -488,3 +488,11 @@ button,input,select{font:inherit}
 .founding-dog:not(.playing) video{opacity:0}
 .founding-dog .vid-toggle{bottom:auto;top:12px}   /* its bottom edge is cut by the section */
 .vid-toggle[hidden]{display:none}
+
+/* pause buttons on the videos: they only appear when the pointer is over the video (or on keyboard focus, or once paused,
+   so the play button stays findable). Touch screens have no hover, so there they stay faintly visible: everyone can stop motion. */
+@media (hover:hover){
+  .media>.vid-toggle{opacity:0;transition:opacity .25s ease}
+  .media:hover>.vid-toggle,.media>.vid-toggle:focus-visible,.media>.vid-toggle[aria-label="Play animation"]{opacity:.85}
+  .media>.vid-toggle:hover{opacity:1}
+}
