@@ -118,8 +118,9 @@ button,input,select{font:inherit}
 .cta-row .btn:hover{background:var(--light-sage)}
 .cta-row p{margin:0}
 /* "0% commission forever" is a link down to the founding section */
-.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:3px}
-.offer:hover{text-decoration-thickness:2px}
+.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:none}
+.offer span{text-decoration:underline;text-underline-offset:3px}   /* only "0% commission" is underlined */
+.offer:hover span{text-decoration-thickness:2px}
 .cta-top .offer{flex:1;text-align:center}   /* centred in the space between the button and the panel's right edge */
 .info{padding:3px 7px;border-radius:6px;background:#444443;color:var(--light-sage);text-align:center;
   font:500 13px/1.3 var(--sans);letter-spacing:.01em}
