@@ -117,13 +117,11 @@ button,input,select{font:inherit}
 .cta-row .btn.lg{min-height:48px;padding:0 28px;font:600 17px/1.3 var(--sans);letter-spacing:.01em}
 .cta-row .btn:hover{background:var(--light-sage)}
 .cta-row p{margin:0}
-/* "0% commission forever": plain text (the button next to it is the action), "0% commission" underlined as in Figma */
-.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:none}
-.offer span{text-decoration:underline;text-underline-offset:3px}   /* only "0% commission" is underlined */
+/* "0% commission forever": plain text (the button next to it is the action), all of it underlined */
+.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:3px}
 .cta-top .offer{flex:1;text-align:center}   /* centred in the space between the button and the panel's right edge */
 .info{padding:3px 7px;border-radius:6px;background:#444443;color:var(--light-sage);text-align:center;
-  font:500 13px/1.3 var(--sans);letter-spacing:.01em}
-.info b{font-weight:600}
+  font:400 13px/1.3 var(--sans);letter-spacing:.01em}   /* all regular (Sara, Dec 5): a quiet note, not a push */
 
 /* ---------- step sections: one grid for all of them ---------- */
 /* Text column + image column. Images are the Figma exports, cropped to their subject with --mx/--mw/--mh/--my

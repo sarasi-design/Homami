@@ -34,7 +34,7 @@ const MEDIA = {
     dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
   'join-dog': {
-    // the corgi by the sign-up form: wags its long tail and sits down (6 s), then stays sitting on the last frame.
+    // the corgi by the sign-up form (short smooth coat, like the other corgis): wags its long tail and sits down (6 s), then stays sitting.
     // Plays again when the form comes back into view. A plain mp4 on pure white (the section is white), so it plays
     // everywhere, iPhone included, with its soft shadow.
     dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' }
