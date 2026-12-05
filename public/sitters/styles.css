@@ -360,17 +360,22 @@ button,input,select{font:inherit}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
   .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(86%,500px);margin:0 2% calc(var(--wh) * 0.06) auto}
 }
-/* phones: one column, text above its picture */
-@media (max-width:699px){
+/* phones and tablets held upright: one column, text above its picture. Side by side, the pictures were too small there.
+   Each picture shows only its subject (--c0 to --c1, in the scene's Figma px): the empty space beside the phone or the dog
+   is cut off, so the subject itself fills the width, up to 600px, lined up with the text. The bed in 04 runs further off the left edge. */
+@media (max-width:1023px){
   .step{height:auto}
-  .s1 .step-grid{grid-template-columns:minmax(0,1fr)}
-  .s1 .step-grid>.media{justify-self:center;margin-right:0;width:100%;max-width:560px}
-  :root{--gutter:20px;--fs-h1:36px;--fs-sub:17px;--fs-h2:28px;--fs-lead:17px;--logo:150px;--sec-pad:48px;--copy-gap:12px}
-  .step-grid{grid-template-columns:minmax(0,1fr)}
+  .step-grid,.s1 .step-grid{grid-template-columns:minmax(0,1fr)}
   .step.flip .copy{order:0}
-  .copy{padding-block:var(--sec-pad) 24px}
-  .step-grid>.media,.step.flip .step-grid>.media{justify-self:center;max-width:min(100%,560px)}
-  .founding .step-grid>.media{max-width:min(100%,420px)}
+  .copy{padding-block:var(--sec-pad) 24px;max-width:600px}
+  .step .step-grid>.media.layers{--vis:min(100%,600px);--cw:calc(var(--c1) - var(--c0));
+    justify-self:start;max-width:none;margin-right:0;
+    width:calc(var(--vis) * var(--mw) / var(--cw));
+    margin-left:calc(var(--vis) * var(--c0) / var(--cw) * -1)}   /* the subject starts on the text's left edge */
+}
+/* phones */
+@media (max-width:699px){
+  :root{--gutter:20px;--fs-h1:36px;--fs-sub:17px;--fs-h2:28px;--fs-lead:17px;--logo:150px;--sec-pad:48px;--copy-gap:12px}
   .strip{padding-block:12px}
   /* on phones the bar is just the button */
   .strip p{display:none}
