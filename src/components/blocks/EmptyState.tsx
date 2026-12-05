@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import dogUnderRug from '../../assets/empty-dog-rug.webp'
-import dogUnderRugMoving from '../../assets/empty-dog-rug.gif'
+import corgi from '../../assets/empty-corgi.webp'
+import corgiMoving from '../../assets/empty-corgi-moving.webp'
 
 /**
  * EmptyState — what a list shows when there's nothing in it yet (Figma "No activity to show",
- * on profiles' Recent activity). Not a box or a banner: an illustration, a short title
+ * on profiles' Recent activity). Not a box or a banner: a picture, a short title
  * (Body Bold, Dark sage) and one or two lines in Label Medium grey, centred, with an optional
  * action underneath. Use Note for tips and information instead.
- * The dog under the rug moves (Sara, Nov 16, 2026): an animated GIF with a transparent background (only the
- * background: the rug keeps its white stripes), made for white pages. It plays once and stops, no loop.
- * People who ask their phone for less motion see the still picture instead.
- * It plays again each time you open a page (Sara, Nov 16, 2026): browsers remember a GIF that has finished, so
+ * The picture is Homami's corgi, the same one as on the sitter landing (Sara, Dec 5, 2026): its head pops out
+ * of a light-sage hole (#EEF2EC), and it tilts its head once (an animated WebP, transparent, made from the
+ * landing's hero video), then stays still. Photos of our corgi (later the cat) for emotional moments in the app,
+ * illustrations only in banners. People who ask their phone for less motion see the still picture instead.
+ * It plays again each time you open a page: browsers remember an animation that has finished, so
  * each empty state gets its own fresh copy of the (already downloaded) file.
  */
 export interface EmptyStateProps {
@@ -32,7 +33,7 @@ function useMovingDog() {
   useEffect(() => {
     let url: string | null = null
     let cancelled = false
-    movingDog ??= fetch(dogUnderRugMoving).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('No dog'))))
+    movingDog ??= fetch(corgiMoving).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('No dog'))))
     movingDog
       .then((blob) => {
         if (cancelled) return
@@ -41,7 +42,7 @@ function useMovingDog() {
       })
       .catch(() => {
         movingDog = null
-        if (!cancelled) setSrc(dogUnderRugMoving)
+        if (!cancelled) setSrc(corgiMoving)
       })
     return () => {
       cancelled = true
@@ -55,14 +56,14 @@ function MovingDog({ className }: { className: string }) {
   const src = useMovingDog()
   return (
     <picture className="flex w-full justify-center">
-      <source srcSet={dogUnderRug} media="(prefers-reduced-motion: reduce)" />
-      <img src={src ?? dogUnderRug} alt="" aria-hidden className={className} draggable={false} />
+      <source srcSet={corgi} media="(prefers-reduced-motion: reduce)" />
+      <img src={src ?? corgi} alt="" aria-hidden className={className} draggable={false} />
     </picture>
   )
 }
 
 export function EmptyState({ title, children, image, action }: EmptyStateProps) {
-  const pictureClass = 'w-full max-w-[361px] select-none rounded-card'
+  const pictureClass = 'w-[200px] max-w-full select-none'
   return (
     <div className="flex flex-col items-center gap-m py-l text-center">
       {image === undefined ? (
