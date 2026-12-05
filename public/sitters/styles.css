@@ -500,3 +500,11 @@ button,input,select{font:inherit}
   .media:hover>.vid-toggle,.media>.vid-toggle:focus-visible,.media>.vid-toggle[aria-label="Play animation"]{opacity:.85}
   .media>.vid-toggle:hover{opacity:1}
 }
+
+/* language switch: hidden until the Spanish version is ready (the dog/cat switch stays) */
+.lang[hidden]{display:none}
+/* "Skip to content": off screen until it gets keyboard focus, then shown top left */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;border-radius:999px;background:#fff;color:var(--dark-grey);
+  font-weight:600;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:top .15s}
+.skip:focus{top:12px}
+#content:focus{outline:none}

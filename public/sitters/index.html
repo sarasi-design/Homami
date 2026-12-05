@@ -18,6 +18,7 @@
 <script src="pet.js"></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <main class="page">
 
   <header class="hero on-dark" id="top">
@@ -31,7 +32,7 @@
           <img src="assets/logo.svg" alt="" width="230" height="50">
         </a>
         <div class="tools">
-          <div class="lang" role="group" aria-label="Language">
+          <div class="lang" role="group" aria-label="Language" hidden><!-- hidden until the Spanish version is ready -->
             <button type="button" aria-pressed="true" data-lang="en">EN</button>
             <button type="button" aria-pressed="false" data-lang="es">ES</button>
           </div>
@@ -44,7 +45,7 @@
       <div class="hero-text">
         <div>
           <h1>Your clients already love you.<br>Let their friends know.</h1>
-          <p class="sub">Turn happy pet parents into your best advertising and find new clients who already trust you.</p>
+          <p class="sub">They recommend you on Homami, and their friends book you. No commission on the clients you bring.</p>
         </div>
         <div class="cta-row">
           <div class="cta-top">
@@ -57,12 +58,12 @@
     </div>
   </header>
 
-  <section class="step s1" style="--bg:#fff" aria-labelledby="s1">
+  <section class="step s1" id="content" tabindex="-1" style="--bg:#fff" aria-labelledby="s1">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">01</p>
         <h2 id="s1">Set up your sitter profile</h2>
-        <p class="desc">What you offer, where you go, what you charge. Five minutes.</p>
+        <p class="desc">Add your services, the area you cover and your prices. It takes about five minutes.</p>
       </div>
       <div class="media layers" style="--mw:943;--mh:647;--c0:56;--c1:884">
         <img src="assets/step-01-phone.webp" alt="The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." width="854" height="1896" style="--x:66;--y:45;--w:427">
@@ -79,7 +80,7 @@
       <div class="copy">
         <p class="num">02</p>
         <h2 id="s2">Invite your favorite clients</h2>
-        <p class="desc">On WhatsApp or anywhere. They can open it without the app.</p>
+        <p class="desc">Send them your personal link by WhatsApp, email or text. They open it in the browser, nothing to download.</p>
       </div>
       <div class="media layers" style="--mw:720;--mh:644;--c0:20;--c1:705">
         <img class="toy-ball" src="assets/step-02-ball.webp" alt="" width="832" height="892" loading="lazy" style="--x:281;--y:288;--w:416">
@@ -94,7 +95,7 @@
       <div class="copy">
         <p class="num">03</p>
         <h2 id="s3">They recommend you</h2>
-        <p class="desc">In one tap, with a note about their pets. Their name and photo go on your page.</p>
+        <p class="desc">They tap Recommend and can add a note about their pets. Their name and photo appear on your profile.</p>
       </div>
       <div class="media layers" style="--mw:760;--mh:644;--c0:18;--c1:760">
         <img src="assets/step-03-phone.webp" alt="The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy." width="854" height="1896" loading="lazy" style="--x:26;--y:61;--w:427">
@@ -109,7 +110,7 @@
       <div class="copy">
         <p class="num">04</p>
         <h2 id="s4">Their friends find you</h2>
-        <p class="desc">Your card shows who recommends you. New clients write to you already trusting you.</p>
+        <p class="desc">When their friends look for a sitter, they see who recommends you and can message you directly.</p>
       </div>
       <div class="media layers friends" style="--mw:943;--mh:644;--c0:60;--c1:862">
         <img class="bed" src="assets/step-04-bed.webp" alt="" width="1950" height="1010" loading="lazy" style="--x:-520;--y:-5;--w:1300">
@@ -126,8 +127,8 @@
   <section class="step founding" id="founding" style="--bg:#fff" aria-labelledby="s5">
     <div class="wrap step-grid">
       <div class="copy">
-        <h2 id="s5">0% Commission forever!</h2>
-        <p class="desc">The first 50 sitters in each province keep everything they earn, and get a Founding sitter badge.</p>
+        <h2 id="s5">0% commission forever</h2>
+        <p class="desc">The first 50 sitters in each province never pay commission on their bookings, and get a Founding sitter badge on their profile.</p>
       </div>
       <div class="media layers" style="--mw:763;--mh:644;--c0:40;--c1:745">
         <div class="media founding-dog" data-media="founding" style="--x:16;--y:34;--w:725"><img src="assets/founding-corgi.webp" alt="A smiling corgi wearing a sparkly pink collar." width="1199" height="1030" loading="lazy"></div>
@@ -150,9 +151,9 @@
     <form class="card" id="signup" novalidate>
       <div>
         <h2 id="join-title">Become a founding sitter</h2>
-        <p class="lead">Create your account and join the sitter community.</p>
+        <p class="lead">Create your account, then set up your sitter profile in the app.</p>
       </div>
-      <div class="benefit"><img src="assets/icon-benefit.svg" alt="" width="39" height="57"><p><b>0% commission. Forever.</b><span>Available to up to 50 founding sitters in your province.</span></p></div>
+      <div class="benefit"><img src="assets/icon-benefit.svg" alt="" width="39" height="57"><p><b>0% commission forever</b><span>Available to up to 50 founding sitters in your province.</span></p></div>
 
       <div class="fields">
         <div class="row2">
@@ -198,7 +199,7 @@
           <p class="err" id="terms-err">Please accept the terms to continue.</p>
         </div>
         <button class="btn" type="submit">Create account</button>
-        <p class="sign">Already have an account? <a href="#join" data-toast="Sign in is part of the app, not this prototype.">Sign in</a></p>
+        <p class="sign">Already have an account? <a href="/?login">Sign in</a></p>
         <p class="small">No download needed. Use the web app in your browser.</p>
       </div>
     </form>
