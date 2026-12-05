@@ -508,3 +508,7 @@ button,input,select{font:inherit}
   font-weight:600;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:top .15s}
 .skip:focus{top:12px}
 #content:focus{outline:none}
+/* confirmation page (Figma "confirmation", 13817:6311): the same white layout as the sign-up section, the corgi on the
+   left and the card on the right, then the footer */
+.done-page .card .back{text-align:left}
+.done-page .card .back a{color:inherit}

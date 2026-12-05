@@ -38,9 +38,6 @@ const MEDIA = {
     // Plays again when the form comes back into view. A plain mp4 on pure white (the section is white), so it plays
     // everywhere, iPhone included, with its soft shadow.
     dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' }
-  },
-  'stage-dog': {
-    dog: { img: 'assets/corgi-portrait.webp', alt: '' }
   }
 };
 

@@ -15,31 +15,37 @@
 <script src="confirm-guard.js"></script>
 </head>
 <body>
-<main class="page">
-  <section class="stage top-band on-dark" aria-labelledby="done-title">
-    <div class="stage-left">
-      <div class="lockup">
-        <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
-        <span class="tag">Home of the best pet sitters</span>
-      </div>
-      <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701">
-    </div>
+<main class="page" id="top">
+  <section class="join done-page" aria-labelledby="done-title">
+    <div class="join-in">
+      <div class="join-dog media" data-media="join-dog"><img src="assets/join-corgi.webp" alt="" width="1032" height="1216"></div>
 
-    <div class="card" id="done">
-      <span class="badge" id="badge">Founding sitter</span>
-      <h1 id="done-title">You’re in!</h1>
-      <p class="intro" id="intro">Your clients come with you, commission-free. Their recommendations bring you new ones.</p>
-      <ol class="steps">
-        <li><span class="n">1</span><span class="t"><b>Confirm your email</b><span class="d" id="sent">We sent a link to your inbox.</span></span><span class="tagr">Check your inbox</span></li>
-        <li><span class="n">2</span><span class="t"><b>Set up your sitter profile</b><span class="d">Add your services, the area you cover and your prices. It takes about five minutes.</span></span></li>
-      </ol>
-      <div class="actions">
-        <button class="btn" type="button" data-toast="The app opens here. This page is a prototype.">Set up my profile</button>
-        <button class="linkbtn" type="button" data-toast="Email sent again.">Resend email</button>
+      <div class="card" id="done">
+        <span class="badge" id="badge">Founding sitter</span>
+        <h1 id="done-title">You’re in!</h1>
+        <p class="intro" id="intro">Your clients come with you, commission-free. Their recommendations bring you new ones.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><span class="t"><b>Confirm your email</b><span class="d" id="sent">We sent a link to your inbox.</span></span><span class="tagr">Check your inbox</span></li>
+          <li><span class="n">2</span><span class="t"><b>Set up your sitter profile</b><span class="d">Add your services, the area you cover and your prices. It takes about five minutes.</span></span></li>
+        </ol>
+        <div class="actions">
+          <button class="btn" type="button" data-toast="The app opens here. This page is a prototype.">Set up my profile</button>
+          <button class="linkbtn" type="button" data-toast="Email sent again.">Resend email</button>
+        </div>
+        <p class="small back"><a href="index.html">Back to Homami for sitters</a></p>
       </div>
-      <p class="small" style="text-align:left"><a href="index.html" style="color:inherit">Back to Homami for sitters</a></p>
     </div>
   </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="assets/logo-foot.svg" alt="Homami" width="182" height="46" class="foot-logo">
+        <p>Home of the best pet sitters</p>
+      </div>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
