@@ -458,7 +458,7 @@ button,input,select{font:inherit}
    the card on the right (677), 41 apart, 48 from the left edge and 172 from the right ---------- */
 .join{background:#fff;padding:calc(44*var(--u)) calc(172*var(--u)) calc(44*var(--u)) calc(48*var(--u))}   /* the frame is 996 tall: the 908 dog frame leaves 44 above and below */
 .join-in{display:grid;grid-template-columns:minmax(0,791fr) minmax(0,677fr);gap:calc(41*var(--u));align-items:center}
-/* the corgi (video frame 612 x 668, on pure white, so the frame edges don't show) fills the 791 column */
+/* the corgi (video frame 1032 x 1216, on pure white, so the frame edges don't show) fills the 791 column */
 .join-dog{width:100%}
 .join .card{margin:0;width:100%;max-width:677px}
 @media (max-width:1279px){
