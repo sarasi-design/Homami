@@ -32,6 +32,11 @@ const MEDIA = {
     // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
     dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
+  'join-dog': {
+    // the corgi by the sign-up form: wags its tail, sits down, waits 3 s, stands back up (the same clip backwards) and sits again.
+    // A plain mp4 on pure white (the section is white), so it plays everywhere, iPhone included, with its soft shadow.
+    dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', alt: '' }
+  },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
   }
