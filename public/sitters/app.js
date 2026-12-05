@@ -297,8 +297,7 @@ const MEDIA = {
       if (ids.length) input.setAttribute('aria-describedby', ids.join(' ')); else input.removeAttribute('aria-describedby');
       if (msg === 'taken') {
         err.textContent = 'You already have an account with this email. ';
-        const a = document.createElement('a'); a.href = '#join'; a.textContent = 'Sign in';
-        a.addEventListener('click', e => { e.preventDefault(); toast('Sign in is part of the app, not this prototype.'); });
+        const a = document.createElement('a'); a.href = '/?login'; a.textContent = 'Sign in';   // the app's log-in screen
         err.appendChild(a);
       } else if (msg) err.textContent = msg;
       return !msg;

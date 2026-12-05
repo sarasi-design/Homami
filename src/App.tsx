@@ -26,6 +26,8 @@ if (expiredLink) window.history.replaceState(null, '', window.location.pathname 
 
 /** Opened a pet sitter's link (…/?sitter=CODE): their public page comes first (database script 20) */
 const sitterCode = sitterCodeFromLink()
+// …/?login opens the log-in screen straight away (the sitter landing's "Sign in" link)
+const askedToLogIn = new URLSearchParams(window.location.search).has('login')
 
 type Screen =
   | { name: 'sitter' }
@@ -37,7 +39,7 @@ type Screen =
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined) // undefined = still checking
-  const [screen, setScreen] = useState<Screen>(expiredLink ? { name: 'login' } : sitterCode ? { name: 'sitter' } : { name: 'signup' })
+  const [screen, setScreen] = useState<Screen>(expiredLink || askedToLogIn ? { name: 'login' } : sitterCode ? { name: 'sitter' } : { name: 'signup' })
   const [sitterPage, setSitterPage] = useState<PublicSitterPage | null | undefined>(undefined)
   const [choosingPassword, setChoosingPassword] = useState(openedFromResetLink)
 
