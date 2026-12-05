@@ -80,6 +80,11 @@ button,input,select{font:inherit}
 /* corgi position from Figma: ears at the top of the hedge, chest running off the bottom edge */
 .scene{position:absolute;inset:0}
 .hero-dog{position:absolute;left:65.2%;top:17.2%;width:27.8%;height:auto;pointer-events:none}
+/* the corgi video (assets/hero-corgi.webm) is cropped wider and taller than the still, with room for the head tilt:
+   placed so the dog lines up exactly with the still image, and shown only once it plays (no jump while it loads) */
+.hero-dog img{display:block}
+.hero-dog video{left:9.53%;top:-11.92%;width:92%;height:auto;aspect-ratio:680/756;object-fit:contain}
+.hero-dog:not(.playing) video{opacity:0}
 .hero-in{position:absolute;z-index:2;left:40px;right:40px;top:36px;display:flex;flex-direction:column;gap:32px}
 /* the title lines up with the sections below; the top bar is wider */
 .hero-text{padding-left:max(0px,max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2) - 40px)}
@@ -92,20 +97,32 @@ button,input,select{font:inherit}
   min-height:44px;padding:0 18px;cursor:pointer;opacity:.8}
 .lang button[aria-pressed=true]{opacity:1}
 .lang button:first-child{border-right:1px solid #fff;border-radius:0}
-.mode{display:flex;background:#1a2c0c;border:2px solid #fff;border-radius:120px;padding:0}
+/* dog / cat switch: Figma "switcher+text" (13597:6768), 168 x 48 with 32px icons, drawn x0.78 like the hero panel */
+.mode{display:flex;background:var(--dark-grey);border:2px solid #fff;border-radius:120px;padding:0}
 .mode button{display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:120px;
-  padding:4px 14px;min-height:32px;cursor:pointer;transition:background .2s}
-/* small control: clearly smaller than the main button */
-.mode button img{width:22px;height:22px}
+  padding:4px 20px;min-height:33px;cursor:pointer;transition:background .2s}
+.mode button img{width:25px;height:25px}
 .mode button[aria-pressed=true]{background:#fff}
 .mode button img.g,.mode button[aria-pressed=true] img.w{display:none}
 .mode button[aria-pressed=true] img.g{display:block}
 .hero-text{display:flex;flex-direction:column;gap:32px}
-.hero h1{margin:0;font:700 var(--fs-h1)/1.12 var(--serif);text-wrap:balance}
+.hero h1{margin:0;font:700 var(--fs-h1)/1.2 var(--serif);letter-spacing:.018em;text-wrap:balance}   /* Figma: line height 120%, letter spacing 1.8% */
 .hero .sub{margin:16px 0 0;font-weight:400;font-size:var(--fs-sub);line-height:1.45;max-width:31em}
-.cta-row{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+/* CTA panel, as in Figma ("cta", 13794:7595 in "Frame 31", 13802:7666): button + offer, then a grey label with the
+   founding-places line. One fixed size, in the same proportion to the hero title as in Figma (the site's title is
+   56px against Figma's 72, so the panel is Figma's x 0.78; the label is rounded up to 13px to stay readable). */
+.cta-row{align-self:flex-start;display:flex;flex-direction:column;gap:19px;padding:19px;border-radius:19px;
+  background:var(--dark-grey);color:#fff;text-shadow:none;letter-spacing:.01em}
+.cta-top{display:flex;align-items:center;gap:19px}
+.cta-row .btn.lg{min-height:48px;padding:0 28px;font:600 17px/1.3 var(--sans);letter-spacing:.01em}
 .cta-row .btn:hover{background:var(--light-sage)}
-.cta-row p{margin:0 0 0 4px;font-weight:500;font-size:16px;line-height:1.3}
+.cta-row p{margin:0}
+/* "0% commission forever" is a link down to the founding section */
+.offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.offer:hover{text-decoration-thickness:2px}
+.info{padding:3px 7px;border-radius:6px;background:#444443;color:var(--light-sage);text-align:center;
+  font:500 13px/1.3 var(--sans);letter-spacing:.01em}
+.info b{font-weight:600}
 
 /* ---------- step sections: one grid for all of them ---------- */
 /* Text column + image column. Images are the Figma exports, cropped to their subject with --mx/--mw/--mh/--my
@@ -124,6 +141,52 @@ button,input,select{font:inherit}
 .step.flip .step-grid>.media{justify-self:start}
 .crop{overflow:hidden;aspect-ratio:var(--mw)/calc(var(--mh) - var(--my,0))}
 .crop :is(img,video){width:calc(1728 / var(--mw) * 100%);max-width:none;margin-left:calc(var(--mx) / var(--mw) * -100%);margin-top:calc(var(--my,0) / var(--mw) * -100%)}
+/* Steps 01-03 are layered pictures (.layers): the phone and its toy are separate layers, placed with their Figma coordinates
+   (--x/--y/--w, in the section's px) inside a --mw x --mh box. The phones are drawn longer than the box: the box cuts
+   them at its bottom edge, which is the section's bottom edge, so they always touch the base on every screen size. */
+.media.layers{aspect-ratio:var(--mw)/var(--mh);clip-path:inset(-100vmax -100vmax 0 -100vmax)}
+/* the box only cuts at the bottom (the phone's base): above it the toys can move freely, up to the section's edge.
+   The section keeps them in; the text stays in front of a toy passing by. */
+.step:has(.layers){overflow:hidden;overflow:clip}
+.step:has(.layers) .copy{position:relative;z-index:1}
+.media.layers>:is(img,.founding-dog){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+  width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
+/* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
+   03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
+   (app.js adds .will-play / .in, only with motion allowed; .out plays it backwards when you scroll back up). */
+.toy-ball{--drop:150;transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
+/* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
+@media (max-width:699px){.toy-ball{--drop:80}}
+.toy-chicken{transform-origin:49.9% 70.2%}
+@keyframes chicken-lean{40%{rotate:7deg}}
+.will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}
+.will-play.out .toy-chicken{animation:chicken-lean 1.2s ease-in-out reverse}
+/* 01: the phone is already there; the price cards pop in one after another, each a little bigger at first, then
+   settling to its size. app.js adds .will-play (only with motion allowed) and .in once the picture is on screen. */
+.will-play .pop{opacity:0;transform:scale(1.08)}
+.will-play.out .pop{transition:opacity .3s ease-in,transform .3s ease-in;transition-delay:calc((2 - var(--d)) * .12s)}   /* backwards, last card first */
+.will-play.in .pop{opacity:1;transform:none;transition:opacity .35s ease-out,transform .6s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(var(--d) * .35s + .15s)}
+/* 04: the dog bed glides in from the left, the recommendation card drops onto it (the fluffy bed gives a little squish
+   as it lands), then the friends' faces bubble up one after another from the bottom and keep floating gently.
+   Separate translate / rotate / scale properties so the slide, the squish and the float don't overwrite each other. */
+.friends .bed{transform-origin:50% 85%}
+.friends .bubble{transform-origin:50% 60%}
+@keyframes bed-in{from{translate:-38% 0;rotate:-5deg;opacity:0}40%{opacity:1}}
+@keyframes bed-squish{35%{scale:1.012 .975}70%{scale:.996 1.006}}
+@keyframes rec-drop{0%{translate:0 -55%;opacity:0}45%{opacity:1}65%{translate:0 2.5%}82%{translate:0 -.8%}100%{translate:0 0}}
+@keyframes bubble-in{0%{scale:.2;opacity:0}55%{scale:1.12;opacity:1}78%{scale:.96}100%{scale:1}}
+@keyframes bubble-float{50%{translate:0 -4%}}
+.will-play.friends>img{opacity:0}
+.will-play.friends:is(.in,.out)>img{opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
+.will-play.in .bed{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both,bed-squish .55s ease-out 1.2s}
+.will-play.in .rec{animation:rec-drop .75s cubic-bezier(.3,.6,.35,1) .55s both}
+.will-play.in .bubble{animation:bubble-in .6s cubic-bezier(.3,.7,.4,1) calc(1.35s + var(--d) * .2s) both,
+  bubble-float calc(5s + var(--d) * .7s) ease-in-out calc(2.1s + var(--d) * .2s) infinite}
+/* scrolling back up: the same moves backwards and quicker, last in first out (faces, then card, then bed) */
+.will-play.out .bubble{animation:bubble-in .4s ease-in calc((2 - var(--d)) * .1s) reverse both}
+.will-play.out .rec{animation:rec-drop .5s ease-in .3s reverse both}
+.will-play.out .bed{animation:bed-in .7s ease-in .5s reverse both}
 /* the dog bed runs off the left edge of the page, as in the design */
 .step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
 /* section 01: the phone fills the full height and may use the space up to the page edge */
@@ -131,9 +194,11 @@ button,input,select{font:inherit}
 .s1 .step-grid>.media{--r:max(var(--gutter),(100cqw - var(--wrap)) / 2);justify-self:start;margin-right:calc(-1 * var(--r));width:min(calc(var(--sec-h) * 943 / 647),calc(100% + var(--r)));max-width:none}
 
 /* ---------- scrolling dog bands ---------- */
-.band{--tw:1104;height:131px;background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
-.band.b1{--bh:131;background-image:var(--band-1)}
-.band.b2{--bh:127;background-image:var(--band-2)}
+/* the band images are one row of six 368px squares (Figma "Frame 33", 13804:7680, 2x): shown with the same square
+   size as the form's dog pattern (184px x --u), so the dogs match it at every width */
+.band{--tw:2208;--bh:368;height:calc(184*var(--u));background-repeat:repeat-x;background-size:auto 100%;will-change:background-position}
+.band.b1{background-image:var(--band-1)}
+.band.b2{background-image:var(--band-2)}
 
 /* ---------- CTA strip ---------- */
 .strip{background:var(--dark-grey);color:#fff;padding-block:16px}
@@ -145,6 +210,8 @@ button,input,select{font:inherit}
 .strip p{margin:0;font-size:var(--fs-lead);line-height:1.45;max-width:34em}
 .strip .btn{flex-shrink:0}
 .strip b{font-weight:600}
+/* the second sentence sits on its own line under the bold title */
+.strip p span{display:block}
 
 /* ---------- form / confirmation stage ---------- */
 .stage{position:relative;overflow:hidden;min-height:calc(986*var(--u));
@@ -167,9 +234,11 @@ button,input,select{font:inherit}
 .top-band .card{margin-top:calc(158*var(--u))}
 
 .card .over{margin:0;font-weight:600;font-size:max(12px,calc(14*var(--cu)));color:var(--dark-sage);letter-spacing:.02em}
-.card h2{margin:calc(12*var(--cu)) 0;font:700 calc(32*var(--cu))/1.3 var(--serif);color:var(--dark-grey)}
+.card h2{margin:0 0 calc(12*var(--cu));font:700 calc(32*var(--cu))/1.3 var(--serif);color:var(--dark-grey)}
 .card .lead{margin:0;font-weight:500;font-size:max(14px,calc(16*var(--cu)));line-height:1.4;color:var(--medium-grey)}
-.benefit{background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
+.benefit{display:flex;gap:calc(12*var(--cu));align-items:flex-start;background:var(--light-sage);border-radius:12px;padding:calc(16*var(--cu));color:var(--dark-sage)}
+.benefit img{flex:none;width:39px;height:57px;margin:-1.5px}   /* Figma's icon box is 36 x 53.6; the drawing spills 1.5px around it */
+.benefit p{margin:0;display:flex;flex-direction:column;gap:4px;line-height:1.3}
 .benefit b{display:block;font-weight:600;font-size:calc(24*var(--cu));line-height:1.3}
 .benefit span{font-weight:500;font-size:max(12px,calc(14*var(--cu)))}
 .fields{display:flex;flex-direction:column;gap:calc(16*var(--cu))}
@@ -223,12 +292,15 @@ button,input,select{font:inherit}
   padding:12px 20px;border-radius:999px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* footer */
-.foot{background:var(--dark-grey);color:#fff}
-.foot-in{display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;padding-block:28px}
-.foot-logo{width:120px;height:auto}
-.foot p{margin:0;flex:1;min-width:220px;font-size:var(--fs-small);opacity:.85}
-.foot a{color:#fff;font-weight:600;font-size:var(--fs-small);text-underline-offset:3px}
+/* footer: Figma "footer-CTA" (13817:6250): logo and tagline on the left, "Back to top" on the right, 32px around */
+.foot{background:var(--dark-sage);color:#fff;border-top:1px solid #fff}
+.foot-in{display:flex;align-items:center;gap:16px;padding:max(24px,calc(32*var(--u)))}
+.foot-brand{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:max(12px,calc(16*var(--u)))}
+.foot-logo{display:block;width:max(140px,calc(182*var(--u)));height:auto}
+.foot p{margin:0;font:500 max(15px,calc(16*var(--u)))/1.375 var(--sans);color:#f2f1ee}
+.foot a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;
+  font:600 max(18px,calc(24*var(--u)))/1.3 var(--sans)}
+.foot a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* 404 */
 .nf{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--light-sage)}
@@ -247,7 +319,6 @@ button,input,select{font:inherit}
   .lockup{position:relative;z-index:1;order:-1;gap:12px;color:#fff;text-align:center}
   .lockup img{width:34px}.lockup img.word{width:185px}.lockup .tag{font-size:17px}
   .stage-left .dog{position:relative;z-index:1;order:2;left:auto;translate:none;width:min(380px,80%);margin-top:24px}
-  .band{height:110px}
   .card,.top-band .card{margin:28px 0 0;width:100%;max-width:640px;padding:28px 22px;gap:22px;font-size:16px}
   .card h1{font-size:44px}
   .card .intro{font-size:18px}
@@ -295,7 +366,6 @@ button,input,select{font:inherit}
   .s1 .step-grid{grid-template-columns:minmax(0,1fr)}
   .s1 .step-grid>.media{justify-self:center;margin-right:0;width:100%;max-width:560px}
   :root{--gutter:20px;--fs-h1:36px;--fs-sub:17px;--fs-h2:28px;--fs-lead:17px;--logo:150px;--sec-pad:48px;--copy-gap:12px}
-  .band{height:84px}
   .step-grid{grid-template-columns:minmax(0,1fr)}
   .step.flip .copy{order:0}
   .copy{padding-block:var(--sec-pad) 24px}
@@ -326,32 +396,32 @@ button,input,select{font:inherit}
     .step.flip .step-grid>.media{--from:calc(-1 * var(--d))}
   }
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.friends>img{animation:none!important;opacity:1!important}}
 
 /* ---------- hero video (birds) and its pause button ---------- */
 .hero>.vid-toggle{right:calc(56*var(--u));bottom:auto;top:calc(190*var(--u))}
 .hero-in{pointer-events:none}.hero-in :is(a,button,h1,p,label,input){pointer-events:auto}
 /* section 01 sits on the hero, so it doesn't slide in */
 .s1 .copy,.s1 .step-grid>.media{animation:none}
+/* section 04's picture plays its own entrance (bed, card, faces), so the box itself doesn't slide */
+.s4 .step-grid>.media{animation:none}
 /* pause button: out of sight until the pointer is over the hero, it gets keyboard focus, or the animation is paused */
 .hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
 .hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
 .hero>.vid-toggle:hover{opacity:1}
+/* phones and small tablets: the title runs across the top, so the button sits by the corgi, bottom right */
+@media (max-width:1023px){.hero>.vid-toggle{top:auto;right:var(--gutter);bottom:calc(var(--wh) * 0.3)}}
 
 
 /* ---------- sign-up panel (opens from every "Become a founding sitter" button) ---------- */
 .panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;
-  overflow-y:auto;overscroll-behavior:contain;background-color:var(--dark-grey);
-  background-image:linear-gradient(rgba(38,38,37,.7),rgba(38,38,37,.7)),var(--pattern);
-  background-size:auto,1728px auto;background-position:0 0,left calc(-97px);
-  background-repeat:no-repeat,repeat;background-attachment:local,local}
+  overflow-y:auto;overscroll-behavior:contain;background:#fff}
 .panel::backdrop{background:rgba(20,20,18,.45)}
-.panel .stage{background:none;margin-inline:auto;min-height:100%;overflow:visible}
-.panel .stage::before{display:none}
+.panel .join{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .panel-close{position:fixed;top:24px;right:24px;z-index:5;width:48px;height:48px;border-radius:50%;
   border:0;background:#fff;color:var(--dark-sage);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .panel-close svg{width:22px;height:22px}
-.panel-close:focus-visible{outline:3px solid var(--ring-on-dark);outline-offset:3px}
+.panel-close:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .panel[open]{animation:panel-up .5s cubic-bezier(.2,.7,.3,1)}
   .panel[open]::backdrop{animation:fade-in .5s ease}
@@ -362,7 +432,59 @@ button,input,select{font:inherit}
   @keyframes fade-in{from{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){.strip,.strip.show{transition:none}}
-@media (max-width:1279px){
-  .panel{background-size:auto,1150px auto;background-position:0 0,left top}
-  .panel .stage{padding-top:72px}
+@media (max-width:1279px){.panel .join{padding-top:72px}}
+
+/* hero CTA panel: same fixed size everywhere, except small desktops (1024-1279px), where the lawn is too short for
+   it and the whole hero is already smaller (title 42px): there it shrinks with the title. Phones: it stacks. */
+@media (min-width:1024px) and (max-width:1279px){
+  .cta-row{gap:12px;padding:14px 16px;border-radius:16px}.cta-top{gap:14px}
+  .cta-row .btn.lg{min-height:40px;padding:0 20px;font-size:14px}
+  .offer{font-size:14px}.info{font-size:12px}
 }
+@media (max-width:1023px){.cta-top{flex-wrap:wrap}}
+@media (max-width:699px){
+  .cta-row{align-self:stretch;gap:16px}
+  .cta-top{flex-direction:column;align-items:stretch;gap:16px}
+  .cta-row .btn.lg{width:100%}
+  .offer{white-space:normal}
+  .info{text-align:left;padding:6px 10px;font-size:14px}
+}
+/* laptops (1280-1439px): a little less space between title, text and panel, so the panel stays on the lawn */
+@media (min-width:1280px) and (max-width:1439px){.hero-text{gap:24px}}
+/* tablets and phones: the form's dog pattern is drawn 1150px wide there, so the bands use the same square size */
+@media (max-width:1023px){.band{height:calc(184px * 1150 / 1728)}}
+
+/* ---------- sign-up section: Figma "form" (13817:6612): white, the walking corgi on the left (791 of the 1728 grid),
+   the card on the right (677), 41 apart, 48 from the left edge and 172 from the right ---------- */
+.join{background:#fff;padding:calc(44*var(--u)) calc(172*var(--u)) calc(44*var(--u)) calc(48*var(--u))}   /* the frame is 996 tall: the 908 dog frame leaves 44 above and below */
+.join-in{display:grid;grid-template-columns:minmax(0,791fr) minmax(0,677fr);gap:calc(41*var(--u));align-items:center}
+/* the corgi (video frame 1032 x 1216, on pure white, so the frame edges don't show) fills the 791 column */
+.join-dog{width:100%}
+.join .card{margin:0;width:100%;max-width:677px}
+@media (max-width:1279px){
+  .join{padding:56px var(--gutter)}
+  .join-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px}
+  .join .card{margin:0;padding:28px 22px}
+}
+@media (max-width:899px){
+  .join-in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px}
+  .join-dog{width:min(300px,60%)}
+  .join .card{max-width:640px}
+}
+@media (max-width:699px){
+  .join{padding:40px 16px}
+  .join-dog{display:none}
+  .foot-in{padding:24px 20px}
+  .foot-logo{width:140px}
+  .foot p{font-size:15px}
+  .foot a{padding:0 4px;font-size:18px}
+}
+
+/* founding section (05): the corgi with the diamond collar. Figma "Media" (13701:112): the picture is 725 wide at 196, 34 of a
+   943 x 644 frame; the box here starts at 180 so the dog isn't pushed to the right on phones. The video (360 x 480) is the
+   top of the 640 x 640 clip (encoded 2x, 720 x 960), made from the 1600px green-screen still (dog at 207, 180): placed over the still. */
+.founding-dog img{display:block;width:100%;height:auto}
+.founding-dog video{left:calc(93 / 1199 * 100%);top:calc(-180 / 1030 * 100%);width:calc(900 / 1199 * 100%);height:auto;aspect-ratio:3/4;object-fit:contain}
+.founding-dog:not(.playing) video{opacity:0}
+.founding-dog .vid-toggle{bottom:auto;top:12px}   /* its bottom edge is cut by the section */
+.vid-toggle[hidden]{display:none}

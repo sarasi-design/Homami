@@ -23,7 +23,7 @@
   <header class="hero on-dark" id="top">
     <div class="scene" aria-hidden="true">
       <div class="hero-photo media" data-media="hero"><picture><source media="(min-width:1024px)" srcset="assets/hero-island.webp"><img src="assets/hero-photo-1420.webp" srcset="assets/hero-photo-1420.webp 1420w, assets/hero-photo-2840.webp 2840w" sizes="(min-width:1420px) 1420px, 100vw" alt="" width="1420" height="603" fetchpriority="high"></picture></div>
-      <img class="hero-dog" src="assets/hero-corgi.webp" alt="" width="1312" height="1199" fetchpriority="high">
+      <div class="hero-dog media" data-media="hero-dog"><img src="assets/hero-corgi.webp" alt="" width="1312" height="1199" fetchpriority="high"></div>
     </div>
     <div class="hero-in">
       <div class="topbar">
@@ -36,8 +36,8 @@
             <button type="button" aria-pressed="false" data-lang="es">ES</button>
           </div>
           <div class="mode" role="group" aria-label="Dog or cat mode">
-            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog mode"><img class="g" src="assets/icon-dog-green.png" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.png" alt="" width="32" height="32"></button>
-            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat mode"><img class="g" src="assets/icon-cat-green.png" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.png" alt="" width="32" height="32"></button>
+            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog mode"><img class="g" src="assets/icon-dog-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.svg" alt="" width="32" height="32"></button>
+            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat mode"><img class="g" src="assets/icon-cat-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.svg" alt="" width="32" height="32"></button>
           </div>
         </div>
       </div>
@@ -47,8 +47,11 @@
           <p class="sub">Turn happy pet parents into your best advertising and find new clients who already trust you.</p>
         </div>
         <div class="cta-row">
-          <a class="btn light lg" href="#join">Become a founding sitter</a>
-          <p>0% commission, forever</p>
+          <div class="cta-top">
+            <a class="btn light lg" href="#join">Become a founding sitter</a>
+            <a class="offer" href="#founding">0% commission forever</a>
+          </div>
+          <p class="info"><b>Founding places are limited to 50 per province.</b> Claim yours before they go.</p>
         </div>
       </div>
     </div>
@@ -61,7 +64,12 @@
         <h2 id="s1">Set up your sitter profile</h2>
         <p class="desc">What you offer, where you go, what you charge. Five minutes.</p>
       </div>
-      <div class="media" data-media="s1"><img src="assets/s-01.webp" alt="The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." width="943" height="647"></div>
+      <div class="media layers" style="--mw:943;--mh:647">
+        <img src="assets/step-01-phone.webp" alt="The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." width="854" height="1896" style="--x:66;--y:45;--w:427">
+        <img class="pop" src="assets/step-01-card-overnight.webp" alt="" width="722" height="196" style="--x:433;--y:175;--w:361;--d:0">
+        <img class="pop" src="assets/step-01-card-walking.webp" alt="" width="722" height="196" style="--x:512;--y:296;--w:361;--d:1">
+        <img class="pop" src="assets/step-01-card-daily.webp" alt="" width="722" height="282" style="--x:514;--y:419;--w:361;--d:2">
+      </div>
     </div>
   </section>
 
@@ -73,7 +81,10 @@
         <h2 id="s2">Invite your favorite clients</h2>
         <p class="desc">On WhatsApp or anywhere. They can open it without the app.</p>
       </div>
-      <div class="media crop" data-media="s2" style="--mx:90;--mw:720;--mh:643"><img src="assets/s-02.webp" alt="The invite screen with a personal link to copy or share, next to a pastel rope toy." width="1728" height="643" loading="lazy"></div>
+      <div class="media layers" style="--mw:720;--mh:644">
+        <img class="toy-ball" src="assets/step-02-ball.webp" alt="" width="832" height="892" loading="lazy" style="--x:281;--y:288;--w:416">
+        <img src="assets/step-02-phone.webp" alt="The invite screen with a personal link to copy or share, next to a pastel rope ball." width="854" height="1896" loading="lazy" style="--x:28;--y:55;--w:427">
+      </div>
     </div>
   </section>
 
@@ -85,31 +96,42 @@
         <h2 id="s3">They recommend you</h2>
         <p class="desc">In one tap, with a note about their pets. Their name and photo go on your page.</p>
       </div>
-      <div class="media crop" data-media="s3" style="--mx:820;--mw:760;--mh:677"><img src="assets/s-03.webp" alt="The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy." width="1728" height="677" loading="lazy"></div>
+      <div class="media layers" style="--mw:760;--mh:644">
+        <img src="assets/step-03-phone.webp" alt="The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy." width="854" height="1896" loading="lazy" style="--x:26;--y:61;--w:427">
+        <img class="toy-chicken" src="assets/step-03-chicken.webp" alt="" width="1490" height="1573" loading="lazy" style="--x:148.5;--y:92;--w:745">
+      </div>
     </div>
   </section>
 
   <div class="band b1" data-dir="-1" aria-hidden="true"></div>
-  <section class="step flip bleed" style="--bg:#eef2ec" aria-labelledby="s4">
+  <section class="step flip s4" style="--bg:#eef2ec" aria-labelledby="s4">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">04</p>
         <h2 id="s4">Their friends find you</h2>
         <p class="desc">Your card shows who recommends you. New clients write to you already trusting you.</p>
       </div>
-      <div class="media crop" data-media="s4" style="--mx:0;--mw:920;--mh:653;--my:34"><img src="assets/s-04.webp" alt="A recommendation card for Daniel, recommended by Anna, Francesca and 3 others, on a pink dog bed with a toy bone." width="1728" height="653" loading="lazy"></div>
+      <div class="media layers friends" style="--mw:943;--mh:644">
+        <img class="bed" src="assets/step-04-bed.webp" alt="" width="1950" height="1010" loading="lazy" style="--x:-520;--y:-5;--w:1300">
+        <img class="rec" src="assets/step-04-ui.webp" alt="Daniel's card: &ldquo;Looked after Luna and Milo for 3 weeks in August.&rdquo; Recommended by Anna, Francesca and 3 others." width="1168" height="714" loading="lazy" style="--x:266;--y:214;--w:584">
+        <img class="bubble" src="assets/step-04-avatar-1.webp" alt="" width="200" height="200" loading="lazy" style="--x:187;--y:374;--w:100;--d:0">
+        <img class="bubble" src="assets/step-04-avatar-2.webp" alt="" width="430" height="430" loading="lazy" style="--x:83;--y:137;--w:215;--d:1">
+        <img class="bubble" src="assets/step-04-avatar-3.webp" alt="" width="250" height="250" loading="lazy" style="--x:305;--y:104;--w:125;--d:2">
+      </div>
     </div>
   </section>
 
   <div class="band b2" data-dir="1" aria-hidden="true"></div>
 
-  <section class="step founding" style="--bg:#fff" aria-labelledby="s5">
+  <section class="step founding" id="founding" style="--bg:#fff" aria-labelledby="s5">
     <div class="wrap step-grid">
       <div class="copy">
         <h2 id="s5">0% Commission forever!</h2>
         <p class="desc">The first 50 sitters in each province keep everything they earn, and get a Founding sitter badge.</p>
       </div>
-      <div class="media crop" data-media="founding" style="--mx:1020;--mw:600;--mh:645;--my:10"><img src="assets/s-founding.webp" alt="A smiling corgi wearing a sparkly pink collar." width="1728" height="645" loading="lazy"></div>
+      <div class="media layers" style="--mw:763;--mh:644">
+        <div class="media founding-dog" data-media="founding" style="--x:16;--y:34;--w:725"><img src="assets/founding-corgi.webp" alt="A smiling corgi wearing a sparkly pink collar." width="1199" height="1030" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
@@ -122,21 +144,15 @@
     </div>
   </div>
 
-  <section class="stage on-dark" id="join" aria-labelledby="join-title">
-    <div class="stage-left">
-      <div class="lockup">
-        <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
-        <span class="tag">Home of the best pet sitters</span>
-      </div>
-      <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701" loading="lazy">
-    </div>
-
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="join-in">
+    <div class="join-dog media" data-media="join-dog"><img src="assets/join-corgi.webp" alt="" width="1032" height="1216" loading="lazy"></div>
     <form class="card" id="signup" novalidate>
       <div>
-                <h2 id="join-title">Become a founding sitter</h2>
+        <h2 id="join-title">Become a founding sitter</h2>
         <p class="lead">Create your account and join the sitter community.</p>
       </div>
-      <div class="benefit"><b>0% commission. Forever.</b><span>Available to up to 50 founding sitters in your province.</span></div>
+      <div class="benefit"><img src="assets/icon-benefit.svg" alt="" width="39" height="57"><p><b>0% commission. Forever.</b><span>Available to up to 50 founding sitters in your province.</span></p></div>
 
       <div class="fields">
         <div class="row2">
@@ -186,25 +202,24 @@
         <p class="small">No download needed. Use the web app in your browser.</p>
       </div>
     </form>
+    </div>
   </section>
   <!-- Sign-up panel: the buttons open it; the form above moves in while it's open -->
   <dialog class="panel" id="join-panel" aria-labelledby="join-title">
     <button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <div class="stage on-dark">
-      <div class="stage-left">
-        <div class="lockup">
-          <div class="mark" role="img" aria-label="Homami"><img src="assets/logo-mark.svg" alt="" width="34" height="50"><img class="word" src="assets/logo-word.svg" alt="" width="185" height="50"></div>
-          <span class="tag">Home of the best pet sitters</span>
-        </div>
-        <img class="dog" data-media="stage-dog" src="assets/corgi-portrait.webp" alt="" width="547" height="701" loading="lazy">
+    <div class="join">
+      <div class="join-in">
+        <div class="join-dog media" data-media="join-dog"><img src="assets/join-corgi.webp" alt="" width="1032" height="1216" loading="lazy"></div>
       </div>
     </div>
   </dialog>
 
   <footer class="foot">
-    <div class="wrap foot-in">
-      <img src="assets/logo-word.svg" alt="Homami" width="185" height="50" class="foot-logo">
-      <p>Home of the best pet sitters</p>
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="assets/logo-foot.svg" alt="Homami" width="182" height="46" class="foot-logo">
+        <p>Home of the best pet sitters</p>
+      </div>
       <a href="#top">Back to top</a>
     </div>
   </footer>
