@@ -4,10 +4,14 @@
      img    still image (also the poster while a video loads)        required
      stack  image used under 1024px, if it needs a different crop     optional
      video  looping .mp4 (muted, no sound needed)                     optional
-     replayEvery  seconds to rest on the last frame between plays     optional
+     replayEvery  seconds to rest on the last frame between plays,    optional
+                  or [min, max] for a different random rest each time
+     transparent  the video has a see-through background (.webm); browsers that
+                  can't show that (Safari, iPhone and iPad) keep the still image   optional
      videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
    A cat entry can be left out: that slot keeps the dog version.
+   Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html.
    Cat mode switches on by itself as soon as at least one cat entry exists.
    ========================================================================= */
 const MEDIA = {
@@ -15,20 +19,18 @@ const MEDIA = {
     // the park photo: inside the lawn island from 1024px up (wide), in the wave-edged card below that
     dog: { img: 'assets/hero-photo-1420.webp', wide: 'assets/hero-island.webp', alt: '' }
   },
-  s1: {
-    dog: { img: 'assets/s-01.webp', alt: "The Homami app showing Daniel's sitter profile, with cards to set prices for overnight stays, dog walking and a daily rate." }
-  },
-  s2: {
-    dog: { img: 'assets/s-02.webp', alt: 'The invite screen with a personal link to copy or share, next to a pastel rope toy.' }
-  },
-  s3: {
-    dog: { img: 'assets/s-03.webp', alt: 'The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy.' }
-  },
-  s4: {
-    dog: { img: 'assets/s-04.webp', alt: 'A recommendation card for Daniel, recommended by Anna, Francesca and 3 others, on a pink dog bed with a toy bone.' }
-  },
   founding: {
     dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
+  },
+  'hero-dog': {
+    // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s)
+    // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
+    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' }
+  },
+  founding: {
+    // the corgi with the diamond collar: lifts its chin proudly, the diamond sparkles, pants, back to the same pose (6 s)
+    // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
+    dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
   },
   'stage-dog': {
     dog: { img: 'assets/corgi-portrait.webp', alt: '' }
@@ -41,6 +43,11 @@ const MEDIA = {
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = !!(navigator.connection && navigator.connection.saveData);
   const motionOK = () => !motionQuery.matches && !saveData;
+  // see-through .webm video plays in Chrome, Edge and Firefox. Safari and every iPhone/iPad browser (all WebKit)
+  // would show it on a black box, so there the slot keeps its still image.
+  const ua = navigator.userAgent;
+  const webkitOnly = /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg|OPR/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+  const transparentVideoOK = !webkitOnly && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
 
   // ---------- toast ----------
   const toastEl = $('#toast');
@@ -88,7 +95,7 @@ const MEDIA = {
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
       v.addEventListener('playing', () => slot.classList.add('playing'));
       if (replayEvery) {
-        // play once, rest on the last frame, then play again after `replayEvery` seconds
+        // play once, rest on the last frame, then play again after `replayEvery` seconds (or a random time in [min, max])
         v.addEventListener('ended', () => {
           v.dataset.resting = '1';
           clearTimeout(v._rest);
@@ -96,7 +103,7 @@ const MEDIA = {
             delete v.dataset.resting;
             v.currentTime = 0;
             if (v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
-          }, replayEvery * 1000);
+          }, (Array.isArray(replayEvery) ? replayEvery[0] + Math.random() * (replayEvery[1] - replayEvery[0]) : replayEvery) * 1000);
         });
       }
       v.addEventListener('error', () => { slot.classList.remove('playing'); v.remove(); btn && btn.remove(); });
@@ -131,7 +138,8 @@ const MEDIA = {
     if (img) img.alt = m.alt || '';
     if (source) source.srcset = m.wide || m.stack || m.img;
     const wideEnough = !m.videoMinWidth || window.matchMedia(`(min-width:${m.videoMinWidth}px)`).matches;
-    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough ? m.video : null, m.replayEvery);
+    const canShow = !m.transparent || transparentVideoOK;
+    if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery);
   };
 
   const catReady = Object.values(MEDIA).some(e => e.cat);
@@ -191,6 +199,55 @@ const MEDIA = {
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
   const wideQuery = window.matchMedia('(min-width:1024px)');
   if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
+
+  // ---------- steps 01, 03 and 04: a short entrance when the picture is well into view, played backwards on the way up ----------
+  // 01: the price cards pop in one after another. 03: the chicken leans right and back. 04: the dog bed slides in, the card
+  // drops onto it, the friends' faces bubble up. Like the rope ball in 02, scrolling back up undoes it (.out), so it plays
+  // again next time. Scrolling on down past it leaves it as it is.
+  // The CSS only hides things once .will-play is on, so without JavaScript (or with reduced motion) everything just shows.
+  const swap = (box, from, to) => { box.classList.remove(from); void box.offsetWidth; box.classList.add(to); };   // the reflow restarts the CSS animations
+  const playOnView = (box, bottomMargin) => {
+    if (!box || !motionOK() || !('IntersectionObserver' in window)) return;
+    box.classList.add('will-play');
+    new IntersectionObserver(([en]) => {
+      const played = box.classList.contains('in');
+      if (en.isIntersecting && !played) swap(box, 'out', 'in');
+      // back below the line = the visitor scrolled up (leaving through the top means they scrolled on down: keep it)
+      else if (!en.isIntersecting && played && en.boundingClientRect.bottom > en.rootBounds.bottom) swap(box, 'in', 'out');
+    }, { threshold: 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(box);   // well into view, not just peeking in
+  };
+  playOnView($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
+  playOnView($('.friends'), 15);
+
+  // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
+  const ball = $('.toy-ball');
+  const chicken = $('.toy-chicken');
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  // 02: the ball drops in from above and lands behind the phone. It follows the scroll, so it climbs back up if you
+  // scroll up. It falls like a real ball: slow at first, then faster until it lands.
+  const updateBall = () => {
+    if (!ball) return;
+    if (!motionOK()) { ball.style.removeProperty('--fall'); ball.style.removeProperty('--spin'); return; }
+    const r = ball.parentElement.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < -50 || r.top > vh + 50) return;
+    const p = clamp((vh - r.top) / (vh * 0.65), 0, 1);   // 0: box just entering, 1: box well in view (landed)
+    const left = 1 - p * p;
+    const drop = parseFloat(getComputedStyle(ball).getPropertyValue('--drop')) || 150;   // % of the ball's height
+    ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
+    ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
+  };
+  // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
+  playOnView(chicken && chicken.parentElement, 25);
+  if (ball) {
+    let toyTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!toyTicking) { toyTicking = true; requestAnimationFrame(() => { toyTicking = false; updateBall(); }); }
+    }, { passive: true });
+    window.addEventListener('resize', updateBall);
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateBall);
+    updateBall();
+  }
 
   // ---------- sign-up form ----------
   const form = $('#signup');
@@ -308,7 +365,7 @@ const MEDIA = {
     strip.inert = !show;
   };
   if (panel) {
-    const card = $('#signup'), home = $('#join'), panelStage = $('.stage', panel);
+    const card = $('#signup'), home = $('#join'), panelStage = $('.join-in', panel);
     const openPanel = () => {
       if (panel.open) return;
       panel.classList.remove('closing');
