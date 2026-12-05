@@ -158,7 +158,7 @@ button,input,select{font:inherit}
 /* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
 @media (max-width:699px){.toy-ball{--drop:80}}
 .toy-chicken{transform-origin:49.9% 70.2%}
-@keyframes chicken-lean{40%{rotate:12deg}}
+@keyframes chicken-lean{40%{rotate:7deg}}
 .will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}
 .will-play.out .toy-chicken{animation:chicken-lean 1.2s ease-in-out reverse}
 /* 01: the phone is already there; the price cards pop in one after another, each a little bigger at first, then
