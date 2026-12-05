@@ -293,7 +293,7 @@ button,input,select{font:inherit}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* footer: Figma "footer-CTA" (13817:6250): logo and tagline on the left, "Back to top" on the right, 32px around */
-.foot{background:var(--dark-grey);color:#fff;border-top:1px solid #fff}
+.foot{background:var(--dark-sage);color:#fff;border-top:1px solid #fff}
 .foot-in{display:flex;align-items:center;gap:16px;padding:max(24px,calc(32*var(--u)))}
 .foot-brand{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:max(12px,calc(16*var(--u)))}
 .foot-logo{display:block;width:max(140px,calc(182*var(--u)));height:auto}
