@@ -345,8 +345,9 @@ button,input,select{font:inherit}
 /* phones and small tablets: the card grows with its text; the corgi sits below it and runs off the bottom edge */
 @media (max-width:1023px){
   .hero{aspect-ratio:auto;display:flex;flex-direction:column;border-radius:0;
-    /* the wave is drawn wider than the screen and anchored right, as before: its gentle right half shows */
-    --ww:max(100cqw,min(192cqw,1280px));--wh:calc(var(--ww) * 1038 / 1728);
+    /* the wave (assets/wave.svg) is the bottom edge of the desktop island, as seen on a 1440px screen, so tablets get the
+       same soft, round curve. Drawn wider than the screen and anchored right, so the dip under the corgi shows. */
+    --ww:max(100cqw,min(150cqw,1400px));--wh:calc(var(--ww) * 1038 / 1728);
     -webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--wh) + 1px) no-repeat,url(assets/wave.svg) 100% 100%/var(--ww) var(--wh) no-repeat;
     mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--wh) + 1px) no-repeat,url(assets/wave.svg) 100% 100%/var(--ww) var(--wh) no-repeat}
   .scene{display:contents}
@@ -358,6 +359,20 @@ button,input,select{font:inherit}
   .hero-text p,.hero h1{text-shadow:0 1px 12px rgba(0,0,0,.25)}
   .tools{gap:12px}.lang button{font-size:15px;min-height:44px;padding:0 12px}
   .hero-dog{position:relative;z-index:1;left:auto;top:auto;display:block;width:min(60%,360px);margin:0 2% calc(var(--wh) * 0.06) auto}   /* medium: on phones the whole hero fits one screen */
+}
+/* phones (Sara's test, Figma 13867:6953): the photo holds the logo, the title and the corgi; the grey panel
+   with the button leaves the photo and becomes a full-width grey band under it, so the corgi sits on the band. The
+   photo runs behind the whole hero and the band covers it. Straight edges (Sara, Dec 7): no curve when the band is there.
+   Tablets keep the panel on the photo and the curve. */
+@media (max-width:699px){
+  .hero{-webkit-mask:none;mask:none}
+  .hero-in,.hero-text{display:contents}
+  .topbar{order:1;position:relative;z-index:2;padding:20px var(--gutter) 0}
+  .hero-text>div{order:2;position:relative;z-index:2;padding:32px var(--gutter) 0;max-width:calc(640px + 2 * var(--gutter))}
+  .hero-dog{order:3;margin-bottom:0}
+  .hero .cta-row{order:4;position:relative;z-index:2;align-self:stretch;max-width:none;border-radius:0;
+    padding:24px var(--gutter) 32px}
+  .hero .cta-row>*{max-width:640px}
 }
 /* phones and tablets held upright: one column, text above its picture. Side by side, the pictures were too small there.
    Each picture shows only its subject (--c0 to --c1, in the scene's Figma px): the empty space beside the phone or the dog
@@ -415,6 +430,8 @@ button,input,select{font:inherit}
 .hero>.vid-toggle:hover{opacity:1}
 /* phones and small tablets: the title runs across the top, so the button sits by the corgi, bottom right */
 @media (max-width:1023px){.hero>.vid-toggle{top:auto;right:var(--gutter);bottom:calc(var(--wh) * 0.3)}}
+/* phones: by the corgi, above the grey band */
+@media (max-width:699px){.hero>.vid-toggle{bottom:auto;top:45%}}
 
 
 /* ---------- sign-up panel (opens from every "Become a founding sitter" button) ---------- */
