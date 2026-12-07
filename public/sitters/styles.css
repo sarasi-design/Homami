@@ -188,6 +188,12 @@ button,input,select{font:inherit}
 .will-play.out .bed{animation:bed-in .7s ease-in .5s reverse both}
 /* the dog bed runs off the left edge of the page, as in the design */
 .step.bleed .step-grid>.media{--b:max(var(--gutter),(100cqw - var(--wrap)) / 2);margin-left:calc(-1 * var(--b));width:calc(100% + var(--b));max-width:min(calc(var(--mw) * 1px + var(--b)),calc(var(--sec-h) * var(--mw) / (var(--mh) - var(--my,0))))}
+/* 04 on desktop (Sara, Dec 7): the card and the friends' faces sit higher on the bed, so the picture's centre lines up
+   with the text instead of sitting low in the section. The bed stays on the section's bottom edge (its photo is cut flat there). */
+@media (min-width:1024px){
+  .friends{--lift:160}
+  .media.layers.friends>img:not(.bed){top:calc((var(--y) - var(--lift)) / var(--mh) * 100%)}
+}
 /* section 01: the phone fills the full height and may use the space up to the page edge */
 .s1 .step-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
 .s1 .step-grid>.media{--r:max(var(--gutter),(100cqw - var(--wrap)) / 2);justify-self:start;margin-right:calc(-1 * var(--r));width:min(calc(var(--sec-h) * 943 / 647),calc(100% + var(--r)));max-width:none}
@@ -386,6 +392,10 @@ button,input,select{font:inherit}
     justify-self:start;max-width:none;margin-right:0;
     width:calc(var(--vis) * var(--mw) / var(--cw));
     margin-left:calc(var(--vis) * var(--c0) / var(--cw) * -1)}   /* the subject starts on the text's left edge */
+}
+/* tablets only (Sara, Dec 7): 01 starts closer to the hero (its curve already leaves white space under it) */
+@media (min-width:700px) and (max-width:1023px){
+  .s1{margin-top:-56px}.s1 .copy{padding-top:0}
 }
 /* phones */
 @media (max-width:699px){
