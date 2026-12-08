@@ -645,7 +645,7 @@ button,input,select{font:inherit}
 :root[data-pet=cat] .s3 .media.layers{--c1:800!important}
 /* 04 (Cat-Media 04, 13890:7011): a Bengal in a felt cave instead of the dog bed; it slides in like the bed. The card
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). The friends' faces
-   have a dark ring here (Figma: their stroke is Surface, dark in Dark mode): assets/cat/step-04-avatar-*.webp. */
+   keep their white ring, as in the dog version (Sara, Dec 8). */
 @media (min-width:1024px){:root[data-pet=cat] .media.layers.friends>img:not(.bed){top:calc(var(--y) / var(--mh) * 100%)}}
 /* 05 founding (Cat-Media 05, 13890:7147): the yawning Bengal with a sage bow */
 .founding-dog{--x:16;--y:34;--w:725}
