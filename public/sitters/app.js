@@ -276,7 +276,9 @@ const MEDIA = {
   var updateToys = () => { updateBall(); updateWand(); };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
   playOnView(chicken && chicken.parentElement, 25);
-  // cat 03: the wind-up mouse scoots in from the right and stops, in the same box as the chicken (CSS does the move)
+  // cat 02: once the wand is down, the paw double-taps the feathers (CSS does the move)
+  playOnView(wand && wand.parentElement, 40);
+  // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move)
   if (ball || wand) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
