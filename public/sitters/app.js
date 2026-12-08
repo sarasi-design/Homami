@@ -228,7 +228,8 @@ const MEDIA = {
   // again next time. Scrolling on down past it leaves it as it is.
   // The CSS only hides things once .will-play is on, so without JavaScript (or with reduced motion) everything just shows.
   const swap = (box, from, to) => { box.classList.remove(from); void box.offsetWidth; box.classList.add(to); };   // the reflow restarts the CSS animations
-  const playOnView = (box, bottomMargin) => {
+  // watch = the element whose arrival starts it (the box itself unless given), threshold = how much of it must show
+  const playOnView = (box, bottomMargin, watch, threshold) => {
     if (!box || !motionOK() || !('IntersectionObserver' in window)) return;
     box.classList.add('will-play');
     new IntersectionObserver(([en]) => {
@@ -236,9 +237,10 @@ const MEDIA = {
       if (en.isIntersecting && !played) swap(box, 'out', 'in');
       // back below the line = the visitor scrolled up (leaving through the top means they scrolled on down: keep it)
       else if (!en.isIntersecting && played && en.boundingClientRect.bottom > en.rootBounds.bottom) swap(box, 'in', 'out');
-    }, { threshold: 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(box);   // well into view, not just peeking in
+    }, { threshold: threshold || 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(watch || box);   // well into view, not just peeking in
   };
-  playOnView($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
+  // 01: the price cards pop in as soon as the top card (Overnight stay) is fully in the window (Sara, Dec 8)
+  playOnView($('.pop') && $('.pop').parentElement, 4, $('.pop'), 0.9);
   playOnView($('.friends'), 15);
 
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03); cat: the feather wand (02) and the wind-up mouse (03) ----------
