@@ -637,8 +637,8 @@ button,input,select{font:inherit}
 :root[data-pet=cat] .founding-dog{--x:10;--y:31;--w:700}
 :root[data-pet=cat] .founding-dog video{left:0;top:0;width:100%;aspect-ratio:var(--ar,auto)}
 
-/* bottom bar (Figma "footer-CTA" in the cat page): Pale bubble, the button stays white */
-:root[data-pet=cat] .strip{background:#18282a;color:#edece8}
+/* bottom bar (Figma "footer-CTA" in the cat page, 13870:7479): Bubble blue in Dark mode (#284649), the button stays white */
+:root[data-pet=cat] .strip{background:#284649;color:#edece8}
 /* sign-up section, panel and confirmation: dark around a light card (not designed in the cat page yet) */
 :root[data-pet=cat] :is(.join,.panel){background:#161715}
 :root[data-pet=cat] .panel-close{background:#edece8;color:#161715}
