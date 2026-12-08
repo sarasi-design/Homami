@@ -608,11 +608,11 @@ button,input,select{font:inherit}
   :root[data-pet=cat] .hero-photo{-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 }
 
-/* sections: Surface, with Pale bubble behind 02 and 04. The cat page has no bands between the steps, only around
-   the founding section (the cat pattern: Bengal, Persian and Sphynx) */
+/* sections: Surface, with Pale bubble behind 02 and 04. The cat pattern bands (Bengal, Persian and Sphynx) sit
+   between every section, exactly like the dog bands (Sara, Dec 8 — the Figma cat page only has them around the
+   founding section) */
 :root[data-pet=cat] .step:not(.s1){background:#161715}
 :root[data-pet=cat] .step:is(.s2,.s4){background:#18282a}
-:root[data-pet=cat] :is(.s1,.s2,.s3)+.band{display:none}
 :root[data-pet=cat] .copy :is(.num,h2){color:#cfe0c3}
 :root[data-pet=cat] .copy .desc{color:#a3a29e}
 
