@@ -622,12 +622,20 @@ button,input,select{font:inherit}
 .toy-paw{transform:rotate(12.56deg);transform-origin:50% 111.1%}   /* the picture is the top 45% of the paw: it turns around the paw's centre */
 /* phones and tablets: the wand comes in from the top edge of the picture, not over the text */
 @media (max-width:1023px){:root[data-pet=cat] .s2 .media.layers{clip-path:inset(0 -100vmax 0 -100vmax)}}
-/* 03 (Cat-Media 03, 13890:7021): the wind-up mouse behind the phone scoots in from the right once and stops
-   (app.js adds .will-play / .in / .out, only with motion allowed). It's wider than the chicken, so phones show all of it. */
-@keyframes mouse-scoot{from{translate:18% 0}70%{translate:-1.5% 0}85%{translate:.6% 0}to{translate:0 0}}
-.will-play .toy-mouse{translate:18% 0}
-.will-play.in .toy-mouse{translate:0 0;animation:mouse-scoot 1.3s cubic-bezier(.25,.7,.35,1) .2s both}
-.will-play.out .toy-mouse{animation:mouse-scoot .8s ease-in reverse}
+/* 03 (Cat-Media 03, 13890:7021): the wind-up mouse waits hidden behind the phone, then comes out from behind it and
+   runs to the right, overshoots a touch and stops (Sara, Dec 8). Scrolling back up sends it back behind the phone.
+   app.js adds .will-play / .in / .out, only with motion allowed; without them it just sits in its place.
+   Its cord trails behind it: while the mouse is behind the phone, the part of the cord that would stick out on the
+   phone's left is cut (clip-path), so only the phone hides it. Numbers: the mouse is 763 wide at 44, the phone starts
+   at 26; 46% back puts its whiskers behind the phone's right edge. It's wider than the chicken, so phones show all of it. */
+@keyframes mouse-run{
+  from{translate:-46% 0;clip-path:inset(0 0 0 43.6%)}
+  72%{translate:1.8% 0;clip-path:inset(0 0 0 0)}
+  86%{translate:-.6% 0}
+  to{translate:0 0;clip-path:inset(0 0 0 0)}}
+.will-play .toy-mouse{translate:-46% 0;clip-path:inset(0 0 0 43.6%)}
+.will-play.in .toy-mouse{translate:0 0;clip-path:inset(0 0 0 0);animation:mouse-run 1.9s cubic-bezier(.45,.05,.35,1) .3s both}
+.will-play.out .toy-mouse{animation:mouse-run .9s ease-in reverse}
 :root[data-pet=cat] .s3 .media.layers{--c1:800!important}
 /* 04 (Cat-Media 04, 13890:7011): a Bengal in a felt cave instead of the dog bed; it slides in like the bed. The card
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). */
