@@ -11,33 +11,42 @@
                   can't show that (Safari, iPhone and iPad) keep the still image   optional
      videoMinWidth  only play the video from this screen width up     optional
      alt    description (leave '' for decorative images)
+     srcset sizes for the still, if it has more than one (optional)
    A cat entry can be left out: that slot keeps the dog version.
-   Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html.
-   Cat mode switches on by itself as soon as at least one cat entry exists.
+   Cat videos: make them with the same framing as the cat still (the video is laid exactly over the still),
+   then add `video` (and `transparent` / `replayEvery` / `once`) to the cat entry. Nothing else to change.
+   Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html;
+   the cat layers there are marked .cat-only, the dog ones .dog-only.
+   Cat mode is also the dark theme (colours in styles.css, under :root[data-pet=cat]).
    ========================================================================= */
 const MEDIA = {
   hero: {
     // the park photo: inside the lawn island from 1024px up (wide), in the wave-edged card below that
-    dog: { img: 'assets/hero-photo-1420.webp', wide: 'assets/hero-island.webp', alt: '' }
-  },
-  founding: {
-    dog: { img: 'assets/s-founding.webp', alt: 'A smiling corgi wearing a sparkly pink collar.' }
+    dog: { img: 'assets/hero-photo-1420.webp', srcset: 'assets/hero-photo-1420.webp 1420w, assets/hero-photo-2840.webp 2840w', wide: 'assets/hero-island.webp', alt: '' },
+    // a dark aquarium at night (Figma 13870:7430), as it shows on the 1728 page: 0-1728 x 0-922
+    cat: { img: 'assets/cat/hero-aquarium-1200.webp', srcset: 'assets/cat/hero-aquarium-1200.webp 1200w, assets/cat/hero-aquarium.webp 1728w', wide: 'assets/cat/hero-aquarium.webp', alt: '' }
   },
   'hero-dog': {
     // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s)
     // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
-    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' }
+    dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' },
+    // the Bengal seen from behind, watching the fish (Figma 13870:7432). Its bottom is hidden by the dark floor.
+    cat: { img: 'assets/cat/hero-cat.webp', alt: '' }
   },
   founding: {
     // the corgi with the diamond collar: lifts its chin proudly, the diamond sparkles, pants, back to the same pose (6 s)
     // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
-    dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' }
+    dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' },
+    // Cat-Media 05 (13890:7147): only the part above the section's bottom edge
+    cat: { img: 'assets/cat/founding-cat.webp', alt: 'A Bengal cat with a sage-green bow, yawning wide.' }
   },
   'join-dog': {
     // the corgi by the sign-up form (short smooth coat, like the other corgis): wags its long tail and sits down (6 s), then stays sitting.
     // Plays again when the form comes back into view. A plain mp4 on pure white (the section is white), so it plays
     // everywhere, iPhone included, with its soft shadow.
-    dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' }
+    dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' },
+    // not in the Figma cat page yet: a Bengal grooming its paw (from Sara's cat pictures), on the dark section
+    cat: { img: 'assets/cat/join-cat.webp', alt: '' }
   }
 };
 
@@ -140,6 +149,7 @@ const MEDIA = {
     const m = entry[pet] || entry.dog;
     const img = slot.tagName === 'IMG' ? slot : $('img', slot);
     const source = slot.tagName === 'IMG' ? null : $('source', slot);
+    if (img && img.getAttribute('srcset') !== (m.srcset || null)) { if (m.srcset) img.srcset = m.srcset; else img.removeAttribute('srcset'); }
     if (img && img.getAttribute('src') !== m.img) img.src = m.img;
     if (img) img.alt = m.alt || '';
     if (source) source.srcset = m.wide || m.stack || m.img;
@@ -148,27 +158,33 @@ const MEDIA = {
     if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery, m.once);
   };
 
-  const catReady = Object.values(MEDIA).some(e => e.cat);
+  // Dog = light theme, cat = dark theme. pet.js has already picked one before the page painted (last choice, or the
+  // system's dark mode on a first visit). A choice made here wins and is remembered.
+  const themeMeta = $('#theme-color');
   const applyPet = (pet) => {
-    if (pet === 'cat' && !catReady) pet = 'dog';
+    if (pet !== 'cat') pet = 'dog';
     document.documentElement.dataset.pet = pet;
     $$('[data-media]').forEach(s => renderSlot(s, pet));
     $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
+    // pictures that show a dog toy in one version and a cat toy in the other describe the right one
+    $$('[data-alt-cat]').forEach(el => {
+      if (el.dataset.altDog === undefined) el.dataset.altDog = el.alt;
+      el.alt = pet === 'cat' ? el.dataset.altCat : el.dataset.altDog;
+    });
+    if (themeMeta) themeMeta.content = pet === 'cat' ? '#161715' : '#22450f';
+    if (typeof updateToys === 'function') updateToys();
   };
-  applyPet(document.documentElement.dataset.pet || 'dog');
+  const currentPet = () => document.documentElement.dataset.pet || 'dog';
+  applyPet(currentPet());
 
   $$('.mode button').forEach(b => b.addEventListener('click', () => {
-    const pet = b.dataset.mode;
-    if (pet === 'cat' && !catReady) {
-      b.setAttribute('aria-pressed', 'true');
-      $$('.mode button').forEach(x => { if (x !== b) x.setAttribute('aria-pressed', 'false'); });
-      toast('Cat mode is coming soon. Dogs for now!');
-      setTimeout(() => applyPet('dog'), 1400);
-      return;
-    }
-    trySet(local, 'hm-pet', pet);
-    applyPet(pet);
+    trySet(local, 'hm-pet', b.dataset.mode);
+    applyPet(b.dataset.mode);
   }));
+  // no choice made yet: follow the system if it switches between light and dark
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const followSystem = () => { if (!tryGet(local, 'hm-pet')) applyPet(darkQuery.matches ? 'cat' : 'dog'); };
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', followSystem);
   $$('.lang button').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.lang === 'es') toast('Español is coming soon.');
   }));
@@ -201,10 +217,10 @@ const MEDIA = {
     window.addEventListener('resize', onScroll);
     updateBands();
   }
-  const onMotionChange = () => { updateBands(); applyPet(document.documentElement.dataset.pet || 'dog'); };
+  const onMotionChange = () => { updateBands(); applyPet(currentPet()); };
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
   const wideQuery = window.matchMedia('(min-width:1024px)');
-  if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(document.documentElement.dataset.pet || 'dog'));
+  if (wideQuery.addEventListener) wideQuery.addEventListener('change', () => applyPet(currentPet()));
 
   // ---------- steps 01, 03 and 04: a short entrance when the picture is well into view, played backwards on the way up ----------
   // 01: the price cards pop in one after another. 03: the chicken leans right and back. 04: the dog bed slides in, the card
@@ -225,14 +241,15 @@ const MEDIA = {
   playOnView($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
   playOnView($('.friends'), 15);
 
-  // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03) ----------
+  // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03); cat: the feather wand (02) and the wind-up mouse (03) ----------
   const ball = $('.toy-ball');
+  const wand = $('.toy-wand');
   const chicken = $('.toy-chicken');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   // 02: the ball drops in from above and lands behind the phone. It follows the scroll, so it climbs back up if you
   // scroll up. It falls like a real ball: slow at first, then faster until it lands.
   const updateBall = () => {
-    if (!ball) return;
+    if (!ball || !ball.offsetParent) return;
     if (!motionOK()) { ball.style.removeProperty('--fall'); ball.style.removeProperty('--spin'); return; }
     const r = ball.parentElement.getBoundingClientRect();
     const vh = window.innerHeight;
@@ -243,16 +260,31 @@ const MEDIA = {
     ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
   };
+  // cat 02: the feather wand is lowered from above on its string, following the scroll (no spin: it hangs), and
+  // swings a little as it comes down
+  const updateWand = () => {
+    if (!wand || !wand.offsetParent) return;
+    if (!motionOK()) { wand.style.removeProperty('--fall'); wand.style.removeProperty('--swing'); return; }
+    const r = wand.parentElement.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.bottom < -50 || r.top > vh + 50) return;
+    const p = clamp((vh - r.top) / (vh * 0.7), 0, 1);
+    const left = 1 - (1 - (1 - p) * (1 - p));   // eases out: slows down as it reaches the paw
+    wand.style.setProperty('--fall', (-38 * left).toFixed(2) + '%');
+    wand.style.setProperty('--swing', (6 * Math.sin(p * Math.PI * 1.5) * left).toFixed(2) + 'deg');
+  };
+  var updateToys = () => { updateBall(); updateWand(); };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
   playOnView(chicken && chicken.parentElement, 25);
-  if (ball) {
+  // cat 03: the wind-up mouse scoots in from the right and stops, in the same box as the chicken (CSS does the move)
+  if (ball || wand) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
-      if (!toyTicking) { toyTicking = true; requestAnimationFrame(() => { toyTicking = false; updateBall(); }); }
+      if (!toyTicking) { toyTicking = true; requestAnimationFrame(() => { toyTicking = false; updateToys(); }); }
     }, { passive: true });
-    window.addEventListener('resize', updateBall);
-    if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateBall);
-    updateBall();
+    window.addEventListener('resize', updateToys);
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateToys);
+    updateToys();
   }
 
   // ---------- sign-up form ----------

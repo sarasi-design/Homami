@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homami for pet sitters</title>
 <meta name="description" content="Word of mouth for the best pet sitters. Bring your clients commission-free and let their friends find you. 0% commission forever for the first 50 sitters in each province.">
-<meta name="theme-color" content="#22450f">
+<meta name="theme-color" content="#22450f" id="theme-color">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Homami for pet sitters">
 <meta property="og:description" content="Your clients already love you. Let their friends know.">
@@ -25,6 +25,9 @@
     <div class="scene" aria-hidden="true">
       <div class="hero-photo media" data-media="hero"><picture><source media="(min-width:1024px)" srcset="assets/hero-island.webp"><img src="assets/hero-photo-1420.webp" srcset="assets/hero-photo-1420.webp 1420w, assets/hero-photo-2840.webp 2840w" sizes="(min-width:1420px) 1420px, 100vw" alt="" width="1420" height="603" fetchpriority="high"></picture></div>
       <div class="hero-dog media" data-media="hero-dog"><img src="assets/hero-corgi.webp" alt="" width="1312" height="1199" fetchpriority="high"></div>
+      <!-- cat mode: the dark floor that rises over the aquarium and hides the bottom of the cat (Figma "mask" and "Group 13") -->
+      <img class="cat-ground wave cat-only" src="assets/cat/wave.svg" alt="" width="1728" height="588" loading="lazy">
+      <img class="cat-ground under cat-only" src="assets/cat/ground.svg" alt="" width="573" height="114" loading="lazy">
     </div>
     <div class="hero-in">
       <div class="topbar">
@@ -36,9 +39,9 @@
             <button type="button" aria-pressed="true" data-lang="en">EN</button>
             <button type="button" aria-pressed="false" data-lang="es">ES</button>
           </div>
-          <div class="mode" role="group" aria-label="Dog or cat mode">
-            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog mode"><img class="g" src="assets/icon-dog-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.svg" alt="" width="32" height="32"></button>
-            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat mode"><img class="g" src="assets/icon-cat-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.svg" alt="" width="32" height="32"></button>
+          <div class="mode" role="group" aria-label="Choose your version">
+            <button type="button" aria-pressed="true" data-mode="dog" aria-label="Dog, light theme" data-tip="Dog, light theme"><img class="g" src="assets/icon-dog-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-dog-white.svg" alt="" width="32" height="32"></button>
+            <button type="button" aria-pressed="false" data-mode="cat" aria-label="Cat, dark theme" data-tip="Cat, dark theme"><img class="g" src="assets/icon-cat-dark.svg" alt="" width="32" height="32"><img class="w" src="assets/icon-cat-white.svg" alt="" width="32" height="32"></button>
           </div>
         </div>
       </div>
@@ -58,7 +61,7 @@
     </div>
   </header>
 
-  <section class="step s1" id="content" tabindex="-1" style="--bg:#fff" aria-labelledby="s1">
+  <section class="step s1" id="content" tabindex="-1" aria-labelledby="s1">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">01</p>
@@ -75,7 +78,7 @@
   </section>
 
   <div class="band b1" data-dir="-1" aria-hidden="true"></div>
-  <section class="step flip" style="--bg:#fee7e9" aria-labelledby="s2">
+  <section class="step flip s2" aria-labelledby="s2">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">02</p>
@@ -83,14 +86,16 @@
         <p class="desc">Send them your personal link by WhatsApp, email or text. They open it in the browser, nothing to download.</p>
       </div>
       <div class="media layers" style="--mw:720;--mh:644;--c0:20;--c1:705">
-        <img class="toy-ball" src="assets/step-02-ball.webp" alt="" width="832" height="892" loading="lazy" style="--x:281;--y:288;--w:416">
-        <img src="assets/step-02-phone.webp" alt="The invite screen with a personal link to copy or share, next to a pastel rope ball." width="854" height="1896" loading="lazy" style="--x:28;--y:55;--w:427">
+        <img class="toy-ball dog-only" src="assets/step-02-ball.webp" alt="" width="832" height="892" loading="lazy" style="--x:281;--y:288;--w:416">
+        <img class="toy-wand cat-only" src="assets/cat/s02-feather.webp" alt="" width="656" height="1968" loading="lazy" style="--x:441;--y:-518;--w:328">
+        <img class="toy-paw cat-only" src="assets/cat/s02-paw.webp" alt="" width="746" height="671" loading="lazy" style="--x:333;--y:385;--w:373">
+        <img src="assets/step-02-phone.webp" data-alt-cat="The invite screen with a personal link to copy or share, next to a cat's paw reaching for a feather toy." alt="The invite screen with a personal link to copy or share, next to a pastel rope ball." width="854" height="1896" loading="lazy" style="--x:28;--y:55;--w:427">
       </div>
     </div>
   </section>
 
   <div class="band b2" data-dir="1" aria-hidden="true"></div>
-  <section class="step" style="--bg:#fff" aria-labelledby="s3">
+  <section class="step s3" aria-labelledby="s3">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">03</p>
@@ -98,14 +103,15 @@
         <p class="desc">They tap Recommend and can add a note about their pets. Their name and photo appear on your profile.</p>
       </div>
       <div class="media layers" style="--mw:760;--mh:644;--c0:18;--c1:760">
-        <img src="assets/step-03-phone.webp" alt="The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy." width="854" height="1896" loading="lazy" style="--x:26;--y:61;--w:427">
-        <img class="toy-chicken" src="assets/step-03-chicken.webp" alt="" width="1490" height="1573" loading="lazy" style="--x:148.5;--y:92;--w:745">
+        <img class="toy-mouse cat-only" src="assets/cat/s03-mouse.webp" alt="" width="1526" height="763" loading="lazy" style="--x:44;--y:361;--w:763">
+        <img src="assets/step-03-phone.webp" data-alt-cat="The Recommend Daniel form, with the pets he looked after and a short note, next to a wind-up toy mouse." alt="The Recommend Daniel form, with the pets he looked after and a short note, next to a rubber chicken toy." width="854" height="1896" loading="lazy" style="--x:26;--y:61;--w:427">
+        <img class="toy-chicken dog-only" src="assets/step-03-chicken.webp" alt="" width="1490" height="1573" loading="lazy" style="--x:148.5;--y:92;--w:745">
       </div>
     </div>
   </section>
 
   <div class="band b1" data-dir="-1" aria-hidden="true"></div>
-  <section class="step flip s4" style="--bg:#eef2ec" aria-labelledby="s4">
+  <section class="step flip s4" aria-labelledby="s4">
     <div class="wrap step-grid">
       <div class="copy">
         <p class="num">04</p>
@@ -113,7 +119,8 @@
         <p class="desc">When their friends look for a sitter, they see who recommends you and can message you directly.</p>
       </div>
       <div class="media layers friends" style="--mw:943;--mh:644;--c0:60;--c1:862">
-        <img class="bed" src="assets/step-04-bed.webp" alt="" width="1950" height="1010" loading="lazy" style="--x:-520;--y:-5;--w:1300">
+        <img class="bed dog-only" src="assets/step-04-bed.webp" alt="" width="1950" height="1010" loading="lazy" style="--x:-520;--y:-5;--w:1300">
+        <img class="bed cave cat-only" src="assets/cat/s04-cave.webp" alt="" width="1536" height="1024" loading="lazy" style="--x:-529;--y:4;--w:1117">
         <img class="rec" src="assets/step-04-ui.webp" alt="Daniel's card: &ldquo;Looked after Luna and Milo for 3 weeks in August.&rdquo; Recommended by Anna, Francesca and 3 others." width="1168" height="714" loading="lazy" style="--x:266;--y:214;--w:584">
         <img class="bubble" src="assets/step-04-avatar-1.webp" alt="" width="200" height="200" loading="lazy" style="--x:187;--y:374;--w:100;--d:0">
         <img class="bubble" src="assets/step-04-avatar-2.webp" alt="" width="430" height="430" loading="lazy" style="--x:83;--y:137;--w:215;--d:1">
@@ -124,14 +131,14 @@
 
   <div class="band b2" data-dir="1" aria-hidden="true"></div>
 
-  <section class="step founding" id="founding" style="--bg:#fff" aria-labelledby="s5">
+  <section class="step founding" id="founding" aria-labelledby="s5">
     <div class="wrap step-grid">
       <div class="copy">
         <h2 id="s5">0% commission forever</h2>
         <p class="desc">The first 50 sitters in each province never pay commission on their bookings, and get a Founding sitter badge on their profile.</p>
       </div>
       <div class="media layers" style="--mw:763;--mh:644;--c0:40;--c1:745">
-        <div class="media founding-dog" data-media="founding" style="--x:16;--y:34;--w:725"><img src="assets/founding-corgi.webp" alt="A smiling corgi wearing a sparkly pink collar." width="1199" height="1030" loading="lazy"></div>
+        <div class="media founding-dog" data-media="founding"><img src="assets/founding-corgi.webp" alt="A smiling corgi wearing a sparkly pink collar." width="1199" height="1030" loading="lazy"></div>
       </div>
     </div>
   </section>
