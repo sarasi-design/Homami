@@ -17,7 +17,9 @@
    then add `video` (and `transparent` / `replayEvery` / `once`) to the cat entry. Nothing else to change.
    Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html;
    the cat layers there are marked .cat-only, the dog ones .dog-only.
-   Cat mode is also the dark theme (colours in styles.css, under :root[data-pet=cat]).
+   The switch in the top bar is a plain light / dark theme switch (sun / moon). The dark theme is where the cats live:
+   an easter egg, never named on the page (Sara, Dec 9). In code it's still "dog" = light and "cat" = dark
+   (colours in styles.css, under :root[data-pet=cat]).
    ========================================================================= */
 const MEDIA = {
   hero: {
@@ -60,7 +62,9 @@ const MEDIA = {
   // would show it on a black box, so there the slot keeps its still image.
   const ua = navigator.userAgent;
   const webkitOnly = /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg|OPR/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
-  const transparentVideoOK = !webkitOnly && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+  // Edge too: it sometimes draws the transparent corgi videos wrongly (white box, ears cut off — Sara, Dec 9), so it gets the stills
+  const isEdge = /Edg\//.test(ua);
+  const transparentVideoOK = !webkitOnly && !isEdge && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
 
   // ---------- toast ----------
   const toastEl = $('#toast');
@@ -160,7 +164,7 @@ const MEDIA = {
     if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery, m.once);
   };
 
-  // Dog = light theme, cat = dark theme. pet.js has already picked one before the page painted (last choice, or the
+  // Light theme = dogs, dark theme = cats (the easter egg). pet.js has already picked one before the page painted (last choice, or the
   // system's dark mode on a first visit). A choice made here wins and is remembered.
   const themeMeta = $('#theme-color');
   const applyPet = (pet) => {
@@ -241,8 +245,10 @@ const MEDIA = {
       else if (!en.isIntersecting && played && en.boundingClientRect.bottom > en.rootBounds.bottom) swap(box, 'in', 'out');
     }, { threshold: threshold || 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(watch || box);   // well into view, not just peeking in
   };
-  // 01: the price cards pop in as soon as the top card (Overnight stay) is fully in the window (Sara, Dec 8)
-  playOnView($('.pop') && $('.pop').parentElement, 4, $('.pop'), 0.9);
+  // 01: the price cards pop in as soon as the phone shows on screen, even just its top under the hero, so big screens
+  // don't open on an empty phone (Sara, Dec 9)
+  const s1Box = $('.pop') && $('.pop').parentElement;
+  playOnView(s1Box, 0, s1Box && $('img:not(.pop)', s1Box), 0.01);
   playOnView($('.friends'), 15);
 
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03); cat: the feather wand (02) and the wind-up mouse (03) ----------
