@@ -96,7 +96,9 @@ const MEDIA = {
   const setVideo = (slot, src, replayEvery, once) => {
     let v = $('video', slot), btn = $('.vid-toggle', slot) || (slot.closest('[aria-hidden="true"]') && $('.hero > .vid-toggle'));
     if (!src || !motionOK()) {
-      if (v) { io && io.unobserve(v); v.remove(); }
+      // stop it for good: a video taken out of the page can still play (its rest timer, or a late "playing" event),
+      // and that would hide the still of the version now showing (Sara, Dec 9: the cat in the hero vanished)
+      if (v) { io && io.unobserve(v); clearTimeout(v._rest); v._gone = true; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
       if (btn) btn.remove();
       slot.classList.remove('playing');
       return;
@@ -106,7 +108,7 @@ const MEDIA = {
       v = document.createElement('video');
       v.muted = true; v.loop = !replayEvery && !once; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      v.addEventListener('playing', () => slot.classList.add('playing'));
+      v.addEventListener('playing', () => { if (!v._gone && v.isConnected) slot.classList.add('playing'); });
       // played once and done: the pause button has nothing left to pause
       if (once) { v.addEventListener('ended', () => { if (btn) btn.hidden = true; }); v.addEventListener('play', () => { if (btn) btn.hidden = false; }); }
       if (replayEvery) {
@@ -117,7 +119,7 @@ const MEDIA = {
           v._rest = setTimeout(() => {
             delete v.dataset.resting;
             v.currentTime = 0;
-            if (v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
+            if (!v._gone && v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
           }, (Array.isArray(replayEvery) ? replayEvery[0] + Math.random() * (replayEvery[1] - replayEvery[0]) : replayEvery) * 1000);
         });
       }
