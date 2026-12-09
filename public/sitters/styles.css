@@ -596,8 +596,11 @@ button,input,select{font:inherit}
   :root[data-pet=cat] .scene{left:0;top:0;width:calc(1728*var(--u));height:calc(1232*var(--u));-webkit-mask:none;mask:none}
   :root[data-pet=cat] .hero-photo{inset:auto;left:0;top:0;width:100%;height:calc(922 / 1232 * 100%)}
   :root[data-pet=cat] .hero-photo img{object-fit:cover;object-position:center}
-  /* Figma "Frame 4": a soft shade along the top, behind the logo and the switch */
-  :root[data-pet=cat] .hero-photo::after{display:block;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 15%)}
+  /* Figma "Frame 4": a soft shade along the top, behind the logo and the switch; Figma "Frame 39" (13910:8920): black on
+     the left, fading out at 89.6% of the width, so the left side behind the title is dark (Sara, Dec 9) */
+  :root[data-pet=cat] .hero-photo::after{display:block;background:
+    linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 15%),
+    linear-gradient(90deg,rgba(0,0,0,.963) 0%,rgba(0,0,0,0) 89.6%)}
   :root[data-pet=cat] .hero-dog{left:calc(1044 / 1728 * 100%);top:calc(247 / 1232 * 100%);width:calc(682 / 1728 * 100%)}
   .cat-ground.wave{left:0;top:calc(644 / 1232 * 100%);width:100%;height:calc(588 / 1232 * 100%)}
   .cat-ground.under{left:calc(1071.5 / 1728 * 100%);top:calc(844 / 1232 * 100%);width:calc(572.5 / 1728 * 100%);height:calc(114 / 1232 * 100%)}
