@@ -17,7 +17,9 @@
    then add `video` (and `transparent` / `replayEvery` / `once`) to the cat entry. Nothing else to change.
    Steps 01-04 aren't slots: each is a scene of separate layers (phone, toy, bed, card...) written in index.html;
    the cat layers there are marked .cat-only, the dog ones .dog-only.
-   Cat mode is also the dark theme (colours in styles.css, under :root[data-pet=cat]).
+   The switch in the top bar is a plain light / dark theme switch (sun / moon). The dark theme is where the cats live:
+   an easter egg, never named on the page (Sara, Dec 9). In code it's still "dog" = light and "cat" = dark
+   (colours in styles.css, under :root[data-pet=cat]).
    ========================================================================= */
 const MEDIA = {
   hero: {
@@ -60,7 +62,9 @@ const MEDIA = {
   // would show it on a black box, so there the slot keeps its still image.
   const ua = navigator.userAgent;
   const webkitOnly = /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg|OPR/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
-  const transparentVideoOK = !webkitOnly && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+  // Edge too: it sometimes draws the transparent corgi videos wrongly (white box, ears cut off — Sara, Dec 9), so it gets the stills
+  const isEdge = /Edg\//.test(ua);
+  const transparentVideoOK = !webkitOnly && !isEdge && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
 
   // ---------- toast ----------
   const toastEl = $('#toast');
@@ -96,7 +100,9 @@ const MEDIA = {
   const setVideo = (slot, src, replayEvery, once) => {
     let v = $('video', slot), btn = $('.vid-toggle', slot) || (slot.closest('[aria-hidden="true"]') && $('.hero > .vid-toggle'));
     if (!src || !motionOK()) {
-      if (v) { io && io.unobserve(v); v.remove(); }
+      // stop it for good: a video taken out of the page can still play (its rest timer, or a late "playing" event),
+      // and that would hide the still of the version now showing (Sara, Dec 9: the cat in the hero vanished)
+      if (v) { io && io.unobserve(v); clearTimeout(v._rest); v._gone = true; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
       if (btn) btn.remove();
       slot.classList.remove('playing');
       return;
@@ -106,7 +112,7 @@ const MEDIA = {
       v = document.createElement('video');
       v.muted = true; v.loop = !replayEvery && !once; v.playsInline = true; v.preload = 'none';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-      v.addEventListener('playing', () => slot.classList.add('playing'));
+      v.addEventListener('playing', () => { if (!v._gone && v.isConnected) slot.classList.add('playing'); });
       // played once and done: the pause button has nothing left to pause
       if (once) { v.addEventListener('ended', () => { if (btn) btn.hidden = true; }); v.addEventListener('play', () => { if (btn) btn.hidden = false; }); }
       if (replayEvery) {
@@ -117,7 +123,7 @@ const MEDIA = {
           v._rest = setTimeout(() => {
             delete v.dataset.resting;
             v.currentTime = 0;
-            if (v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
+            if (!v._gone && v._visible && !v.dataset.userPaused && motionOK()) v.play().catch(() => {});
           }, (Array.isArray(replayEvery) ? replayEvery[0] + Math.random() * (replayEvery[1] - replayEvery[0]) : replayEvery) * 1000);
         });
       }
@@ -158,7 +164,7 @@ const MEDIA = {
     if (slot.tagName !== 'IMG') setVideo(slot, wideEnough && canShow ? m.video : null, m.replayEvery, m.once);
   };
 
-  // Dog = light theme, cat = dark theme. pet.js has already picked one before the page painted (last choice, or the
+  // Light theme = dogs, dark theme = cats (the easter egg). pet.js has already picked one before the page painted (last choice, or the
   // system's dark mode on a first visit). A choice made here wins and is remembered.
   const themeMeta = $('#theme-color');
   const applyPet = (pet) => {
@@ -228,7 +234,8 @@ const MEDIA = {
   // again next time. Scrolling on down past it leaves it as it is.
   // The CSS only hides things once .will-play is on, so without JavaScript (or with reduced motion) everything just shows.
   const swap = (box, from, to) => { box.classList.remove(from); void box.offsetWidth; box.classList.add(to); };   // the reflow restarts the CSS animations
-  const playOnView = (box, bottomMargin) => {
+  // watch = the element whose arrival starts it (the box itself unless given), threshold = how much of it must show
+  const playOnView = (box, bottomMargin, watch, threshold) => {
     if (!box || !motionOK() || !('IntersectionObserver' in window)) return;
     box.classList.add('will-play');
     new IntersectionObserver(([en]) => {
@@ -236,9 +243,12 @@ const MEDIA = {
       if (en.isIntersecting && !played) swap(box, 'out', 'in');
       // back below the line = the visitor scrolled up (leaving through the top means they scrolled on down: keep it)
       else if (!en.isIntersecting && played && en.boundingClientRect.bottom > en.rootBounds.bottom) swap(box, 'in', 'out');
-    }, { threshold: 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(box);   // well into view, not just peeking in
+    }, { threshold: threshold || 0.3, rootMargin: `0px 0px -${bottomMargin}% 0px` }).observe(watch || box);   // well into view, not just peeking in
   };
-  playOnView($('.pop') && $('.pop').parentElement, 35);   // 01 already peeks in under the hero at load: wait until it's well up
+  // 01: the price cards pop in as soon as the phone shows on screen, even just its top under the hero, so big screens
+  // don't open on an empty phone (Sara, Dec 9)
+  const s1Box = $('.pop') && $('.pop').parentElement;
+  playOnView(s1Box, 0, s1Box && $('img:not(.pop)', s1Box), 0.01);
   playOnView($('.friends'), 15);
 
   // ---------- toys in the steps: the rope ball (02) and the rubber chicken (03); cat: the feather wand (02) and the wind-up mouse (03) ----------
