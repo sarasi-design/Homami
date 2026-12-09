@@ -567,10 +567,12 @@ button,input,select{font:inherit}
   --band-1:url(assets/cat/band-1.webp);--band-2:url(assets/cat/band-2.webp);--pattern:url(assets/cat/pattern.webp)}
 :root[data-pet=cat] body{background:#161715;color:#edece8}
 
-/* theme switch: no fill, like the light theme: a light outline, the chosen one light with a dark icon, the other
-   icon light, so both read on the dark aquarium (Sara, Dec 9) */
-:root[data-pet=cat] .mode{border-color:#edece8}
-:root[data-pet=cat] .mode button[aria-pressed=true]{background:#edece8}
+/* theme switch (Figma "switcher+text" in the cat page): the chosen side dark with a light icon, dark outline. No fill
+   behind the other side (Sara, Dec 9), so its icon is light to read on the aquarium. */
+:root[data-pet=cat] .mode{border-color:#161715}
+:root[data-pet=cat] .mode button[aria-pressed=true]{background:#161715}
+:root[data-pet=cat] .mode button img.g{display:none}
+:root[data-pet=cat] .mode button img.w{display:block}
 :root[data-pet=cat] .mode button[data-tip]::after{background:#edece8;color:#161715}
 
 /* hero CTA panel: Pale bubble, light button, the founding note on Surface */
