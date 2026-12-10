@@ -96,7 +96,10 @@ button,input,select{font:inherit}
 .lang button[aria-pressed=true]{opacity:1}
 .lang button:first-child{border-right:1px solid #fff;border-radius:0}
 /* light / dark theme switch (sun / moon): Figma "switcher+text" (13597:6768), 168 x 48 with 32px icons, drawn x0.78 like the hero panel */
-.mode{display:flex;background:var(--dark-grey);border:2px solid #fff;border-radius:120px;padding:0}
+/* no solid fill (Sara, Dec 9): a soft shadow and a light frosted blur keep it readable on any part of the photo */
+.mode{display:flex;background:rgba(0,0,0,.14);border:2px solid #fff;border-radius:120px;padding:0;
+  box-shadow:0 2px 14px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mode button:not([aria-pressed=true]) img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
 .mode button{display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:120px;
   padding:4px 22px;min-height:44px;cursor:pointer;transition:background .2s}   /* Medium button height (44) at every size (Sara, Dec 9) */
 .mode button img{width:25px;height:25px}
@@ -567,11 +570,12 @@ button,input,select{font:inherit}
   --band-1:url(assets/cat/band-1.webp);--band-2:url(assets/cat/band-2.webp);--pattern:url(assets/cat/pattern.webp)}
 :root[data-pet=cat] body{background:#161715;color:#edece8}
 
-/* theme switch: a light pill, the chosen one dark (Figma "switcher+text" in the cat page) */
-:root[data-pet=cat] .mode{background:#edece8;border-color:#161715}
+/* theme switch (Figma "switcher+text" in the cat page): the chosen side dark with a light icon. No fill behind the other
+   side (Sara, Dec 9), so its icon is light, and the outline is light too: a dark one disappears on the aquarium. */
+:root[data-pet=cat] .mode{border-color:#edece8}
 :root[data-pet=cat] .mode button[aria-pressed=true]{background:#161715}
-:root[data-pet=cat] .mode button img.w,:root[data-pet=cat] .mode button[aria-pressed=true] img.g{display:none}
-:root[data-pet=cat] .mode button img.g,:root[data-pet=cat] .mode button[aria-pressed=true] img.w{display:block}
+:root[data-pet=cat] .mode button img.g{display:none}
+:root[data-pet=cat] .mode button img.w{display:block}
 :root[data-pet=cat] .mode button[data-tip]::after{background:#edece8;color:#161715}
 
 /* hero CTA panel: Pale bubble, light button, the founding note on Surface */
