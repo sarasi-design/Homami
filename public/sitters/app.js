@@ -128,6 +128,8 @@ const MEDIA = {
         });
       }
       v.addEventListener('error', () => { slot.classList.remove('playing'); v.remove(); btn && btn.remove(); });
+      // the video's own shape is the truth (see the note further down)
+      v.addEventListener('loadedmetadata', () => { if (v.videoWidth) v.style.setProperty('--ar', v.videoWidth + ' / ' + v.videoHeight); });
       slot.appendChild(v);
       btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
@@ -142,10 +144,15 @@ const MEDIA = {
       (slot.closest('[aria-hidden="true"]') ? slot.closest('.hero') || slot : slot).appendChild(btn);
       io && io.observe(v);
     }
+    // Until the video knows its size, it takes the still's shape. Careful after a switch between light and dark: the
+    // still's src has just changed and, until the new picture has loaded, the browser still reports the old one's size
+    // and address. Using those gave the dog video the square cat picture's shape (ears cut off at the top) and the cat
+    // as its poster (Sara, Dec 10). So: only a fully loaded still counts, and the poster is the new src.
     const img = $('img', slot);
-    if (img && img.naturalWidth) v.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight);
-    else if (img) img.addEventListener('load', () => v.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight), { once: true });
-    v.poster = img ? (img.currentSrc || img.src) : '';
+    const fromImg = () => { if (img.naturalWidth) v.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight); };
+    if (img && img.complete && img.naturalWidth) fromImg();
+    else if (img) { v.style.removeProperty('--ar'); img.addEventListener('load', fromImg, { once: true }); }
+    v.poster = img ? img.src : '';
     v.src = src;
   };
 

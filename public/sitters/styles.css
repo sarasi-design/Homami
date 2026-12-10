@@ -77,7 +77,7 @@ button,input,select{font:inherit}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
 /* corgi position from Figma: ears at the top of the hedge, chest running off the bottom edge */
 .scene{position:absolute;inset:0}
-.hero-dog{position:absolute;left:65.2%;top:17.2%;width:27.8%;height:auto;pointer-events:none}
+.hero-dog{position:absolute;left:65.2%;top:17.2%;width:27.8%;height:auto}   /* takes the pointer: its pause button shows on hover */
 /* the corgi video (assets/hero-corgi.webm) is cropped wider and taller than the still, with room for the head tilt:
    placed so the dog lines up exactly with the still image, and shown only once it plays (no jump while it loads) */
 .hero-dog img{display:block}
@@ -441,10 +441,13 @@ button,input,select{font:inherit}
 .s1 .copy,.s1 .step-grid>.media{animation:none}
 /* section 04's picture plays its own entrance (bed, card, faces), so the box itself doesn't slide */
 .s4 .step-grid>.media{animation:none}
-/* pause button: out of sight until the pointer is over the hero, it gets keyboard focus, or the animation is paused */
-.hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
-.hero:hover>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
-.hero>.vid-toggle:hover{opacity:1}
+/* pause button: out of sight until the pointer is over the corgi itself (not anywhere in the hero: Sara, Dec 10), it
+   gets keyboard focus, or the animation is paused. Touch screens: faintly visible, like the other video buttons. */
+@media (hover:hover){
+  .hero>.vid-toggle{opacity:0;transition:opacity .25s ease}
+  .hero:has(.hero-dog:hover)>.vid-toggle,.hero>.vid-toggle:focus-visible,.hero>.vid-toggle[aria-label="Play animation"]{opacity:.85}
+  .hero>.vid-toggle:hover{opacity:1}
+}
 /* phones and small tablets: the title runs across the top, so the button sits by the corgi, bottom right */
 @media (max-width:1023px){.hero>.vid-toggle{top:auto;right:var(--gutter);bottom:calc(var(--wh) * 0.3)}}
 /* phones: by the corgi, above the grey band */
