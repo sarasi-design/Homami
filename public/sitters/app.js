@@ -62,9 +62,8 @@ const MEDIA = {
   // would show it on a black box, so there the slot keeps its still image.
   const ua = navigator.userAgent;
   const webkitOnly = /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg|OPR/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
-  // Edge too: it sometimes draws the transparent corgi videos wrongly (white box, ears cut off — Sara, Dec 9), so it gets the stills
-  const isEdge = /Edg\//.test(ua);
-  const transparentVideoOK = !webkitOnly && !isEdge && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+  // (Edge plays them too: the "ears cut off" seen there on Dec 9 was the light/dark switch bug fixed on Dec 10, not Edge)
+  const transparentVideoOK = !webkitOnly && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
 
   // ---------- toast ----------
   const toastEl = $('#toast');
