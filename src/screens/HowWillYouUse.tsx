@@ -44,7 +44,7 @@ export function HowWillYouUse({ onSubmit }: HowWillYouUseProps) {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-xl bg-surface px-l pt-[min(104px,12dvh)] pb-[40px]">
-      <h1 className="text-center text-title font-medium text-dark-sage">How will you use Homami?</h1>
+      <h1 className="text-center text-title text-dark-sage">How will you use Homami?</h1>
       <ChoiceGroup label="How will you use Homami?">
         {CHOICES.map((c) => (
           <ChoiceCard

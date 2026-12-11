@@ -76,7 +76,7 @@ export function SetUpProfile({ onSubmit, initial, mode = 'setup', onCancel, onLo
         onSubmit={handleSubmit}
         className={editing ? 'flex flex-1 flex-col gap-xl px-l pt-xl pb-[40px]' : 'flex flex-1 flex-col gap-xl px-l pt-[min(104px,12dvh)] pb-[40px]'}
       >
-        {!editing && <h1 className="text-title font-medium text-dark-sage">Let’s set up your profile</h1>}
+        {!editing && <h1 className="text-title text-dark-sage">Let’s set up your profile</h1>}
 
         <div className="flex flex-col gap-xl">
           <PhotoPicker
