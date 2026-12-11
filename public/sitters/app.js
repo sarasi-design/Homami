@@ -25,8 +25,9 @@ const MEDIA = {
   hero: {
     // the park photo: inside the lawn island from 1024px up (wide), in the wave-edged card below that
     dog: { img: 'assets/hero-photo-1420.webp', srcset: 'assets/hero-photo-1420.webp 1420w, assets/hero-photo-2840.webp 2840w', wide: 'assets/hero-island.webp', alt: '' },
-    // a dark aquarium at night (Figma 13870:7430), as it shows on the 1728 page: 0-1728 x 0-922
-    cat: { img: 'assets/cat/hero-aquarium-1200.webp', srcset: 'assets/cat/hero-aquarium-1200.webp 1200w, assets/cat/hero-aquarium.webp 1728w', wide: 'assets/cat/hero-aquarium.webp', alt: '' }
+    // a dark aquarium at night (Figma 13870:7430). Phones/tablets: as it shows on the 1728 page (0-1728 x 0-922).
+    // Desktop: the same picture in the dog's island (3088 x 910), placed as in Figma, the room carried on to the island's ends.
+    cat: { img: 'assets/cat/hero-aquarium-1200.webp', srcset: 'assets/cat/hero-aquarium-1200.webp 1200w, assets/cat/hero-aquarium.webp 1728w', wide: 'assets/cat/hero-island.webp', alt: '' }
   },
   'hero-dog': {
     // the corgi in front of the hero photo: pants, tilts its head and comes back to the same pose (5 s)
