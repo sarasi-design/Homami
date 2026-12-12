@@ -157,7 +157,7 @@ button,input,select{font:inherit}
    The section keeps them in; the text stays in front of a toy passing by. */
 .step:has(.layers){overflow:hidden;overflow:clip}
 .step:has(.layers) .copy{position:relative;z-index:1}
-.media.layers>:is(img,.founding-dog){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+.media.layers>:is(img,.founding-dog,.toy-wand){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
 /* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
    03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
@@ -629,16 +629,14 @@ button,input,select{font:inherit}
 :root[data-pet=cat] .copy :is(.num,h2){color:#cfe0c3}
 :root[data-pet=cat] .copy .desc{color:#a3a29e}
 
-/* 02 (Cat-Media 02, 13890:7149): a feather wand comes down on its string and a Bengal paw reaches up for it, behind
-   the phone. The wand is lowered by app.js as the section scrolls in (like the rope ball); it swings a little. */
-.toy-wand{transform:translateY(var(--fall,0%)) rotate(calc(-10.2deg + var(--swing,0deg)))}
-.toy-paw{transform:rotate(12.56deg);transform-origin:50% 111.1%}   /* the picture is the top 45% of the paw: it turns around the paw's centre */
-/* once the wand is down, the paw taps the feathers twice, quickly, and the feathers get nudged at each tap (Sara, Dec 8).
-   app.js adds .will-play / .in to the box (only with motion allowed); it plays again after scrolling back up. */
-@keyframes paw-tap{0%,34%,70%,100%{translate:0 0}18%,52%{translate:2% -9%}}
-@keyframes wand-nudge{0%,18%,52%,100%{translate:0 0}25%,59%{translate:1.6% -.5%}40%,76%{translate:0 0}}
-.will-play.in .toy-paw{animation:paw-tap 1.1s cubic-bezier(.3,0,.3,1) .5s}
-.will-play.in .toy-wand{animation:wand-nudge 1.1s ease-out .5s}
+/* 02 (Cat-Media 02, 13890:7149): a feather toy on a string, behind the phone (no paw: Sara, Dec 12). app.js lowers it as
+   the section scrolls in, then it swings like a real pendulum from the top of its string and slowly settles; the
+   feathers hang from the metal cap and lag a little behind the string. A faint draught keeps it moving, scrolling gives it
+   a small push. String and feathers are two pictures of the same size, one over the other. At rest the string hangs
+   straight down, with the feathers where Figma has them (Figma tilts the whole toy 10.2 deg). */
+.toy-wand{transform-origin:49.47% 0;transform:translateY(var(--fall,0%)) rotate(var(--swing,0deg))}
+.toy-wand img{display:block;width:100%;height:auto}
+.toy-wand .tuft{position:absolute;left:0;top:0;transform-origin:49.47% 72.66%;transform:rotate(var(--lag,0deg))}
 /* phones and tablets: the wand comes in from the top edge of the picture, not over the text */
 @media (max-width:1023px){:root[data-pet=cat] .s2 .media.layers{clip-path:inset(0 -100vmax 0 -100vmax)}}
 /* 03 (Cat-Media 03, 13890:7021): the wind-up mouse waits hidden behind the phone, then comes out from behind it and

@@ -340,24 +340,56 @@ const MEDIA = {
     ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
   };
-  // cat 02: the feather wand is lowered from above on its string, following the scroll (no spin: it hangs), and
-  // swings a little as it comes down
+  // cat 02: the feather toy is lowered from above on its string, following the scroll (like the rope ball). When it
+  // arrives it swings and settles (see the pendulum below).
   const updateWand = () => {
     if (!wand || !wand.offsetParent) return;
-    if (!motionOK()) { wand.style.removeProperty('--fall'); wand.style.removeProperty('--swing'); return; }
+    if (!motionOK()) { wand.style.removeProperty('--fall'); return; }
     const r = wand.parentElement.getBoundingClientRect();
     const vh = window.innerHeight;
     if (r.bottom < -50 || r.top > vh + 50) return;
     const p = clamp((vh - r.top) / (vh * 0.7), 0, 1);
-    const left = 1 - (1 - (1 - p) * (1 - p));   // eases out: slows down as it reaches the paw
+    const left = 1 - (1 - (1 - p) * (1 - p));   // eases out: slows down as it arrives
     wand.style.setProperty('--fall', (-38 * left).toFixed(2) + '%');
-    wand.style.setProperty('--swing', (6 * Math.sin(p * Math.PI * 1.5) * left).toFixed(2) + 'deg');
+    if (p >= 0.98 && !sw.down) { sw.down = true; sw.v += 11; sw.pv -= 30; wakeWand(); }   // it stops: a swing, the feathers flip
+    else if (p < 0.9) sw.down = false;
   };
+  // The pendulum (Sara, Dec 12: "a more realistic movement"). The string swings around its top: a damped pendulum with a
+  // 2.4 s swing, pulled gently by a faint draught. The feathers hang from the cap: a shorter, softer pendulum that is
+  // thrown the other way whenever the string speeds up or slows down, so they trail behind it. Runs only while the
+  // picture is on screen, and not at all with reduced motion.
+  const tuft = wand && $('.tuft', wand);
+  const sw = { th: 0, v: 0, ps: 0, pv: 0, last: 0, raf: 0, on: false, down: false, y: window.scrollY };
+  const K = 6.85, C = 0.42, K2 = 49, C2 = 3.5;
+  const stepWand = (now) => {
+    sw.raf = 0;
+    if (!sw.on || !motionOK() || !wand.offsetParent) { sw.last = 0; return; }
+    const dt = sw.last ? Math.min(0.05, (now - sw.last) / 1000) : 0; sw.last = now;
+    const t = now / 1000;
+    const air = 0.7 * Math.sin(t * 0.83) + 0.35 * Math.sin(t * 2.1 + 1.3);   // degrees
+    const acc = -K * (sw.th - air) - C * sw.v;
+    sw.v += acc * dt; sw.th += sw.v * dt;
+    const pacc = -K2 * sw.ps - C2 * sw.pv - 2.4 * acc;
+    sw.pv += pacc * dt; sw.ps += sw.pv * dt;
+    wand.style.setProperty('--swing', sw.th.toFixed(2) + 'deg');
+    tuft.style.setProperty('--lag', sw.ps.toFixed(2) + 'deg');
+    sw.raf = requestAnimationFrame(stepWand);
+  };
+  const wakeWand = () => { if (wand && !sw.raf && sw.on) sw.raf = requestAnimationFrame(stepWand); };
+  if (wand && tuft && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { sw.on = es[0].isIntersecting; wakeWand(); }).observe(wand.parentElement);
+    // scrolling nudges it a little, the faster the bigger (never more than a few degrees)
+    window.addEventListener('scroll', () => {
+      const dy = window.scrollY - sw.y; sw.y = window.scrollY;
+      if (sw.on && motionOK() && Math.abs(sw.th) < 5) { sw.v += clamp(dy * 0.012, -1.2, 1.2); sw.pv -= clamp(dy * 0.04, -4, 4); wakeWand(); }
+    }, { passive: true });
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', () => {
+      if (!motionOK()) { wand.style.removeProperty('--swing'); tuft.style.removeProperty('--lag'); } else wakeWand();
+    });
+  }
   var updateToys = () => { updateBall(); updateWand(); };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
   playOnView(chicken && chicken.parentElement, 25);
-  // cat 02: once the wand is down, the paw double-taps the feathers (CSS does the move)
-  playOnView(wand && wand.parentElement, 40);
   // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move)
   if (ball || wand) {
     let toyTicking = false;
