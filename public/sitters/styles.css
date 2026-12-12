@@ -157,7 +157,7 @@ button,input,select{font:inherit}
    The section keeps them in; the text stays in front of a toy passing by. */
 .step:has(.layers){overflow:hidden;overflow:clip}
 .step:has(.layers) .copy{position:relative;z-index:1}
-.media.layers>:is(img,.founding-dog,.toy-wand){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+.media.layers>:is(img,.founding-dog,.toy-wand,.toy-mouse){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
 /* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
    03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
@@ -647,14 +647,28 @@ button,input,select{font:inherit}
    at 26; 46% back puts its whiskers behind the phone's right edge. In code it sits higher and further left than in
    Figma (Figma: 124, 361), centred beside the phone like the dog's chicken (Sara, Dec 8). */
 @keyframes mouse-run{
-  from{translate:-46% 0;clip-path:inset(0 0 0 49.4%)}
-  72%{translate:1.8% 0;clip-path:inset(0 0 0 1.6%)}
-  86%{translate:-.6% 0;clip-path:inset(0 0 0 4%)}
-  to{translate:0 0;clip-path:inset(0 0 0 3.4%)}}
-.toy-mouse{clip-path:inset(0 0 0 3.4%)}   /* at rest the tip of its cord would peek out on the phone's left */
-.will-play .toy-mouse{translate:-46% 0;clip-path:inset(0 0 0 49.4%)}
-.will-play.in .toy-mouse{translate:0 0;clip-path:inset(0 0 0 3.4%);animation:mouse-run 1.9s cubic-bezier(.45,.05,.35,1) .3s both}
+  from{translate:-57.1% 0;clip-path:inset(0 0 0 49.4%)}
+  72%{translate:1.8% 0;clip-path:inset(0 0 0 0)}
+  86%{translate:-.6% 0;clip-path:inset(0 0 0 0)}
+  to{translate:0 0;clip-path:inset(0 0 0 0)}}
+/* Dec 12 (Sara: "more visible"): it now runs like a real wind-up toy. It jiggles up and down and rocks as its feet
+   patter (mouse-patter), and the key on its back spins as the spring unwinds, fast at first then slower (key-unwind:
+   the key is its own picture, squeezed side to side so it looks like it turns around its stem). */
+.toy-mouse img{display:block;width:100%;height:auto}
+.toy-mouse .key{position:absolute;left:calc(695/1526*100%);top:calc(22/763*100%);width:calc(290/1526*100%);transform-origin:51.2% 50%}
+.toy-mouse{clip-path:inset(0 0 0 0)}
+.will-play .toy-mouse{translate:-57.1% 0;clip-path:inset(0 0 0 49.4%)}
+@keyframes mouse-patter{0%,100%{transform:none}50%{transform:translateY(-3.5%) rotate(-2.4deg)}}
+@keyframes key-unwind{0.0%{scale:1.000 1}1.6%{scale:0.707 1}3.2%{scale:0.000 1}4.8%{scale:-0.707 1}6.5%{scale:-1.000 1}8.1%{scale:-0.707 1}9.9%{scale:-0.000 1}11.6%{scale:0.707 1}13.4%{scale:1.000 1}15.2%{scale:0.707 1}17.1%{scale:0.000 1}19.0%{scale:-0.707 1}20.9%{scale:-1.000 1}22.9%{scale:-0.707 1}25.0%{scale:-0.000 1}27.1%{scale:0.707 1}29.3%{scale:1.000 1}31.5%{scale:0.707 1}33.9%{scale:0.000 1}36.3%{scale:-0.707 1}38.8%{scale:-1.000 1}41.4%{scale:-0.707 1}44.1%{scale:-0.000 1}47.0%{scale:0.707 1}50.0%{scale:1.000 1}53.2%{scale:0.707 1}56.7%{scale:-0.000 1}60.5%{scale:-0.707 1}64.6%{scale:-1.000 1}69.4%{scale:-0.707 1}75.0%{scale:-0.000 1}82.3%{scale:0.707 1}100.0%{scale:1.000 1}}
+.will-play.in .toy-mouse{translate:0 0;clip-path:inset(0 0 0 0);
+  animation:mouse-run 2.6s cubic-bezier(.3,.15,.4,1) .3s both,mouse-patter .15s ease-in-out .3s 15}
+.will-play.in .toy-mouse .key{animation:key-unwind 2.6s linear .3s both}
 .will-play.out .toy-mouse{animation:mouse-run .9s ease-in reverse}
+.will-play.in .toy-mouse.done,.will-play.in .toy-mouse.done .key{animation:none}
+@keyframes mouse-nudge{0%{translate:0 0}45%{translate:2.4% 0}70%{translate:1.6% 0}100%{translate:0 0}}
+@keyframes key-twitch{0.0%{scale:1.000 1}6.5%{scale:0.707 1}13.4%{scale:0.000 1}20.9%{scale:-0.707 1}29.3%{scale:-1.000 1}38.8%{scale:-0.707 1}50.0%{scale:-0.000 1}64.6%{scale:0.707 1}100.0%{scale:1.000 1}}
+.will-play.in .toy-mouse.done.twitch{animation:mouse-patter .15s ease-in-out 4,mouse-nudge .9s ease-in-out}
+.will-play.in .toy-mouse.done.twitch .key{animation:key-twitch .9s linear}
 /* 04 (Cat-Media 04, 13890:7011): a Bengal in a felt cave instead of the dog bed; it slides in like the bed. The card
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). The friends' faces
    keep their white ring, as in the dog version (Sara, Dec 8). */
