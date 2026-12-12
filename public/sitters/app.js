@@ -156,6 +156,52 @@ const MEDIA = {
     v.src = src;
   };
 
+  // Light theme, desktop: the trees on the right of the island move in the wind (Sara, Dec 12). It's a seamless 4 s loop
+  // made from Sara's Wan video, steadied, colour-matched and placed on the island picture (island px 1450-3040), laid
+  // over the still photo with soft left and right edges. Not on phones/tablets (another crop of the photo there), not in
+  // the dark theme, not with reduced motion. The hero's pause button stops it together with the corgi.
+  function setTrees() {
+    const box = $('.hero-trees');
+    if (!box) return;
+    const want = window.matchMedia('(min-width:1024px)').matches && motionOK() && document.documentElement.dataset.pet !== 'cat';
+    let v = $('video', box);
+    if (!want) {
+      if (v) { io && io.unobserve(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+      box.classList.remove('playing');
+      return;
+    }
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', () => { if (v.isConnected) box.classList.add('playing'); });
+      v.src = 'assets/hero-trees.mp4';
+      box.appendChild(v);
+      io && io.observe(v);
+    }
+    // the hero's pause button: the corgi's (set up by setVideo), or our own if the corgi has no video (Safari)
+    let btn = $('.hero > .vid-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-label') === 'Play animation';
+        btn.innerHTML = paused ? PAUSE : PLAY; btn.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
+      });
+      $('.hero').appendChild(btn);
+    }
+    if (!btn._trees) {
+      btn._trees = true;
+      // runs after the button's own handler: follow what it now says
+      btn.addEventListener('click', () => {
+        const tv = $('.hero-trees video');
+        if (!tv) return;
+        if (btn.getAttribute('aria-label') === 'Play animation') { tv.dataset.userPaused = '1'; tv.pause(); }
+        else { delete tv.dataset.userPaused; tv.play().catch(() => {}); }
+      });
+    }
+  }
+
   const renderSlot = (slot, pet) => {
     const entry = MEDIA[slot.dataset.media];
     if (!entry) return;
@@ -178,6 +224,7 @@ const MEDIA = {
     if (pet !== 'cat') pet = 'dog';
     document.documentElement.dataset.pet = pet;
     $$('[data-media]').forEach(s => renderSlot(s, pet));
+    setTrees();
     $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
     // pictures that show a dog toy in one version and a cat toy in the other describe the right one
     $$('[data-alt-cat]').forEach(el => {
