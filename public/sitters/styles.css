@@ -72,7 +72,7 @@ button,input,select{font:inherit}
 .hero{position:relative;z-index:1;color:#fff;width:min(100%,1420px);margin-inline:auto;aspect-ratio:1420/603;
   overflow:hidden;border-radius:0 0 24px 24px;background:#2c3a1c}
 .hero-photo{position:absolute;inset:0}
-.hero-trees{display:none}
+.hero-trees,.hero-aquarium{display:none}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
@@ -611,6 +611,14 @@ button,input,select{font:inherit}
     linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 18%),
     linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.963) 17.8%,rgba(0,0,0,0) 68%)}
   :root[data-pet=cat] .hero-dog{left:calc(1595/3088*100%);top:calc(275/910*100%);width:calc(682/3088*100%)}
+  /* the moving aquarium (app.js setHeroLoops): island px 817-2334 of 3088, full height, soft edges. It sits under the
+     shades above (raised to 1) and under the cat (raised to 2), so the title side stays dark. */
+  :root[data-pet=cat] .hero-photo::after{z-index:1}
+  :root[data-pet=cat] .hero-dog{z-index:2}
+  .hero-aquarium{display:block;position:absolute;left:calc(817/3088*100%);top:0;width:calc(1517/3088*100%);height:100%;pointer-events:none;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 97%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 97%,transparent)}
+  .hero-aquarium video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s ease}
+  .hero-aquarium.playing video{opacity:1}
 }
 
 /* sections: Surface, with Pale bubble behind 02 and 04. The cat pattern bands (Bengal, Persian and Sphynx) sit
