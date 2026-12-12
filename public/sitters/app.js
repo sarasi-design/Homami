@@ -422,6 +422,47 @@ const MEDIA = {
     updateToys();
   }
 
+  // cat 04: the cat in the cave peeks out, looks around and settles back into its pose. It plays a couple of seconds after
+  // the cave has slid in, then rests 6-12 s (a different pause each time) and plays again, while it's on screen. The
+  // video starts and ends on the still, so showing it only while it plays can't be seen.
+  const cave = $('.cave');
+  if (cave && motionOK() && 'IntersectionObserver' in window) {
+    const cbox = cave.parentElement;
+    let cv = null, cVisible = false, cTimer = 0;
+    const plan = (ms) => {
+      clearTimeout(cTimer);
+      cTimer = setTimeout(() => {
+        if (!cVisible || !cbox.classList.contains('in') || !cave.offsetParent || !motionOK() || document.hidden) return plan(3000);
+        if (!cv) {
+          cv = document.createElement('video');
+          cv.muted = true; cv.playsInline = true; cv.preload = 'auto';
+          cv.setAttribute('muted', ''); cv.setAttribute('playsinline', ''); cv.setAttribute('aria-hidden', 'true');
+          cv.src = 'assets/cat/s04-cave.mp4';
+          cv.addEventListener('playing', () => cv.classList.add('on'));
+          cv.addEventListener('ended', () => { cv.classList.remove('on'); plan(6000 + Math.random() * 6000); });
+          cave.appendChild(cv);
+        }
+        cv.currentTime = 0;
+        cv.play().catch(() => plan(6000));
+      }, ms);
+    };
+    new IntersectionObserver(([en]) => {
+      cVisible = en.isIntersecting;
+      if (cVisible) plan(2600);
+      else { clearTimeout(cTimer); if (cv) { cv.pause(); cv.classList.remove('on'); } }
+    }).observe(cbox);
+    // scrolling back up slides the cave away: stop the cat with it
+    let wasIn = cbox.classList.contains('in');
+    new MutationObserver(() => {
+      const isIn = cbox.classList.contains('in');
+      if (isIn === wasIn) return;
+      wasIn = isIn;
+      if (!isIn) { clearTimeout(cTimer); if (cv) { cv.pause(); cv.classList.remove('on'); } }
+      else if (cVisible) plan(2600);
+    })
+      .observe(cbox, { attributes: true, attributeFilter: ['class'] });
+  }
+
   // ---------- sign-up form ----------
   const form = $('#signup');
   if (form) {

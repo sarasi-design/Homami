@@ -157,7 +157,7 @@ button,input,select{font:inherit}
    The section keeps them in; the text stays in front of a toy passing by. */
 .step:has(.layers){overflow:hidden;overflow:clip}
 .step:has(.layers) .copy{position:relative;z-index:1}
-.media.layers>:is(img,.founding-dog,.toy-wand,.toy-mouse){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+.media.layers>:is(img,.founding-dog,.toy-wand,.toy-mouse,.cave){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
 /* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
    03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
@@ -185,8 +185,8 @@ button,input,select{font:inherit}
 @keyframes rec-drop{0%{translate:0 -55%;opacity:0}45%{opacity:1}65%{translate:0 2.5%}82%{translate:0 -.8%}100%{translate:0 0}}
 @keyframes bubble-in{0%{scale:.2;opacity:0}55%{scale:1.12;opacity:1}78%{scale:.96}100%{scale:1}}
 @keyframes bubble-float{50%{translate:0 -4%}}
-.will-play.friends>img{opacity:0}
-.will-play.friends:is(.in,.out)>img{opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
+.will-play.friends>:is(img,.cave){opacity:0}
+.will-play.friends:is(.in,.out)>:is(img,.cave){opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
 .will-play.in .bed{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both,bed-squish .55s ease-out 1.2s}
 .will-play.in .rec{animation:rec-drop .75s cubic-bezier(.3,.6,.35,1) .55s both}
 .will-play.in .bubble{animation:bubble-in .6s cubic-bezier(.3,.7,.4,1) calc(1.35s + var(--d) * .2s) both,
@@ -673,6 +673,14 @@ button,input,select{font:inherit}
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). The friends' faces
    keep their white ring, as in the dog version (Sara, Dec 8). */
 @media (min-width:1024px){:root[data-pet=cat] .media.layers.friends>img:not(.bed){top:calc(var(--y) / var(--mh) * 100%)}}
+/* the cat in the cave peeks out, looks around and settles back (Sara, Dec 12): a short video of the cave's opening only
+   (cave px 600-1200 x 240-840), laid over the still with a round soft edge; it starts and ends on the still itself, and
+   it only shows while it plays (app.js). Plain H.264, so Safari has it too. */
+.cave img{display:block;width:100%;height:auto}
+.cave video{position:absolute;left:calc(600/1536*100%);top:calc(240/1024*100%);width:calc(600/1536*100%);height:auto;aspect-ratio:1;
+  -webkit-mask:radial-gradient(circle closest-side,#000 94%,transparent);mask:radial-gradient(circle closest-side,#000 94%,transparent);
+  opacity:0;pointer-events:none}
+.cave video.on{opacity:1}
 /* 05 founding (Cat-Media 05, 13890:7147): the yawning Bengal with a sage bow */
 .founding-dog{--x:16;--y:34;--w:725}
 :root[data-pet=cat] .founding-dog{--x:10;--y:31;--w:700}
