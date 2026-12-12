@@ -156,6 +156,68 @@ const MEDIA = {
     v.src = src;
   };
 
+  // Desktop only: a quiet loop laid over part of the island photo, under the shades and the pet.
+  //  - light theme: the trees on the right move in the wind (Sara, Dec 12). A 5.7 s loop (played 1.5x faster than generated)
+  //    made from Sara's Wan video: its moving stretch played forward then backwards, so the end meets the start (island px 1450-3040).
+  //  - dark theme: the aquarium (Sara, Dec 12): neon tetras, bubbles and water light on the wall. A 4 s loop: forwards and
+  //    backwards would send the fish swimming tail first, so the last second fades into the first instead (island px 817-2334).
+  // Both steadied, colour-matched and placed on the island picture, with soft left and right edges. Not on phones/tablets
+  // (another crop of the photo there), not with reduced motion. The hero's pause button stops them together with the pet.
+  const HERO_LOOPS = [
+    { sel: '.hero-trees', pet: 'dog', src: 'assets/hero-trees.mp4' },
+    { sel: '.hero-aquarium', pet: 'cat', src: 'assets/cat/hero-aquarium.mp4' },
+  ];
+  function setHeroLoops() {
+    const pet = document.documentElement.dataset.pet === 'cat' ? 'cat' : 'dog';
+    const wide = window.matchMedia('(min-width:1024px)').matches && motionOK();
+    let any = false;
+    HERO_LOOPS.forEach(({ sel, pet: forPet, src }) => {
+      const box = $(sel);
+      if (!box) return;
+      let v = $('video', box);
+      if (!(wide && pet === forPet)) {
+        if (v) { io && io.unobserve(v); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+        box.classList.remove('playing');
+        return;
+      }
+      any = true;
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('playing', () => { if (v.isConnected) box.classList.add('playing'); });
+        v.src = src;
+        box.appendChild(v);
+        io && io.observe(v);
+      }
+    });
+    if (!any) return;
+    // the hero's pause button: the pet's (set up by setVideo), or our own if the pet has no video (Safari)
+    let btn = $('.hero > .vid-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-label') === 'Play animation';
+        btn.innerHTML = paused ? PAUSE : PLAY; btn.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
+      });
+      $('.hero').appendChild(btn);
+    }
+    if (!btn._loops) {
+      btn._loops = true;
+      // runs after the button's own handler: follow what it now says
+      btn.addEventListener('click', () => {
+        const stop = btn.getAttribute('aria-label') === 'Play animation';
+        HERO_LOOPS.forEach(({ sel }) => {
+          const lv = $(sel + ' video');
+          if (!lv) return;
+          if (stop) { lv.dataset.userPaused = '1'; lv.pause(); }
+          else { delete lv.dataset.userPaused; lv.play().catch(() => {}); }
+        });
+      });
+    }
+  }
+
   const renderSlot = (slot, pet) => {
     const entry = MEDIA[slot.dataset.media];
     if (!entry) return;
@@ -178,6 +240,7 @@ const MEDIA = {
     if (pet !== 'cat') pet = 'dog';
     document.documentElement.dataset.pet = pet;
     $$('[data-media]').forEach(s => renderSlot(s, pet));
+    setHeroLoops();
     $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
     // pictures that show a dog toy in one version and a cat toy in the other describe the right one
     $$('[data-alt-cat]').forEach(el => {
