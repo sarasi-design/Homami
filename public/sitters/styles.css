@@ -673,11 +673,12 @@ button,input,select{font:inherit}
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). The friends' faces
    keep their white ring, as in the dog version (Sara, Dec 8). */
 @media (min-width:1024px){:root[data-pet=cat] .media.layers.friends>img:not(.bed){top:calc(var(--y) / var(--mh) * 100%)}}
-/* the cat in the cave peeks out, looks around and settles back (Sara, Dec 12): a short video of the cave's opening only
-   (cave px 600-1200 x 240-840), laid over the still with a round soft edge; it starts and ends on the still itself, and
-   it only shows while it plays (app.js). Plain H.264, so Safari has it too. */
+/* the cat in the cave looks left, then right, and back at you (Sara, Dec 12). Cave and cat come from Sara's video (magenta
+   keyed out): the picture is its first frame, and the video is only the cave's opening (cave px 595-1195 x 250-850),
+   laid over the picture with a round soft edge. It starts and ends on that same frame and only shows while it plays
+   (app.js). Plain H.264, so Safari has it too. */
 .cave img{display:block;width:100%;height:auto}
-.cave video{position:absolute;left:calc(600/1536*100%);top:calc(240/1024*100%);width:calc(600/1536*100%);height:auto;aspect-ratio:1;
+.cave video{position:absolute;left:calc(595/1536*100%);top:calc(250/1024*100%);width:calc(600/1536*100%);height:auto;aspect-ratio:1;
   -webkit-mask:radial-gradient(circle closest-side,#000 94%,transparent);mask:radial-gradient(circle closest-side,#000 94%,transparent);
   opacity:0;pointer-events:none}
 .cave video.on{opacity:1}

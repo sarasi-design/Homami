@@ -422,7 +422,7 @@ const MEDIA = {
     updateToys();
   }
 
-  // cat 04: the cat in the cave peeks out, looks around and settles back into its pose. It plays a couple of seconds after
+  // cat 04: the cat in the cave looks left, then right, and back at you (5 s). It plays a couple of seconds after
   // the cave has slid in, then rests 6-12 s (a different pause each time) and plays again, while it's on screen. The
   // video starts and ends on the still, so showing it only while it plays can't be seen.
   const cave = $('.cave');
