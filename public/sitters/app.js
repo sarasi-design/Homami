@@ -156,7 +156,7 @@ const MEDIA = {
     v.src = src;
   };
 
-  // Light theme, desktop: the trees on the right of the island move in the wind (Sara, Dec 12). It's an 8.5 s loop made
+  // Light theme, desktop: the trees on the right of the island move in the wind (Sara, Dec 12). It's a 5.7 s loop (played 1.5x faster than generated) made
   // from Sara's Wan video: its moving stretch played forward then backwards, so the end meets the start. Steadied,
   // colour-matched and placed on the island picture (island px 1450-3040), laid
   // over the still photo with soft left and right edges. Not on phones/tablets (another crop of the photo there), not in
