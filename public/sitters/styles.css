@@ -72,6 +72,7 @@ button,input,select{font:inherit}
 .hero{position:relative;z-index:1;color:#fff;width:min(100%,1420px);margin-inline:auto;aspect-ratio:1420/603;
   overflow:hidden;border-radius:0 0 24px 24px;background:#2c3a1c}
 .hero-photo{position:absolute;inset:0}
+.hero-birds{display:none}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
@@ -351,6 +352,20 @@ button,input,select{font:inherit}
   .hero-photo img{object-fit:fill}
   .hero-photo::after{display:none}
   .hero-dog{left:calc(1587/3088*100%);top:calc(206/910*100%);width:calc(722/3088*100%)}
+  /* small birds over the trees (app.js setBirds): a layer over the whole island, seen from above, each with its shadow
+     falling on the canopy below and a bit to the side (they fly well above the trees) */
+  .hero-birds{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hero-birds .bird{position:absolute;left:0;top:0;will-change:transform}
+  .hero-birds .bird>div{position:absolute;inset:0}
+  .hero-birds svg{display:block;width:100%;height:100%;overflow:visible}
+  .hero-birds .body svg{fill:#ece9e2;filter:drop-shadow(0 0 .5px rgba(0,0,0,.35))}   /* pale birds: dark ones vanish on the dark canopy */
+  .hero-birds .body .w{fill:#d9d5cc}
+  .hero-birds .shadow{transform:translate(70%,95%) scale(.9);opacity:.32;filter:blur(1.5px)}
+  .hero-birds .shadow svg{fill:#0d1408}
+  /* wing beats: a burst of flaps, then a glide. From above, a beating wing looks shorter. */
+  .hero-birds .w{transform-box:view-box;transform-origin:2px 0;animation:bird-flap var(--flap,1.2s) linear var(--flap-delay,0s) infinite}
+  @keyframes bird-flap{0%,48%,100%{transform:scaleY(1)}6%,18%,30%,42%{transform:scaleY(.28)}12%,24%,36%{transform:scaleY(1)}}
+  .hero-birds.paused .w{animation-play-state:paused}
   /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
   .hero-in{--edge:calc(max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2));left:var(--edge);right:var(--edge)}
   .hero-text{padding-left:0}

@@ -156,6 +156,85 @@ const MEDIA = {
     v.src = src;
   };
 
+  // Light theme, desktop: now and then two or three small birds fly over the trees, seen from above with their shadow
+  // on the canopy below (Sara, Dec 12). They cross the strip above the corgi, from the top edge towards the right, in
+  // bursts of wing beats and glides. Drawn in the page (no video): BIRDS.every = seconds between flocks (random in
+  // between), BIRDS.size = wingspan in screen pixels at 1440px. Not on phones/tablets, not in the dark theme, not with
+  // reduced motion; stopped off screen, in a background tab and with the hero's pause button (with the corgi).
+  const BIRDS = { every: [6, 12], size: 36 };
+  const BIRD_SVG = '<svg viewBox="-30 -30 60 60" aria-hidden="true">'
+    + '<g class="w u"><path d="M2 -2C-2 -10-8 -20-12 -27C-6 -24 2 -16 7 -6Z"/></g>'
+    + '<g class="w d"><path d="M2 2C-2 10-8 20-12 27C-6 24 2 16 7 6Z"/></g>'
+    + '<path d="M-14 0L-20 -4L-19 0L-20 4Z"/><ellipse cx="0" cy="0" rx="10" ry="3.6"/><circle cx="10" cy="0" r="2.8"/></svg>';
+  const birds = { on: false, timer: 0, anims: [] };
+  function setBirds() {
+    const layer = $('.hero-birds');
+    if (!layer) return;
+    const want = window.matchMedia('(min-width:1024px)').matches && motionOK() && document.documentElement.dataset.pet !== 'cat';
+    birds.want = want;
+    if (!want) { clearTimeout(birds.timer); birds.timer = 0; birds.anims.forEach(a => a.cancel()); birds.anims = []; layer.textContent = ''; return; }
+    // the hero's pause button: the corgi's (set up by setVideo), or our own if the corgi has no video (Safari)
+    let btn = $('.hero > .vid-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-label') === 'Play animation';
+        btn.innerHTML = paused ? PAUSE : PLAY; btn.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
+      });
+      $('.hero').appendChild(btn);
+    }
+    const sync = () => {
+      birds.on = btn.getAttribute('aria-label') !== 'Play animation';
+      layer.classList.toggle('paused', !birds.on);
+      birds.anims.forEach(a => birds.on ? a.play() : a.pause());
+    };
+    if (!btn._birds) { btn._birds = true; btn.addEventListener('click', sync); }   // runs after the button's own handler
+    sync();
+    if (!birds.timer) schedule(2 + Math.random() * 3);
+    function schedule(sec) { birds.timer = setTimeout(flock, sec * 1000); }
+    function flock() {
+      birds.timer = 0;
+      if (!birds.want) return;
+      const r = layer.getBoundingClientRect();
+      const onScreen = r.bottom > 0 && r.top < innerHeight && !document.hidden;
+      if (birds.on && onScreen) launch(layer, r);
+      schedule(BIRDS.every[0] + Math.random() * (BIRDS.every[1] - BIRDS.every[0]));
+    }
+  }
+  function launch(layer, r) {
+    // layer = the whole island scene (3088 x 910 Figma units); u = screen px per unit
+    const u = r.width / 3088;
+    const n = Math.random() < 0.25 ? 1 : Math.random() < 0.7 ? 2 : 3;
+    // a path: in through the top edge above the trees, out through the right, staying above the corgi's head
+    const x0 = 1350 + Math.random() * 600, y1 = 60 + Math.random() * 120;
+    const start = [x0, -40], mid = [x0 + 420 + Math.random() * 200, y1], end = [3150, y1 + 40 + Math.random() * 90];
+    const dur = 4200 + Math.random() * 1800;
+    const w = BIRDS.size * (r.width / (1420 * 3088 / 1728));   // keeps the size relative to the island
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('div');
+      b.className = 'bird';
+      b.innerHTML = '<div class="shadow">' + BIRD_SVG + '</div><div class="body">' + BIRD_SVG + '</div>';
+      b.style.width = b.style.height = (w * (0.85 + Math.random() * 0.3)) + 'px';
+      // each bird flaps on its own rhythm
+      b.style.setProperty('--flap', (0.9 + Math.random() * 0.7) + 's');
+      b.style.setProperty('--flap-delay', (-Math.random()) + 's');
+      layer.appendChild(b);
+      const off = [(i === 0 ? 0 : (i % 2 ? -1 : 1) * (28 + Math.random() * 26)), i * (30 + Math.random() * 25)];   // loose formation
+      const pt = ([x, y], k) => `translate(${(x + off[0] * k) * u - w / 2}px, ${(y - off[1] * k) * u - w / 2}px)`;
+      const ang = (a, c) => Math.atan2(c[1] - a[1], c[0] - a[0]) * 180 / Math.PI;
+      const a1 = ang(start, mid), a2 = ang(mid, end);
+      const anim = b.animate([
+        { transform: pt(start, 1) + ` rotate(${a1}deg)` },
+        { transform: pt(mid, 1) + ` rotate(${(a1 + a2) / 2}deg)`, offset: 0.45 },
+        { transform: pt(end, 1) + ` rotate(${a2}deg)` }
+      ], { duration: dur * (0.96 + Math.random() * 0.08), delay: i * (120 + Math.random() * 260), easing: 'linear', fill: 'both' });
+      birds.anims.push(anim);
+      if (!birds.on) anim.pause();
+      anim.onfinish = () => { b.remove(); birds.anims = birds.anims.filter(x => x !== anim); };
+    }
+  }
+
   const renderSlot = (slot, pet) => {
     const entry = MEDIA[slot.dataset.media];
     if (!entry) return;
@@ -178,6 +257,7 @@ const MEDIA = {
     if (pet !== 'cat') pet = 'dog';
     document.documentElement.dataset.pet = pet;
     $$('[data-media]').forEach(s => renderSlot(s, pet));
+    setBirds();
     $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
     // pictures that show a dog toy in one version and a cat toy in the other describe the right one
     $$('[data-alt-cat]').forEach(el => {
