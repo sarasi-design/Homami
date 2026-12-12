@@ -390,7 +390,28 @@ const MEDIA = {
   var updateToys = () => { updateBall(); updateWand(); };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
   playOnView(chicken && chicken.parentElement, 25);
-  // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move)
+  // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move).
+  // Once it has stopped, every 5-10 s while it's on screen, what's left in its spring makes it jiggle and scoot forward a
+  // touch, its key giving a last turn (.twitch). .done takes the run off first, so taking .twitch away doesn't start it again.
+  const mouse = $('.toy-mouse');
+  if (mouse && motionOK() && 'IntersectionObserver' in window) {
+    const mbox = mouse.parentElement;
+    let mVisible = false, mTimer = 0;
+    mouse.addEventListener('animationend', (e) => {
+      if (e.animationName === 'mouse-run' && mbox.classList.contains('in')) mouse.classList.add('done');
+      if (e.animationName === 'mouse-nudge') mouse.classList.remove('twitch');
+    });
+    new MutationObserver(() => { if (!mbox.classList.contains('in')) mouse.classList.remove('done', 'twitch'); })
+      .observe(mbox, { attributes: true, attributeFilter: ['class'] });
+    const plan = () => {
+      clearTimeout(mTimer);
+      mTimer = setTimeout(() => {
+        if (mVisible && mouse.offsetParent && mouse.classList.contains('done') && motionOK() && !document.hidden) mouse.classList.add('twitch');
+        plan();
+      }, 5000 + Math.random() * 5000);
+    };
+    new IntersectionObserver(([en]) => { mVisible = en.isIntersecting; if (mVisible) plan(); else clearTimeout(mTimer); }).observe(mbox);
+  }
   if (ball || wand) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
