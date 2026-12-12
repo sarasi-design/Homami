@@ -156,6 +156,112 @@ const MEDIA = {
     v.src = src;
   };
 
+  // Light theme, desktop: the trees on the right of the island sway in the wind (Sara, Dec 12). No video: the island
+  // photo itself is gently bent where the trees are (assets/hero-wind-mask.webp, white = trees), by gusts that always
+  // travel from left to right, plus a light flutter of the leaves. Everything repeats every 12 s, so it loops
+  // perfectly. Drawn with WebGL on a canvas laid exactly over the photo (island px 1450-3600): where the mask is black
+  // it's the photo unchanged, so there's no edge to see. Not on phones/tablets, not in the dark theme, not with reduced
+  // motion, paused off screen and with the hero's pause button (together with the corgi).
+  // Strength: WIND.lean = how far the canopies lean in a gust, WIND.flutter = leaf shimmer (both in screen pixels).
+  const WIND = { lean: 4, flutter: 0.9, period: 12, region: [1450, 3600], island: 'assets/hero-island.webp', mask: 'assets/hero-wind-mask.webp' };
+  const wind = { on: false };
+  function setWind() {
+    const cv = $('.hero-wind');
+    if (!cv) return;
+    const want = window.matchMedia('(min-width:1024px)').matches && motionOK() && document.documentElement.dataset.pet !== 'cat';
+    wind.want = want;
+    if (!want) { wind.on = false; cv.classList.remove('playing'); return; }
+    if (!wind.gl) {
+      const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+      if (!gl) return;
+      wind.gl = gl;
+      const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+      const fs = `precision mediump float;varying vec2 uv;uniform sampler2D img,mask;uniform float t,lean,flutter;uniform vec2 px;
+        const float TAU=6.2831853;
+        void main(){
+          float m=texture2D(mask,uv).r;
+          float ph=TAU*t;
+          // gusts: two waves travelling left to right, only ever pushing to the right
+          float g1=.5+.5*sin(ph*2.-uv.x*3.2+uv.y*.8);
+          float g2=.5+.5*sin(ph*3.-uv.x*5.1-uv.y*1.3+1.7);
+          float gust=pow(g1,2.2)*.75+pow(g2,3.)*.35;
+          // leaf flutter: small, quick, in both directions
+          float f1=sin(ph*11.+uv.x*61.+uv.y*47.)*sin(ph*7.-uv.y*53.+uv.x*19.);
+          float f2=sin(ph*13.-uv.x*43.+uv.y*71.)*sin(ph*9.+uv.x*29.);
+          vec2 d=m*vec2(lean*gust+flutter*f1, flutter*.6*f2+lean*.18*gust);
+          vec4 c=texture2D(img,uv-d*px);
+          c.rgb*=1.+m*gust*.035;   // a touch lighter as leaves turn in the gust
+          gl_FragColor=c;}`;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { wind.gl = null; return; }
+      gl.useProgram(pr);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      wind.u = { t: gl.getUniformLocation(pr, 't'), lean: gl.getUniformLocation(pr, 'lean'), flutter: gl.getUniformLocation(pr, 'flutter'), px: gl.getUniformLocation(pr, 'px') };
+      gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'mask'), 1);
+      const tex = (unit, source) => {
+        const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      };
+      const load = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+      // the photo's tree part, resized by the browser to the canvas size (sharp, no shimmer), and the mask
+      wind.ready = Promise.all([load(WIND.island), load(WIND.mask)]).then(([isl, mk]) => {
+        const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr));
+        const off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height;
+        const sx = WIND.region[0] / 3600 * isl.naturalWidth, sw = (WIND.region[1] - WIND.region[0]) / 3600 * isl.naturalWidth;
+        off.getContext('2d').drawImage(isl, sx, 0, sw, isl.naturalHeight, 0, 0, off.width, off.height);
+        tex(0, off); tex(1, mk);
+        gl.viewport(0, 0, cv.width, cv.height);
+        wind.dpr = dpr; wind.cssW = r.width; wind.cssH = r.height;
+      }).catch(() => { wind.gl = null; });
+      const io2 = 'IntersectionObserver' in window ? new IntersectionObserver(([en]) => { wind.visible = en.isIntersecting; tick(); }) : null;
+      io2 && io2.observe(cv);
+      wind.visible = true;
+      const t0 = performance.now();
+      let last = 0;
+      function frame(now) {
+        wind.raf = 0;
+        if (!wind.on || !wind.visible || !wind.want) return;
+        if (now - last > 30) {   // ~30 frames a second is plenty for wind
+          last = now;
+          const t = ((now - t0) / 1000 % WIND.period) / WIND.period;
+          const gl2 = wind.gl;
+          gl2.uniform1f(wind.u.t, t); gl2.uniform1f(wind.u.lean, WIND.lean); gl2.uniform1f(wind.u.flutter, WIND.flutter);
+          gl2.uniform2f(wind.u.px, 1 / wind.cssW, 1 / wind.cssH);
+          gl2.drawArrays(gl2.TRIANGLE_STRIP, 0, 4);
+          cv.classList.add('playing');
+        }
+        wind.raf = requestAnimationFrame(frame);
+      }
+      function tick() { if (!wind.raf && wind.on && wind.visible && wind.want && wind.gl) wind.raf = requestAnimationFrame(frame); }
+      wind.tick = tick;
+    }
+    // the hero's pause button: the corgi's (set up by setVideo), or our own if the corgi has no video (Safari)
+    let btn = $('.hero > .vid-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'vid-toggle'; btn.setAttribute('aria-label', 'Pause animation'); btn.innerHTML = PAUSE;
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-label') === 'Play animation';
+        btn.innerHTML = paused ? PAUSE : PLAY; btn.setAttribute('aria-label', paused ? 'Pause animation' : 'Play animation');
+      });
+      $('.hero').appendChild(btn);
+    }
+    if (!btn._wind) {
+      btn._wind = true;
+      // runs after the button's own handler: follow what it now says
+      btn.addEventListener('click', () => { wind.on = btn.getAttribute('aria-label') !== 'Play animation'; wind.tick && wind.tick(); });
+    }
+    wind.on = btn.getAttribute('aria-label') !== 'Play animation';
+    wind.ready && wind.ready.then(() => wind.tick && wind.tick());
+  }
+
   const renderSlot = (slot, pet) => {
     const entry = MEDIA[slot.dataset.media];
     if (!entry) return;
@@ -178,6 +284,7 @@ const MEDIA = {
     if (pet !== 'cat') pet = 'dog';
     document.documentElement.dataset.pet = pet;
     $$('[data-media]').forEach(s => renderSlot(s, pet));
+    setWind();
     $$('.mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === pet)));
     // pictures that show a dog toy in one version and a cat toy in the other describe the right one
     $$('[data-alt-cat]').forEach(el => {
