@@ -431,8 +431,8 @@ const MEDIA = {
     updateToys();
   }
 
-  // light theme, desktop: now and then (every 12-24 s, the first after 4 s) a small bird flies over the garden in the hero,
-  // from the bottom to the top, its shadow on the grass (Sara, Dec 13). A see-through video, so not in Safari; not with
+  // light theme, desktop: now and then (every 12-24 s, the first after 4 s) a small flock of birds flies across the top of
+  // the hero, their shadows on the grass (Sara, Dec 13). A see-through video, so not in Safari; not with
   // reduced motion; it waits while the hero is off screen, the tab is hidden or the hero's pause button is on.
   const birdBox = $('.hero-bird');
   if (birdBox && transparentVideoOK && 'IntersectionObserver' in window) {

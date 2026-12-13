@@ -358,10 +358,11 @@ button,input,select{font:inherit}
     -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   .hero-trees video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s ease}
   .hero-trees.playing video{opacity:1}
-  /* the bird (Sara, Dec 13): cut out of her garden video with its shadow, at half its size. The video's path ran behind
-     the corgi, so the flight is turned to cross the top of the hero from left to right, above the corgi's ears, its
-     shadow trailing just behind and below on the grass (island px 410-2874 x 0-428). Only shows while it flies (app.js). */
-  .hero-bird{display:block;position:absolute;left:calc(410/3600*100%);top:0;width:calc(2464/3600*100%);height:calc(428/1061*100%);pointer-events:none}
+  /* the birds (Sara, Dec 13): a small flock of four, made from the bird in her garden video (cut out with its shadow, at
+     half its size), each a touch smaller or bigger, a moment later, on a slightly different line and angle. The video's
+     path ran behind the corgi, so the flight crosses the top of the hero from left to right, above the corgi's ears,
+     shadows trailing on the grass (island px 230-2914 x 0-568). Only shows while they fly (app.js). */
+  .hero-bird{display:block;position:absolute;left:calc(230/3600*100%);top:0;width:calc(2684/3600*100%);height:calc(568/1061*100%);pointer-events:none}
   .hero-bird video{display:block;width:100%;height:100%;object-fit:fill;opacity:0}
   .hero-bird video.on{opacity:1}
   /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
