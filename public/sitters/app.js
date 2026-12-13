@@ -54,7 +54,8 @@ const MEDIA = {
     dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' },
     // not in the Figma cat page yet: a Bengal grooming its paw (from Sara's cat pictures), on the dark section
     // Sara's video on magenta (Dec 13): the cat sits, lifts a paw, licks it and rubs its face, then (the same frames
-    // backwards) puts the paw down and sits again. A soft floor reflection is drawn under it, in the picture and in every
+    // backwards) puts the paw down and sits again. Its tail is held as in the first frame (the generator moved it and drew
+    // a see-through second one). A soft floor reflection is drawn under it, in the picture and in every
     // frame, since a shadow wouldn't show on the dark page. Plays every 8-16 s; Safari keeps the picture.
     cat: { img: 'assets/cat/join-cat.webp', video: 'assets/cat/join-cat.webm', transparent: true, replayEvery: [8, 16], alt: '' }
   }
