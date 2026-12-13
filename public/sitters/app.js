@@ -34,7 +34,9 @@ const MEDIA = {
     // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
     dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' },
     // the Bengal seen from behind, watching the fish (Figma 13870:7432). Its bottom is hidden by the dark floor.
-    cat: { img: 'assets/cat/hero-cat.webp', alt: '' }
+    // Its ears twitch and flatten like a cat about to pounce, then it's back to the still pose (5 s, made from Sara's video on
+    // magenta: keyed out, placed on the still, only the head moves). Plays once, rests 8-16 s, plays again, like the corgi.
+    cat: { img: 'assets/cat/hero-cat.webp', video: 'assets/cat/hero-cat.webm', transparent: true, replayEvery: [8, 16], alt: '' }
   },
   founding: {
     // the corgi with the diamond collar: lifts its chin proudly, the diamond sparkles, pants, back to the same pose (6 s)
