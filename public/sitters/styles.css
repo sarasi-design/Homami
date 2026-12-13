@@ -72,7 +72,7 @@ button,input,select{font:inherit}
 .hero{position:relative;z-index:1;color:#fff;width:min(100%,1420px);margin-inline:auto;aspect-ratio:1420/603;
   overflow:hidden;border-radius:0 0 24px 24px;background:#2c3a1c}
 .hero-photo{position:absolute;inset:0}
-.hero-trees,.hero-aquarium{display:none}
+.hero-trees,.hero-aquarium,.hero-bird{display:none}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
@@ -358,6 +358,12 @@ button,input,select{font:inherit}
     -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   .hero-trees video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s ease}
   .hero-trees.playing video{opacity:1}
+  /* the bird (Sara, Dec 13): cut out of her garden video with its shadow, at half its size. The video's path ran behind
+     the corgi, so the flight is turned to cross the top of the hero from left to right, above the corgi's ears, its
+     shadow trailing just behind and below on the grass (island px 410-2874 x 0-428). Only shows while it flies (app.js). */
+  .hero-bird{display:block;position:absolute;left:calc(410/3600*100%);top:0;width:calc(2464/3600*100%);height:calc(428/1061*100%);pointer-events:none}
+  .hero-bird video{display:block;width:100%;height:100%;object-fit:fill;opacity:0}
+  .hero-bird video.on{opacity:1}
   /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
   .hero-in{--edge:calc(max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2));left:var(--edge);right:var(--edge)}
   .hero-text{padding-left:0}

@@ -431,6 +431,41 @@ const MEDIA = {
     updateToys();
   }
 
+  // light theme, desktop: now and then (every 12-24 s, the first after 4 s) a small bird flies over the garden in the hero,
+  // from the bottom to the top, its shadow on the grass (Sara, Dec 13). A see-through video, so not in Safari; not with
+  // reduced motion; it waits while the hero is off screen, the tab is hidden or the hero's pause button is on.
+  const birdBox = $('.hero-bird');
+  if (birdBox && transparentVideoOK && 'IntersectionObserver' in window) {
+    let bv = null, bVisible = false, bTimer = 0;
+    const birdOK = () => {
+      const btn = $('.hero > .vid-toggle');
+      const paused = btn && btn.getAttribute('aria-label') === 'Play animation';
+      return document.documentElement.dataset.pet !== 'cat' && motionOK() && !!birdBox.offsetParent && !document.hidden && !paused;
+    };
+    const fly = (ms) => {
+      clearTimeout(bTimer);
+      bTimer = setTimeout(() => {
+        if (!bVisible) return;
+        if (!birdOK()) return fly(5000);
+        if (!bv) {
+          bv = document.createElement('video');
+          bv.muted = true; bv.playsInline = true; bv.preload = 'auto';
+          bv.setAttribute('muted', ''); bv.setAttribute('playsinline', ''); bv.setAttribute('aria-hidden', 'true');
+          bv.src = 'assets/hero-bird.webm';
+          bv.addEventListener('playing', () => bv.classList.add('on'));
+          bv.addEventListener('ended', () => { bv.classList.remove('on'); fly(12000 + Math.random() * 12000); });
+          birdBox.appendChild(bv);
+        }
+        bv.currentTime = 0;
+        bv.play().catch(() => fly(12000));
+      }, ms);
+    };
+    new IntersectionObserver(([en]) => {
+      bVisible = en.isIntersecting;
+      if (bVisible) fly(4000); else { clearTimeout(bTimer); if (bv) { bv.pause(); bv.classList.remove('on'); } }
+    }).observe($('.hero'));
+  }
+
   // cat 04: the cat in the cave looks left, then right, and back at you (5 s). It plays a couple of seconds after
   // the cave has slid in, then rests 6-12 s (a different pause each time) and plays again, while it's on screen. The
   // video starts and ends on the still, so showing it only while it plays can't be seen.
