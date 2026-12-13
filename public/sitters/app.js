@@ -34,14 +34,18 @@ const MEDIA = {
     // plays once, then rests on the still pose for 10-20 s (a different pause each time) before playing again
     dog: { img: 'assets/hero-corgi.webp', video: 'assets/hero-corgi.webm', transparent: true, replayEvery: [10, 20], alt: '' },
     // the Bengal seen from behind, watching the fish (Figma 13870:7432). Its bottom is hidden by the dark floor.
-    cat: { img: 'assets/cat/hero-cat.webp', alt: '' }
+    // Its ears twitch and flatten like a cat about to pounce, then it's back to the still pose (5 s, made from Sara's video on
+    // magenta: keyed out, placed on the still, only the head moves). Plays once, rests 8-16 s, plays again, like the corgi.
+    cat: { img: 'assets/cat/hero-cat.webp', video: 'assets/cat/hero-cat.webm', transparent: true, replayEvery: [8, 16], alt: '' }
   },
   founding: {
     // the corgi with the diamond collar: lifts its chin proudly, the diamond sparkles, pants, back to the same pose (6 s)
     // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
     dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' },
     // Cat-Media 05 (13890:7147): only the part above the section's bottom edge
-    cat: { img: 'assets/cat/founding-cat.webp', alt: 'A Bengal cat with a sage-green bow, yawning wide.' }
+    // Sara's video on magenta (Dec 13): the cat sits with its mouth closed, yawns wide, licks its nose and settles back. The
+    // picture is the video's first frame, so the start can't be seen; the end fades into it. Plays every 8-16 s, not Safari.
+    cat: { img: 'assets/cat/founding-cat.webp', video: 'assets/cat/founding-cat.webm', transparent: true, replayEvery: [8, 16], alt: 'A sleepy Bengal cat with a sage-green bow, about to yawn.' }
   },
   'join-dog': {
     // the corgi by the sign-up form (short smooth coat, like the other corgis): wags its long tail and sits down (6 s), then stays sitting.
@@ -49,7 +53,12 @@ const MEDIA = {
     // everywhere, iPhone included, with its soft shadow.
     dog: { img: 'assets/join-corgi.webp', video: 'assets/join-corgi.mp4', once: true, alt: '' },
     // not in the Figma cat page yet: a Bengal grooming its paw (from Sara's cat pictures), on the dark section
-    cat: { img: 'assets/cat/join-cat.webp', alt: '' }
+    // Sara's video on magenta (Dec 13): the cat sits, lifts a paw and licks it (always forwards: backwards licks look odd),
+    // then morphs back to the moment the paw first reached its mouth and plays the lift backwards, so the paw goes down
+    // and it sits again (4 s). Its tail is held as in the first frame (the generator moved it and drew a see-through
+    // second one). A soft floor reflection is drawn under it, in the picture and in every frame, since a shadow wouldn't
+    // show on the dark page. Plays every 8-16 s; Safari keeps the picture.
+    cat: { img: 'assets/cat/join-cat.webp', video: 'assets/cat/join-cat.webm', transparent: true, replayEvery: [8, 16], alt: '' }
   }
 };
 
@@ -339,6 +348,11 @@ const MEDIA = {
     const drop = parseFloat(getComputedStyle(ball).getPropertyValue('--drop')) || 150;   // % of the ball's height
     ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
+    // when it lands it bounces a little, like a soft rope ball: one low bounce, then two smaller ones (CSS ball-bounce)
+    if (p >= 1 && !ball._landed) {
+      ball._landed = true;
+      ball.classList.remove('bounce'); void ball.offsetWidth; ball.classList.add('bounce');
+    } else if (p < 0.9) { ball._landed = false; ball.classList.remove('bounce'); }
   };
   // cat 02: the feather toy is lowered from above on its string, following the scroll (like the rope ball). When it
   // arrives it swings and settles (see the pendulum below).
@@ -390,7 +404,28 @@ const MEDIA = {
   var updateToys = () => { updateBall(); updateWand(); };
   // 03: the chicken leans once to the right and comes back upright, when the picture comes into view (CSS does the move)
   playOnView(chicken && chicken.parentElement, 25);
-  // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move)
+  // cat 03: the wind-up mouse comes out from behind the phone and runs to the right, in the same box as the chicken (CSS does the move).
+  // Once it has stopped, every 5-10 s while it's on screen, what's left in its spring makes it jiggle and scoot forward a
+  // touch, its key giving a last turn (.twitch). .done takes the run off first, so taking .twitch away doesn't start it again.
+  const mouse = $('.toy-mouse');
+  if (mouse && motionOK() && 'IntersectionObserver' in window) {
+    const mbox = mouse.parentElement;
+    let mVisible = false, mTimer = 0;
+    mouse.addEventListener('animationend', (e) => {
+      if (e.animationName === 'mouse-run' && mbox.classList.contains('in')) mouse.classList.add('done');
+      if (e.animationName === 'mouse-nudge') mouse.classList.remove('twitch');
+    });
+    new MutationObserver(() => { if (!mbox.classList.contains('in')) mouse.classList.remove('done', 'twitch'); })
+      .observe(mbox, { attributes: true, attributeFilter: ['class'] });
+    const plan = () => {
+      clearTimeout(mTimer);
+      mTimer = setTimeout(() => {
+        if (mVisible && mouse.offsetParent && mouse.classList.contains('done') && motionOK() && !document.hidden) mouse.classList.add('twitch');
+        plan();
+      }, 5000 + Math.random() * 5000);
+    };
+    new IntersectionObserver(([en]) => { mVisible = en.isIntersecting; if (mVisible) plan(); else clearTimeout(mTimer); }).observe(mbox);
+  }
   if (ball || wand) {
     let toyTicking = false;
     window.addEventListener('scroll', () => {
@@ -399,6 +434,82 @@ const MEDIA = {
     window.addEventListener('resize', updateToys);
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateToys);
     updateToys();
+  }
+
+  // light theme, desktop: now and then (every 12-24 s, the first after 4 s) a small flock of birds flies across the top of
+  // the hero, their shadows on the grass (Sara, Dec 13). A see-through video, so not in Safari; not with
+  // reduced motion; it waits while the hero is off screen, the tab is hidden or the hero's pause button is on.
+  const birdBox = $('.hero-bird');
+  if (birdBox && transparentVideoOK && 'IntersectionObserver' in window) {
+    let bv = null, bVisible = false, bTimer = 0;
+    const birdOK = () => {
+      const btn = $('.hero > .vid-toggle');
+      const paused = btn && btn.getAttribute('aria-label') === 'Play animation';
+      return document.documentElement.dataset.pet !== 'cat' && motionOK() && !!birdBox.offsetParent && !document.hidden && !paused;
+    };
+    const fly = (ms) => {
+      clearTimeout(bTimer);
+      bTimer = setTimeout(() => {
+        if (!bVisible) return;
+        if (!birdOK()) return fly(5000);
+        if (!bv) {
+          bv = document.createElement('video');
+          bv.muted = true; bv.playsInline = true; bv.preload = 'auto';
+          bv.setAttribute('muted', ''); bv.setAttribute('playsinline', ''); bv.setAttribute('aria-hidden', 'true');
+          bv.src = 'assets/hero-bird.webm';
+          bv.addEventListener('playing', () => bv.classList.add('on'));
+          bv.addEventListener('ended', () => { bv.classList.remove('on'); fly(12000 + Math.random() * 12000); });
+          birdBox.appendChild(bv);
+        }
+        bv.currentTime = 0;
+        bv.play().catch(() => fly(12000));
+      }, ms);
+    };
+    new IntersectionObserver(([en]) => {
+      bVisible = en.isIntersecting;
+      if (bVisible) fly(4000); else { clearTimeout(bTimer); if (bv) { bv.pause(); bv.classList.remove('on'); } }
+    }).observe($('.hero'));
+  }
+
+  // cat 04: the cat in the cave looks left, then right, and back at you (5 s). It plays a couple of seconds after
+  // the cave has slid in, then rests 6-12 s (a different pause each time) and plays again, while it's on screen. The
+  // video starts and ends on the still, so showing it only while it plays can't be seen.
+  const cave = $('.cave');
+  if (cave && motionOK() && 'IntersectionObserver' in window) {
+    const cbox = cave.parentElement;
+    let cv = null, cVisible = false, cTimer = 0;
+    const plan = (ms) => {
+      clearTimeout(cTimer);
+      cTimer = setTimeout(() => {
+        if (!cVisible || !cbox.classList.contains('in') || !cave.offsetParent || !motionOK() || document.hidden) return plan(3000);
+        if (!cv) {
+          cv = document.createElement('video');
+          cv.muted = true; cv.playsInline = true; cv.preload = 'auto';
+          cv.setAttribute('muted', ''); cv.setAttribute('playsinline', ''); cv.setAttribute('aria-hidden', 'true');
+          cv.src = 'assets/cat/s04-cave.mp4';
+          cv.addEventListener('playing', () => cv.classList.add('on'));
+          cv.addEventListener('ended', () => { cv.classList.remove('on'); plan(6000 + Math.random() * 6000); });
+          cave.appendChild(cv);
+        }
+        cv.currentTime = 0;
+        cv.play().catch(() => plan(6000));
+      }, ms);
+    };
+    new IntersectionObserver(([en]) => {
+      cVisible = en.isIntersecting;
+      if (cVisible) plan(2600);
+      else { clearTimeout(cTimer); if (cv) { cv.pause(); cv.classList.remove('on'); } }
+    }).observe(cbox);
+    // scrolling back up slides the cave away: stop the cat with it
+    let wasIn = cbox.classList.contains('in');
+    new MutationObserver(() => {
+      const isIn = cbox.classList.contains('in');
+      if (isIn === wasIn) return;
+      wasIn = isIn;
+      if (!isIn) { clearTimeout(cTimer); if (cv) { cv.pause(); cv.classList.remove('on'); } }
+      else if (cVisible) plan(2600);
+    })
+      .observe(cbox, { attributes: true, attributeFilter: ['class'] });
   }
 
   // ---------- sign-up form ----------

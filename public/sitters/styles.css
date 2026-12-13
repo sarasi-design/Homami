@@ -72,7 +72,7 @@ button,input,select{font:inherit}
 .hero{position:relative;z-index:1;color:#fff;width:min(100%,1420px);margin-inline:auto;aspect-ratio:1420/603;
   overflow:hidden;border-radius:0 0 24px 24px;background:#2c3a1c}
 .hero-photo{position:absolute;inset:0}
-.hero-trees,.hero-aquarium{display:none}
+.hero-trees,.hero-aquarium,.hero-bird{display:none}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 /* soft shade along the top and on the left so the logo, title and button read well over the grass */
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,10,.45) 0%,rgba(15,22,10,.2) 16%,rgba(15,22,10,0) 32%),linear-gradient(90deg,rgba(15,22,10,.5) 0%,rgba(15,22,10,.35) 30%,rgba(15,22,10,.1) 52%,rgba(15,22,10,0) 64%)}
@@ -157,7 +157,7 @@ button,input,select{font:inherit}
    The section keeps them in; the text stays in front of a toy passing by. */
 .step:has(.layers){overflow:hidden;overflow:clip}
 .step:has(.layers) .copy{position:relative;z-index:1}
-.media.layers>:is(img,.founding-dog,.toy-wand){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
+.media.layers>:is(img,.founding-dog,.toy-wand,.toy-mouse,.cave){position:absolute;left:calc(var(--x) / var(--mw) * 100%);top:calc(var(--y) / var(--mh) * 100%);
   width:calc(var(--w) / var(--mw) * 100%);height:auto;max-width:none}
 /* 02: the rope ball drops in behind the phone as the section scrolls in (moved by app.js, only with motion allowed).
    03: the rubber chicken leans once to the right and comes back upright when the picture comes into view, no wobble
@@ -165,6 +165,22 @@ button,input,select{font:inherit}
 .toy-ball{--drop:150;transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
 /* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
 @media (max-width:699px){.toy-ball{--drop:80}}
+/* the landing (Sara, Dec 13): a rope ball doesn't bounce much: one low bounce, two smaller ones, squashing a touch at each
+   touch-down. Its own translate and scale, so it adds to the fall and spin above. */
+@keyframes ball-bounce{
+  0%{translate:0 0;scale:1.05 .93;animation-timing-function:ease-out}
+  6%{scale:1 1}
+  22%{translate:0 -11%;scale:1 1;animation-timing-function:ease-in}
+  42%{scale:1 1}
+  44%{translate:0 0;scale:1.03 .96;animation-timing-function:ease-out}
+  49%{scale:1 1}
+  60%{translate:0 -4.5%;scale:1 1;animation-timing-function:ease-in}
+  73%{scale:1 1}
+  74%{translate:0 0;scale:1.015 .98;animation-timing-function:ease-out}
+  78%{scale:1 1}
+  84%{translate:0 -1.6%;scale:1 1;animation-timing-function:ease-in}
+  93%,100%{translate:0 0;scale:1 1}}
+.toy-ball.bounce{transform-origin:50% 100%;animation:ball-bounce .85s both}
 .toy-chicken{transform-origin:49.9% 70.2%}
 @keyframes chicken-lean{40%{rotate:7deg}}
 .will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}
@@ -185,8 +201,8 @@ button,input,select{font:inherit}
 @keyframes rec-drop{0%{translate:0 -55%;opacity:0}45%{opacity:1}65%{translate:0 2.5%}82%{translate:0 -.8%}100%{translate:0 0}}
 @keyframes bubble-in{0%{scale:.2;opacity:0}55%{scale:1.12;opacity:1}78%{scale:.96}100%{scale:1}}
 @keyframes bubble-float{50%{translate:0 -4%}}
-.will-play.friends>img{opacity:0}
-.will-play.friends:is(.in,.out)>img{opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
+.will-play.friends>:is(img,.cave){opacity:0}
+.will-play.friends:is(.in,.out)>:is(img,.cave){opacity:1}   /* when going backwards the animations themselves fade them out and keep them hidden */
 .will-play.in .bed{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both,bed-squish .55s ease-out 1.2s}
 .will-play.in .rec{animation:rec-drop .75s cubic-bezier(.3,.6,.35,1) .55s both}
 .will-play.in .bubble{animation:bubble-in .6s cubic-bezier(.3,.7,.4,1) calc(1.35s + var(--d) * .2s) both,
@@ -358,6 +374,13 @@ button,input,select{font:inherit}
     -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
   .hero-trees video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s ease}
   .hero-trees.playing video{opacity:1}
+  /* the birds (Sara, Dec 13): a small flock of four, made from the bird in her garden video (cut out with its shadow, at
+     40% of its size), each a touch smaller or bigger, a moment later, on its own line, angled up to 16 degrees apart. The video's
+     path ran behind the corgi, so the flight crosses the top of the hero from left to right, above the corgi's ears,
+     shadows trailing on the grass (island px 238-2914 x 0-556). Only shows while they fly (app.js). */
+  .hero-bird{display:block;position:absolute;left:calc(238/3600*100%);top:0;width:calc(2676/3600*100%);height:calc(556/1061*100%);pointer-events:none}
+  .hero-bird video{display:block;width:100%;height:100%;object-fit:fill;opacity:0}
+  .hero-bird video.on{opacity:1}
   /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
   .hero-in{--edge:calc(max(var(--gutter),(100cqw - var(--wrap)) / 2) - max(0px,(100cqw - 1420px) / 2));left:var(--edge);right:var(--edge)}
   .hero-text{padding-left:0}
@@ -647,19 +670,44 @@ button,input,select{font:inherit}
    at 26; 46% back puts its whiskers behind the phone's right edge. In code it sits higher and further left than in
    Figma (Figma: 124, 361), centred beside the phone like the dog's chicken (Sara, Dec 8). */
 @keyframes mouse-run{
-  from{translate:-46% 0;clip-path:inset(0 0 0 49.4%)}
-  72%{translate:1.8% 0;clip-path:inset(0 0 0 1.6%)}
-  86%{translate:-.6% 0;clip-path:inset(0 0 0 4%)}
-  to{translate:0 0;clip-path:inset(0 0 0 3.4%)}}
-.toy-mouse{clip-path:inset(0 0 0 3.4%)}   /* at rest the tip of its cord would peek out on the phone's left */
-.will-play .toy-mouse{translate:-46% 0;clip-path:inset(0 0 0 49.4%)}
-.will-play.in .toy-mouse{translate:0 0;clip-path:inset(0 0 0 3.4%);animation:mouse-run 1.9s cubic-bezier(.45,.05,.35,1) .3s both}
+  from{translate:-57.1% 0;clip-path:inset(0 0 0 49.4%)}
+  72%{translate:1.8% 0;clip-path:inset(0 0 0 0)}
+  86%{translate:-.6% 0;clip-path:inset(0 0 0 0)}
+  to{translate:0 0;clip-path:inset(0 0 0 0)}}
+/* Dec 12 (Sara: "more visible"): it now runs like a real wind-up toy. It jiggles up and down and rocks as its feet
+   patter (mouse-patter), and the key on its back spins as the spring unwinds, fast at first then slower (key-unwind:
+   the key is its own picture, squeezed side to side so it looks like it turns around its stem). */
+.toy-mouse img{display:block;width:100%;height:auto}
+.toy-mouse .key{position:absolute;left:calc(695/1526*100%);top:calc(22/763*100%);width:calc(290/1526*100%);transform-origin:51.2% 50%}
+.toy-mouse{clip-path:inset(0 0 0 0)}
+.will-play .toy-mouse{translate:-57.1% 0;clip-path:inset(0 0 0 49.4%)}
+@keyframes mouse-patter{0%,100%{transform:none}50%{transform:translateY(-3.5%) rotate(-2.4deg)}}
+@keyframes key-unwind{0.0%{scale:1.000 1}1.6%{scale:0.707 1}3.2%{scale:0.000 1}4.8%{scale:-0.707 1}6.5%{scale:-1.000 1}8.1%{scale:-0.707 1}9.9%{scale:-0.000 1}11.6%{scale:0.707 1}13.4%{scale:1.000 1}15.2%{scale:0.707 1}17.1%{scale:0.000 1}19.0%{scale:-0.707 1}20.9%{scale:-1.000 1}22.9%{scale:-0.707 1}25.0%{scale:-0.000 1}27.1%{scale:0.707 1}29.3%{scale:1.000 1}31.5%{scale:0.707 1}33.9%{scale:0.000 1}36.3%{scale:-0.707 1}38.8%{scale:-1.000 1}41.4%{scale:-0.707 1}44.1%{scale:-0.000 1}47.0%{scale:0.707 1}50.0%{scale:1.000 1}53.2%{scale:0.707 1}56.7%{scale:-0.000 1}60.5%{scale:-0.707 1}64.6%{scale:-1.000 1}69.4%{scale:-0.707 1}75.0%{scale:-0.000 1}82.3%{scale:0.707 1}100.0%{scale:1.000 1}}
+.will-play.in .toy-mouse{translate:0 0;clip-path:inset(0 0 0 0);
+  animation:mouse-run 2.6s cubic-bezier(.3,.15,.4,1) .3s both,mouse-patter .15s ease-in-out .3s 15}
+.will-play.in .toy-mouse .key{animation:key-unwind 2.6s linear .3s both}
 .will-play.out .toy-mouse{animation:mouse-run .9s ease-in reverse}
+.will-play.in .toy-mouse.done,.will-play.in .toy-mouse.done .key{animation:none}
+@keyframes mouse-nudge{0%{translate:0 0}45%{translate:2.4% 0}70%{translate:1.6% 0}100%{translate:0 0}}
+@keyframes key-twitch{0.0%{scale:1.000 1}6.5%{scale:0.707 1}13.4%{scale:0.000 1}20.9%{scale:-0.707 1}29.3%{scale:-1.000 1}38.8%{scale:-0.707 1}50.0%{scale:-0.000 1}64.6%{scale:0.707 1}100.0%{scale:1.000 1}}
+.will-play.in .toy-mouse.done.twitch{animation:mouse-patter .15s ease-in-out 4,mouse-nudge .9s ease-in-out}
+.will-play.in .toy-mouse.done.twitch .key{animation:key-twitch .9s linear}
 /* 04 (Cat-Media 04, 13890:7011): a Bengal in a felt cave instead of the dog bed; it slides in like the bed. The card
    and faces stay where Figma has them (the dog version lifts them on desktop to sit on the bed). The friends' faces
    keep their white ring, as in the dog version (Sara, Dec 8). */
 @media (min-width:1024px){:root[data-pet=cat] .media.layers.friends>img:not(.bed){top:calc(var(--y) / var(--mh) * 100%)}}
-/* 05 founding (Cat-Media 05, 13890:7147): the yawning Bengal with a sage bow */
+/* the cat in the cave looks left, then right, and back at you (Sara, Dec 12). Cave and cat come from Sara's video (magenta
+   keyed out): the picture is its first frame, and the video is only the cave's opening (cave px 595-1195 x 250-850),
+   laid over the picture with a round soft edge. It starts and ends on that same frame and only shows while it plays
+   (app.js). Plain H.264, so Safari has it too. */
+.cave img{display:block;width:100%;height:auto}
+.cave video{position:absolute;left:calc(595/1536*100%);top:calc(250/1024*100%);width:calc(600/1536*100%);height:auto;aspect-ratio:1;
+  -webkit-mask:radial-gradient(circle closest-side,#000 94%,transparent);mask:radial-gradient(circle closest-side,#000 94%,transparent);
+  opacity:0;pointer-events:none}
+.cave video.on{opacity:1}
+/* the cave doesn't squish when the card lands: the cat in it moves now (Sara, Dec 12). It still slides in like the bed. */
+.will-play.in .cave{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both}
+/* 05 founding (Cat-Media 05, 13890:7147): the Bengal with a sage bow; it yawns (app.js MEDIA) */
 .founding-dog{--x:16;--y:34;--w:725}
 :root[data-pet=cat] .founding-dog{--x:10;--y:31;--w:700}
 :root[data-pet=cat] .founding-dog video{left:0;top:0;width:100%;aspect-ratio:var(--ar,auto)}
