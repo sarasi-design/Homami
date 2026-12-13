@@ -166,14 +166,15 @@ const MEDIA = {
   };
 
   // Desktop only: a quiet loop laid over part of the island photo, under the shades and the pet.
-  //  - light theme: the trees on the right move in the wind (Sara, Dec 12). A 5.7 s loop (played 1.5x faster than generated)
-  //    made from Sara's Wan video: its moving stretch played forward then backwards, so the end meets the start (island px 1450-3040).
+  //  - light theme: the woodland garden (Sara, Dec 13): a breeze in the hedge, the light twinkling through the trees. Sara's fal.ai
+  //    video (16 fps, rebuilt to a smooth 24), widened to the photo with her picture's edges, played forwards then backwards:
+  //    a 16 s loop (island px 440-2420; the rest of the island is her picture extended to the right).
   //  - dark theme: the aquarium (Sara, Dec 12): neon tetras, bubbles and water light on the wall. A 4 s loop: forwards and
   //    backwards would send the fish swimming tail first, so the last second fades into the first instead (island px 817-2334).
   // Both steadied, colour-matched and placed on the island picture, with soft left and right edges. Not on phones/tablets
   // (another crop of the photo there), not with reduced motion. The hero's pause button stops them together with the pet.
   const HERO_LOOPS = [
-    { sel: '.hero-trees', pet: 'dog', src: 'assets/hero-trees.mp4' },
+    { sel: '.hero-hedge', pet: 'dog', src: 'assets/hero-hedge.mp4' },
     { sel: '.hero-aquarium', pet: 'cat', src: 'assets/cat/hero-aquarium.mp4' },
   ];
   function setHeroLoops() {
@@ -434,41 +435,6 @@ const MEDIA = {
     window.addEventListener('resize', updateToys);
     if (motionQuery.addEventListener) motionQuery.addEventListener('change', updateToys);
     updateToys();
-  }
-
-  // light theme, desktop: now and then (every 12-24 s, the first after 4 s) a small flock of birds flies across the top of
-  // the hero, their shadows on the grass (Sara, Dec 13). A see-through video, so not in Safari; not with
-  // reduced motion; it waits while the hero is off screen, the tab is hidden or the hero's pause button is on.
-  const birdBox = $('.hero-bird');
-  if (birdBox && transparentVideoOK && 'IntersectionObserver' in window) {
-    let bv = null, bVisible = false, bTimer = 0;
-    const birdOK = () => {
-      const btn = $('.hero > .vid-toggle');
-      const paused = btn && btn.getAttribute('aria-label') === 'Play animation';
-      return document.documentElement.dataset.pet !== 'cat' && motionOK() && !!birdBox.offsetParent && !document.hidden && !paused;
-    };
-    const fly = (ms) => {
-      clearTimeout(bTimer);
-      bTimer = setTimeout(() => {
-        if (!bVisible) return;
-        if (!birdOK()) return fly(5000);
-        if (!bv) {
-          bv = document.createElement('video');
-          bv.muted = true; bv.playsInline = true; bv.preload = 'auto';
-          bv.setAttribute('muted', ''); bv.setAttribute('playsinline', ''); bv.setAttribute('aria-hidden', 'true');
-          bv.src = 'assets/hero-bird.webm';
-          bv.addEventListener('playing', () => bv.classList.add('on'));
-          bv.addEventListener('ended', () => { bv.classList.remove('on'); fly(12000 + Math.random() * 12000); });
-          birdBox.appendChild(bv);
-        }
-        bv.currentTime = 0;
-        bv.play().catch(() => fly(12000));
-      }, ms);
-    };
-    new IntersectionObserver(([en]) => {
-      bVisible = en.isIntersecting;
-      if (bVisible) fly(4000); else { clearTimeout(bTimer); if (bv) { bv.pause(); bv.classList.remove('on'); } }
-    }).observe($('.hero'));
   }
 
   // cat 04: the cat in the cave looks left, then right, and back at you (5 s). It plays a couple of seconds after
