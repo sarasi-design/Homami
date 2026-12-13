@@ -165,6 +165,22 @@ button,input,select{font:inherit}
 .toy-ball{--drop:150;transform:translateY(var(--fall,0%)) rotate(var(--spin,0deg))}
 /* phones: the text sits right above the picture, so the ball drops from just behind it, not across it */
 @media (max-width:699px){.toy-ball{--drop:80}}
+/* the landing (Sara, Dec 13): a rope ball doesn't bounce much: one low bounce, two smaller ones, squashing a touch at each
+   touch-down. Its own translate and scale, so it adds to the fall and spin above. */
+@keyframes ball-bounce{
+  0%{translate:0 0;scale:1.05 .93;animation-timing-function:ease-out}
+  6%{scale:1 1}
+  22%{translate:0 -11%;scale:1 1;animation-timing-function:ease-in}
+  42%{scale:1 1}
+  44%{translate:0 0;scale:1.03 .96;animation-timing-function:ease-out}
+  49%{scale:1 1}
+  60%{translate:0 -4.5%;scale:1 1;animation-timing-function:ease-in}
+  73%{scale:1 1}
+  74%{translate:0 0;scale:1.015 .98;animation-timing-function:ease-out}
+  78%{scale:1 1}
+  84%{translate:0 -1.6%;scale:1 1;animation-timing-function:ease-in}
+  93%,100%{translate:0 0;scale:1 1}}
+.toy-ball.bounce{transform-origin:50% 100%;animation:ball-bounce .85s both}
 .toy-chicken{transform-origin:49.9% 70.2%}
 @keyframes chicken-lean{40%{rotate:7deg}}
 .will-play.in .toy-chicken{animation:chicken-lean 1.5s ease-in-out .25s}

@@ -348,6 +348,11 @@ const MEDIA = {
     const drop = parseFloat(getComputedStyle(ball).getPropertyValue('--drop')) || 150;   // % of the ball's height
     ball.style.setProperty('--fall', (-drop * left).toFixed(1) + '%');
     ball.style.setProperty('--spin', (-110 * left).toFixed(1) + 'deg');
+    // when it lands it bounces a little, like a soft rope ball: one low bounce, then two smaller ones (CSS ball-bounce)
+    if (p >= 1 && !ball._landed) {
+      ball._landed = true;
+      ball.classList.remove('bounce'); void ball.offsetWidth; ball.classList.add('bounce');
+    } else if (p < 0.9) { ball._landed = false; ball.classList.remove('bounce'); }
   };
   // cat 02: the feather toy is lowered from above on its string, following the scroll (like the rope ball). When it
   // arrives it swings and settles (see the pendulum below).
