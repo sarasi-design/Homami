@@ -201,7 +201,9 @@ const MEDIA = {
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
         v.addEventListener('playing', () => { if (v.isConnected) box.classList.add('playing'); });
-        v.src = src;
+        // only once the page itself has loaded: the photo is already there, so the loop can wait its turn
+        if (document.readyState === 'complete') v.src = src;
+        else window.addEventListener('load', () => { if (v.isConnected) v.src = src; }, { once: true });
         box.appendChild(v);
         io && io.observe(v);
       }
