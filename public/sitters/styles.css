@@ -359,10 +359,10 @@ button,input,select{font:inherit}
   .hero-trees video{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .6s ease}
   .hero-trees.playing video{opacity:1}
   /* the birds (Sara, Dec 13): a small flock of four, made from the bird in her garden video (cut out with its shadow, at
-     half its size), each a touch smaller or bigger, a moment later, on a slightly different line and angle. The video's
+     40% of its size), each a touch smaller or bigger, a moment later, on its own line, angled up to 16 degrees apart. The video's
      path ran behind the corgi, so the flight crosses the top of the hero from left to right, above the corgi's ears,
-     shadows trailing on the grass (island px 230-2914 x 0-568). Only shows while they fly (app.js). */
-  .hero-bird{display:block;position:absolute;left:calc(230/3600*100%);top:0;width:calc(2684/3600*100%);height:calc(568/1061*100%);pointer-events:none}
+     shadows trailing on the grass (island px 238-2914 x 0-556). Only shows while they fly (app.js). */
+  .hero-bird{display:block;position:absolute;left:calc(238/3600*100%);top:0;width:calc(2676/3600*100%);height:calc(556/1061*100%);pointer-events:none}
   .hero-bird video{display:block;width:100%;height:100%;object-fit:fill;opacity:0}
   .hero-bird video.on{opacity:1}
   /* logo, switches and text sit on the same column as the sections below (max 1080px, page margins) */
