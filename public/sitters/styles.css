@@ -617,6 +617,11 @@ button,input,select{font:inherit}
 :root[data-pet=cat] .hero-photo img{object-position:80% 30%}
 :root[data-pet=cat] .hero-dog{width:min(78%,460px)}
 :root[data-pet=cat] .hero-dog video{left:0;top:0;width:100%;aspect-ratio:var(--ar,auto)}   /* a cat video has the still's framing */
+/* phones and tablets: the aquarium is bright behind the title, and the dog's light green shade wasn't enough (Sara, Dec 13).
+   A black shade, strong behind the text, gone before the cat, like the dark left side on desktop */
+@media (max-width:1023px){
+  :root[data-pet=cat] .hero-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,.45) 47%,rgba(0,0,0,0) 64%)}
+}
 /* desktop: the same island as the dog (Sara, Dec 11): the aquarium sits in the island shape, placed as in Figma, and the
    Bengal's bottom disappears under the island's edge like the corgi's chest. On the 3088 x 910 island the Figma page
    (0-1728) runs from 551 to 2279, so the cat at page 1044, 247 (682 wide) is at 1595, 275. */
