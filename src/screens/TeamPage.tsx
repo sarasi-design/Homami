@@ -3,19 +3,24 @@ import { Note } from '../components/basics/Note'
 import { Tag } from '../components/basics/Tag'
 import { Header } from '../components/blocks/Header'
 import { StatTile } from '../components/blocks/StatTile'
-import { PLACE_LABELS } from '../lib/admin'
-import type { InterestTap, TeamMember, TeamOverview } from '../lib/admin'
+import { FOUNDING_PLACES, PLACE_LABELS } from '../lib/admin'
+import type { InterestTap, ProvinceRow, TeamMember, TeamMemberDetails, TeamOverview } from '../lib/admin'
 import { whenLabel } from '../lib/reviews'
 
 /**
  * The Homami team page (#/admin, from ≡ → Homami team; database script 19; Sara, Nov 14, 2026).
  * Only for the team, and read only. Not in Figma: built from Header, StatTile, Avatar, Tag and Note.
- *   Numbers · Stay in exchange for care (interest, script 18) · Members (newest first, with emails)
+ *   Numbers · Founding sitters by province (script 22) · Stay in exchange for care (interest, script 18) ·
+ *   Members (newest first, with emails; last name, province and founding sitter from script 22)
  */
 export interface TeamPageProps {
   overview?: TeamOverview | null
   members?: TeamMember[] | null
   taps?: InterestTap[] | null
+  /** Per province (script 22). undefined while loading, null when script 22 hasn't been run */
+  provinces?: ProvinceRow[] | null
+  /** Last name, province, founding sitter, where they signed up, by member id (script 22) */
+  details?: Record<string, TeamMemberDetails>
   /** Not on the team, script 19 not run, or offline */
   error?: string | null
   onOpenPerson?: (id: string) => void
@@ -24,7 +29,7 @@ export interface TeamPageProps {
 
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-export function TeamPage({ overview, members, taps, error, onOpenPerson, onBack }: TeamPageProps) {
+export function TeamPage({ overview, members, taps, provinces, details = {}, error, onOpenPerson, onBack }: TeamPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-surface">
       <Header title="Homami team" onBack={onBack} />
@@ -51,6 +56,31 @@ export function TeamPage({ overview, members, taps, error, onOpenPerson, onBack 
                 </div>
               ) : (
                 <p className="text-label text-medium-grey">Loading…</p>
+              )}
+            </section>
+
+            <section aria-labelledby="team-provinces" className="flex flex-col gap-m">
+              <h2 id="team-provinces" className="text-overline text-dark-grey">
+                Founding sitters by province
+              </h2>
+              {provinces === undefined ? (
+                <p className="text-label text-medium-grey">Loading…</p>
+              ) : provinces === null ? (
+                <Note title="Not set up yet">Run database script 22 (founding sitters) in Supabase to see this.</Note>
+              ) : provinces.length === 0 ? (
+                <p className="text-label text-medium-grey">No members yet.</p>
+              ) : (
+                <ul className="flex flex-col divide-y divide-light-grey">
+                  {provinces.map((p) => (
+                    <li key={p.province} className="flex items-center justify-between gap-m py-s">
+                      <p className="min-w-0 truncate text-label-bold text-dark-grey">{p.province}</p>
+                      <div className="flex shrink-0 flex-col items-end">
+                        {p.province !== 'Province not given' && <p className="text-caption text-dark-grey">{`${p.founding} of ${FOUNDING_PLACES} founding sitters`}</p>}
+                        <p className="text-caption text-medium-grey">{`${p.other_sitters} other ${p.other_sitters === 1 ? 'sitter' : 'sitters'} · ${p.members} ${p.members === 1 ? 'member' : 'members'}`}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               )}
             </section>
 
@@ -100,7 +130,9 @@ export function TeamPage({ overview, members, taps, error, onOpenPerson, onBack 
                 <p className="text-label text-medium-grey">Loading…</p>
               ) : (
                 <ul className="flex flex-col divide-y divide-light-grey">
-                  {members.map((m) => (
+                  {members.map((m) => {
+                    const d = details[m.id]
+                    return (
                     <li key={m.id}>
                       <button
                         type="button"
@@ -109,14 +141,17 @@ export function TeamPage({ overview, members, taps, error, onOpenPerson, onBack 
                       >
                         <Avatar size="small" name={m.first_name ?? m.email ?? '?'} />
                         <div className="flex min-w-0 flex-1 flex-col gap-xs">
-                          <p className="truncate text-label-bold text-dark-grey">{m.first_name ?? 'No name yet'}</p>
+                          <p className="truncate text-label-bold text-dark-grey">{[m.first_name ?? 'No name yet', d?.last_name].filter(Boolean).join(' ')}</p>
                           <p className="truncate text-caption text-dark-grey">{m.email}</p>
                           <p className="text-caption text-medium-grey">
-                            {[m.city, `Joined ${date(m.joined_at)}`, m.invited_by_name && `invited by ${m.invited_by_name}`].filter(Boolean).join(' · ')}
+                            {[d?.province, m.city, `Joined ${date(m.joined_at)}`, d?.signed_up_from === 'landing' && 'from the landing', m.invited_by_name && `invited by ${m.invited_by_name}`]
+                              .filter(Boolean)
+                              .join(' · ')}
                           </p>
                           <p className="text-caption text-medium-grey">{m.last_sign_in_at ? `Last logged in ${whenLabel(m.last_sign_in_at).toLowerCase()}` : 'Never logged in'}</p>
-                          {(m.offers_care || m.pet_count > 0) && (
+                          {(m.offers_care || m.pet_count > 0 || d?.founding) && (
                             <div className="flex flex-wrap gap-xs pt-xs">
+                              {d?.founding && <Tag size="small" color="sage">{`Founding sitter · ${d.founding_province}`}</Tag>}
                               {m.offers_care && <Tag size="small" color="sage">Offers care</Tag>}
                               {m.pet_count > 0 && <Tag size="small">{`${m.pet_count} ${m.pet_count === 1 ? 'pet' : 'pets'}`}</Tag>}
                             </div>
@@ -124,7 +159,8 @@ export function TeamPage({ overview, members, taps, error, onOpenPerson, onBack 
                         </div>
                       </button>
                     </li>
-                  ))}
+                    )
+                  })}
                 </ul>
               )}
             </section>

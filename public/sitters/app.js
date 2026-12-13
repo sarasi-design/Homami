@@ -501,8 +501,22 @@ const MEDIA = {
       const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o);
     });
 
-    const TAKEN_EMAIL = 'sara@example.com';           // demo: shows the "already registered" state
-    const FULL_PROVINCE = 'Barcelona';                 // demo: shows "founding spots taken"
+    // The account is created in Homami's Supabase (address + publishable key from config.js, written at build time).
+    // Script 22 gives out the founding places: at most 50 per province, in sign-up order.
+    const cfg = window.HOMAMI || {};
+    const takenEmails = new Set();                     // emails Supabase told us already have an account
+    const call = async (path, body) => {
+      const r = await fetch(cfg.supabaseUrl + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey },
+        body: JSON.stringify(body)
+      });
+      let data = null;
+      try { data = await r.json(); } catch { /* no body */ }
+      return { ok: r.ok, status: r.status, data };
+    };
+    // where the email's confirmation link leads: the app, which logs them in
+    const appUrl = /(^|\.)homami\.app$/.test(location.hostname) ? 'https://app.homami.app/' : location.origin + '/';
 
     const rules = {
       first: v => v.trim() ? '' : 'Add your first name.',
@@ -510,7 +524,7 @@ const MEDIA = {
       email: v => {
         if (!v.trim()) return 'Add your email address.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Enter a valid email address.';
-        if (v.trim().toLowerCase() === TAKEN_EMAIL) return 'taken';
+        if (takenEmails.has(v.trim().toLowerCase())) return 'taken';
         return '';
       },
       province: v => v ? '' : 'Choose your province.',
@@ -564,8 +578,14 @@ const MEDIA = {
     };
     terms.addEventListener('change', () => { if (termsRow.classList.contains('bad')) showTerms(); });
 
-    form.addEventListener('submit', e => {
+    const submitBtn = $('button[type="submit"]', form), formErr = $('#form-err');
+    const problem = (msg) => { formErr.textContent = msg; formErr.hidden = !msg; if (msg) formErr.focus(); };
+    let busy = false;
+
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (busy) return;
+      problem('');
       let firstBad = null;
       Object.keys(rules).forEach(name => {
         touched.add(name);
@@ -573,10 +593,53 @@ const MEDIA = {
       });
       if (!showTerms() && !firstBad) firstBad = terms;
       if (firstBad) { firstBad.focus(); return; }
-      trySet(session, 'hm-email', $('#email').value.trim());
-      trySet(session, 'hm-province', sel.value);
-      trySet(session, 'hm-full', sel.value === FULL_PROVINCE ? '1' : '0');
-      window.location.href = 'confirm.html';
+      if (!cfg.supabaseUrl || !cfg.supabaseKey) { problem('Sign-up isn’t open yet. Please try again in a little while.'); return; }
+
+      busy = true; submitBtn.disabled = true; submitBtn.textContent = 'Creating your account…';
+      const email = $('#email').value.trim(), province = sel.value;
+      const signUp = (founding) => call('/auth/v1/signup?redirect_to=' + encodeURIComponent(appUrl), {
+        email, password: pw.value,
+        data: {
+          first_name: $('#first').value.trim(), last_name: $('#last').value.trim(), province,
+          sitter: true, founding, source: 'landing',
+          cat: document.documentElement.dataset.pet === 'cat'    // the welcome email comes in the same look
+        }
+      });
+      try {
+        // 1. is there still a founding place in this province? (only yes or no: no counter, Sara Dec 1)
+        const free = await call('/rest/v1/rpc/founding_place_free', { p_province: province });
+        if (!free.ok) {
+          // the database script for founding sitters (22) hasn't been run yet
+          problem(free.status === 404 ? 'Sign-up isn’t open yet. Please try again in a little while.' : 'Something went wrong. Please try again.');
+          return;
+        }
+        let founding = free.data === true;
+        // 2. create the account. If the last place went in the meantime, the database says no: sign up without it.
+        let res = await signUp(founding);
+        if (!res.ok && founding && res.status >= 500) { founding = false; res = await signUp(false); }
+        const code = res.data && (res.data.error_code || res.data.code);
+        const already = (res.ok && res.data && Array.isArray(res.data.identities) && res.data.identities.length === 0) || code === 'user_already_exists' || code === 'email_exists';
+        if (already) {
+          takenEmails.add(email.toLowerCase());
+          show('email'); inputOf('email').focus();
+          return;
+        }
+        if (!res.ok) {
+          if (code === 'weak_password') { problem('Choose a stronger password: at least 8 characters, not easy to guess.'); pw.focus(); }
+          else if (code === 'email_address_invalid' || code === 'validation_failed') { problem('Check your email address.'); inputOf('email').focus(); }
+          else if (res.status === 429) problem('Too many tries for now. Please wait a minute and try again.');
+          else problem('Something went wrong. Please try again.');
+          return;
+        }
+        trySet(session, 'hm-email', email);
+        trySet(session, 'hm-province', province);
+        trySet(session, 'hm-full', founding ? '0' : '1');
+        window.location.href = 'confirm.html';
+      } catch {
+        problem('We couldn’t reach Homami. Check your connection and try again.');
+      } finally {
+        busy = false; submitBtn.disabled = false; submitBtn.textContent = 'Create account';
+      }
     });
   }
 
@@ -587,6 +650,23 @@ const MEDIA = {
     const email = tryGet(session, 'hm-email');
     const full = tryGet(session, 'hm-full') === '1';
     if (email) $('#sent').textContent = 'We sent a link to ' + email + '.';
+    // send the confirmation email again
+    const cfg = window.HOMAMI || {};
+    const again = $('#resend');
+    if (again) again.addEventListener('click', async () => {
+      if (!email || !cfg.supabaseUrl) return toast('Check your inbox and your spam folder.');
+      again.disabled = true;
+      try {
+        const appUrl = /(^|\.)homami\.app$/.test(location.hostname) ? 'https://app.homami.app/' : location.origin + '/';
+        const r = await fetch(cfg.supabaseUrl + '/auth/v1/resend?redirect_to=' + encodeURIComponent(appUrl), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey },
+          body: JSON.stringify({ type: 'signup', email })
+        });
+        toast(r.ok ? 'Email sent again.' : r.status === 429 ? 'Wait a minute before sending it again.' : 'Something went wrong. Please try again.');
+      } catch { toast('We couldn’t reach Homami. Check your connection.'); }
+      setTimeout(() => { again.disabled = false; }, 5000);
+    });
     if (full) {
       $('#badge').remove();
       $('#intro').textContent = `The 50 founding spots in ${province} are already taken, but your account is ready. Bring your clients and let their recommendations bring you new ones.`;
@@ -594,6 +674,19 @@ const MEDIA = {
       $('#badge').textContent = 'Founding sitter · ' + province;
     }
   }
+
+  // ---------- Terms of Service and Privacy Policy (windows over the page) ----------
+  $$('[data-legal]').forEach(link => link.addEventListener('click', e => {
+    const box = document.getElementById(link.dataset.legal);
+    if (!box || typeof box.showModal !== 'function') return;   // very old browsers: the link just jumps to the text
+    e.preventDefault();
+    box.showModal();
+    const text = $('.legal-in', box); text.scrollTop = 0;
+  }));
+  $$('.legal').forEach(box => {
+    $('.legal-close', box).addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });   // a click on the dimmed page around it
+  });
 
   // ---------- sign-up panel ----------
   const panel = $('#join-panel');

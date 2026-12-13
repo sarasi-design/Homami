@@ -35,6 +35,10 @@ export const HELP_TOPICS: HelpTopic[] = [
         ],
       },
       {
+        q: 'Who sees my last name?',
+        a: ['Only you and the Homami team. Other members see your first name.'],
+      },
+      {
         q: 'Do I need an invitation to join?',
         a: [
           'No, anyone can sign up. With a friend’s code or link you join their circle straight away.',
@@ -233,6 +237,13 @@ export const HELP_TOPICS: HelpTopic[] = [
         a: [
           'No. Your link works as an invitation: they sign up in a minute and land back on your page, ready to message or recommend you.',
           'Joining through your link doesn’t put anyone in your circle. Circles stay between friends.',
+        ],
+      },
+      {
+        q: 'What is a founding sitter?',
+        a: [
+          'The first 50 pet sitters in each province who sign up as sitters on homami.app. Homami won’t charge them any commission on the bookings they get through Homami, for as long as they keep their account: 0% commission forever.',
+          'Places go in sign-up order, in the province chosen when signing up, and can’t be passed on. If you move, you keep it. You’ll see “Founding sitter” and your province on the welcome email and when you sign up.',
         ],
       },
     ],

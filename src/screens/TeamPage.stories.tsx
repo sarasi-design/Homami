@@ -29,11 +29,23 @@ export const Default: StoryObj<typeof TeamPage> = {
       { user_id: 'a', first_name: 'Anna', email: 'anna@example.com', place: 'book', tapped_at: hoursAgo(2) },
       { user_id: 'b', first_name: 'Marco', email: 'marco@example.com', place: 'sitter_setup', tapped_at: hoursAgo(30) },
     ],
+    provinces: [
+      { province: 'Málaga', founding: 12, other_sitters: 1, members: 30 },
+      { province: 'Madrid', founding: 3, other_sitters: 0, members: 8 },
+      { province: 'Province not given', founding: 0, other_sitters: 2, members: 14 },
+    ],
+    details: {
+      c: { id: 'c', last_name: 'Ortega', province: 'Málaga', founding: true, founding_province: 'Málaga', signed_up_from: 'landing' },
+    },
     members: [
+      { id: 'c', first_name: 'Eva', email: 'eva@example.com', city: null, wants: 'offer', joined_at: hoursAgo(3), last_sign_in_at: null, invited_by_name: null, offers_care: false, pet_count: 0 },
       { id: 'a', first_name: 'Anna', email: 'anna@example.com', city: 'Málaga', wants: 'both', joined_at: hoursAgo(20), last_sign_in_at: hoursAgo(2), invited_by_name: 'Sara', offers_care: true, pet_count: 2 },
       { id: 'b', first_name: null, email: 'new.member@example.com', city: null, wants: null, joined_at: hoursAgo(1), last_sign_in_at: null, invited_by_name: null, offers_care: false, pet_count: 0 },
     ],
   },
 }
+
+/** The database script for founding sitters (22) hasn't been run yet: the rest of the page still works */
+export const BeforeScript22: StoryObj<typeof TeamPage> = { name: 'Before script 22', args: { ...Default.args, provinces: null, details: {} } }
 
 export const NotOnTheTeam: StoryObj<typeof TeamPage> = { name: 'Not on the team', args: { error: 'This page is only for the Homami team.' } }
