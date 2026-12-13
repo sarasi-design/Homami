@@ -512,6 +512,13 @@ const MEDIA = {
       .observe(cbox, { attributes: true, attributeFilter: ['class'] });
   }
 
+  // ---------- links to the app ----------
+  // On homami.app the app lives at app.homami.app (the main domain opens the landings); elsewhere (vercel.app, previews,
+  // this computer) it's on the same site, so the links stay as they are.
+  if (/(^|\.)homami\.app$/.test(location.hostname) && location.hostname !== 'app.homami.app') {
+    $$('a[href^="/?"], a[href="/"]').forEach(a => { a.href = 'https://app.homami.app' + a.getAttribute('href'); });
+  }
+
   // ---------- sign-up form ----------
   const form = $('#signup');
   if (form) {
