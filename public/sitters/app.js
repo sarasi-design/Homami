@@ -43,7 +43,9 @@ const MEDIA = {
     // the video is the top of the frame only (the section cuts the dog at the chest): 360 x 480 of the 640 x 640 original, drawn 2x
     dog: { img: 'assets/founding-corgi.webp', video: 'assets/founding-corgi.webm', transparent: true, replayEvery: [10, 20], alt: 'A smiling corgi wearing a sparkly pink collar.' },
     // Cat-Media 05 (13890:7147): only the part above the section's bottom edge
-    cat: { img: 'assets/cat/founding-cat.webp', alt: 'A Bengal cat with a sage-green bow, yawning wide.' }
+    // Sara's video on magenta (Dec 13): the cat sits with its mouth closed, yawns wide, licks its nose and settles back. The
+    // picture is the video's first frame, so the start can't be seen; the end fades into it. Plays every 8-16 s, not Safari.
+    cat: { img: 'assets/cat/founding-cat.webp', video: 'assets/cat/founding-cat.webm', transparent: true, replayEvery: [8, 16], alt: 'A sleepy Bengal cat with a sage-green bow, about to yawn.' }
   },
   'join-dog': {
     // the corgi by the sign-up form (short smooth coat, like the other corgis): wags its long tail and sits down (6 s), then stays sitting.

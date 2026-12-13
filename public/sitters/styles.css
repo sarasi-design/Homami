@@ -684,7 +684,7 @@ button,input,select{font:inherit}
 .cave video.on{opacity:1}
 /* the cave doesn't squish when the card lands: the cat in it moves now (Sara, Dec 12). It still slides in like the bed. */
 .will-play.in .cave{animation:bed-in 1s cubic-bezier(.2,.75,.25,1) both}
-/* 05 founding (Cat-Media 05, 13890:7147): the yawning Bengal with a sage bow */
+/* 05 founding (Cat-Media 05, 13890:7147): the Bengal with a sage bow; it yawns (app.js MEDIA) */
 .founding-dog{--x:16;--y:34;--w:725}
 :root[data-pet=cat] .founding-dog{--x:10;--y:31;--w:700}
 :root[data-pet=cat] .founding-dog video{left:0;top:0;width:100%;aspect-ratio:var(--ar,auto)}
