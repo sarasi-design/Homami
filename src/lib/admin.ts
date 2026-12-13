@@ -73,6 +73,39 @@ export const getTeamOverview = async () => one(overviewSchema, await call('admin
 export const listTeamMembers = async () => many(memberSchema, await call('admin_members'), 'members')
 export const listInterestTaps = async () => many(tapSchema, await call('admin_interest'), 'interest')
 
+/** Founding sitters per province, and last names (database script 22; Sara, Dec 13, 2026) */
+const provinceSchema = z.object({ province: z.string(), founding: count, other_sitters: count, members: count })
+export type ProvinceRow = z.infer<typeof provinceSchema>
+const detailsSchema = z.object({
+  id: z.string(),
+  last_name: text,
+  province: text,
+  founding: z.boolean(),
+  founding_province: text,
+  signed_up_from: text,
+})
+export type TeamMemberDetails = z.infer<typeof detailsSchema>
+
+/** null while script 22 hasn't been run: the rest of the team page still works */
+async function optional(fn: 'admin_provinces' | 'admin_member_details') {
+  const { data, error } = await supabase.rpc(fn)
+  if (error) {
+    if (isMissingInDatabase(error)) return null
+    if (error.code === '42501') throw new Error('This page is only for the Homami team.')
+    throw databaseError(error)
+  }
+  return data as unknown
+}
+export const listProvinces = async () => {
+  const data = await optional('admin_provinces')
+  return data === null ? null : many(provinceSchema, data, 'provinces')
+}
+export const listMemberDetails = async () => {
+  const data = await optional('admin_member_details')
+  return data === null ? null : many(detailsSchema, data, 'member details')
+}
+export const FOUNDING_PLACES = 50
+
 export const PLACE_LABELS: Record<InterestPlace, string> = {
   sitter_setup: 'Set up pet sitter profile',
   book: 'Book a sitter',

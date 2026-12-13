@@ -1,7 +1,27 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+
+// The sitter landing (public/sitters) is plain HTML, not built by Vite. Its sign-up form needs the same two public
+// Supabase settings as the app (address + publishable key, public by design: they ship inside the app too). This writes
+// them to sitters/config.js from .env at build time (and serves it while developing), so they live in one place.
+function sittersConfig(): Plugin {
+  let js = '';
+  return {
+    name: 'sitters-config',
+    configResolved(config) {
+      const env = loadEnv(config.mode, process.cwd(), 'VITE_');
+      js = `window.HOMAMI = ${JSON.stringify({ supabaseUrl: env.VITE_SUPABASE_URL || '', supabaseKey: env.VITE_SUPABASE_PUBLISHABLE_KEY || '' })};\n`;
+    },
+    configureServer(server) {
+      server.middlewares.use('/sitters/config.js', (_req, res) => { res.setHeader('Content-Type', 'text/javascript'); res.end(js); });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'sitters/config.js', source: js });
+    },
+  };
+}
 
 // https://vite.dev/config/
 import path from 'node:path';
@@ -11,7 +31,7 @@ const dirname = import.meta.dirname;
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), sittersConfig()],
   build: {
     rolldownOptions: {
       output: {

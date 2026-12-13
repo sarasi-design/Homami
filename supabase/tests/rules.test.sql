@@ -353,4 +353,60 @@ select test.check(test.refused($$insert into public.feature_interest (feature, p
 select test.check(test.refused($$select public.admin_overview()$$), 'A visitor can’t see the team page (script 19)');
 reset role;
 
+-- Founding sitters from the landing (script 22) --------------------------------------------------------------
+-- Sign-ups arrive with the landing's details, like Supabase stores them
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('e0000000-0000-0000-0000-00000000000e', 'eva@example.com',
+   '{"first_name": "Eva", "last_name": "Ortega", "province": "Málaga", "sitter": true, "founding": true, "source": "landing"}');
+select test.check((select founding and founding_province = 'Málaga' and province = 'Málaga' and wants = 'offer' and first_name = 'Eva' and signed_up_from = 'landing'
+                   from public.profiles where id = 'e0000000-0000-0000-0000-00000000000e'), 'A sitter from the landing gets a founding place in her province');
+select test.check((select last_name = 'Ortega' from public.member_private where user_id = 'e0000000-0000-0000-0000-00000000000e'), 'Her last name is kept apart');
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('f0000000-0000-0000-0000-00000000000f', 'fede@example.com', '{"first_name": "Fede"}');
+select test.check((select not founding and signed_up_from = 'app' from public.profiles where id = 'f0000000-0000-0000-0000-00000000000f'), 'Signing up in the app without a code works, and isn’t a founding place');
+select test.check(test.refused($$insert into auth.users (id, email, raw_user_meta_data) values (gen_random_uuid(), 'typo@example.com', '{"invite_code": "NOPE-NOPE"}')$$), 'A filled-in code that doesn’t work still stops the sign-up');
+insert into auth.users (id, email, raw_user_meta_data) values
+  (gen_random_uuid(), 'nowhere@example.com', '{"province": "Atlantis", "sitter": true, "founding": true, "source": "landing"}');
+select test.check((select province is null and not founding from public.profiles p join auth.users u on u.id = p.id where u.email = 'nowhere@example.com'), 'An unknown province isn’t saved and gets no founding place');
+-- Fill Sevilla: 50 places, then the 51st is stopped
+insert into auth.users (id, email, raw_user_meta_data)
+  select gen_random_uuid(), 'sevilla' || n || '@example.com', '{"province": "Sevilla", "sitter": true, "founding": true, "source": "landing"}'
+  from generate_series(1, 50) n;
+select test.check((select count(*) = 50 from public.profiles where founding and founding_province = 'Sevilla'), '50 founding sitters in a province');
+select test.check(not public.founding_place_free('Sevilla') and public.founding_place_free('Málaga'), 'The landing can tell a full province from one with places');
+select test.check(test.refused($$insert into auth.users (id, email, raw_user_meta_data) values (gen_random_uuid(), 'late@example.com', '{"province": "Sevilla", "sitter": true, "founding": true, "source": "landing"}')$$), 'The 51st founding sitter in a province is stopped (FOUNDING_FULL)');
+insert into auth.users (id, email, raw_user_meta_data) values
+  (gen_random_uuid(), 'late@example.com', '{"province": "Sevilla", "sitter": true, "source": "landing"}');
+select test.check((select not founding and province = 'Sevilla' and wants = 'offer' from public.profiles p join auth.users u on u.id = p.id where u.email = 'late@example.com'), '…and signs up again as a sitter without the offer');
+-- What members can and can't do with it
+update public.member_private set last_name = 'Ortega' where user_id = 'e0000000-0000-0000-0000-00000000000e';
+select public.link_people(test.id('alice'), 'e0000000-0000-0000-0000-00000000000e');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'e0000000-0000-0000-0000-00000000000e', false);
+update public.profiles set founding = false, founding_province = 'Madrid', signed_up_from = 'app', province = 'Cádiz' where id = 'e0000000-0000-0000-0000-00000000000e';
+reset role;
+select test.check((select founding and founding_province = 'Málaga' and signed_up_from = 'landing' and province = 'Cádiz' from public.profiles where id = 'e0000000-0000-0000-0000-00000000000e'),
+                  'A founding sitter can move province but can’t change her founding place or where she signed up');
+set role authenticated;
+select set_config('request.jwt.claim.sub', 'f0000000-0000-0000-0000-00000000000f', false);
+select test.check(test.rows($$update public.profiles set founding = true where id = 'f0000000-0000-0000-0000-00000000000f'$$) >= 0
+                  and not (select founding from public.profiles where id = 'f0000000-0000-0000-0000-00000000000f'), 'Nobody can make themselves a founding sitter');
+select test.login('alice');
+select test.check((select count(*) = 0 from public.member_private where user_id = 'e0000000-0000-0000-0000-00000000000e'), 'Alice can’t see Eva’s last name, even in her circle');
+select test.check(test.refused($$insert into public.member_private (user_id, last_name) values (test.id('alice'), 'X')$$), 'Members can’t add private details by hand');
+select test.login('carl');
+select test.check(test.refused($$select * from public.admin_provinces()$$) and test.refused($$select * from public.admin_member_details()$$), 'Only the team sees founding sitters per province and last names');
+select test.login('alice');
+reset role;
+set role anon;
+select test.login('visitor');
+select test.check(public.founding_place_free('Málaga') is not null, 'A visitor (the landing) can ask whether a province has founding places');
+select test.check(test.refused($$select * from public.member_private$$), 'A visitor can’t read last names');
+reset role;
+set role authenticated;
+select test.login('alice');   -- Alice is on the team (script 19 above)
+select test.check((select founding = 50 from public.admin_provinces() where province = 'Sevilla'), 'The team page counts founding sitters per province');
+select test.check((select last_name = 'Ortega' from public.admin_member_details() where id = 'e0000000-0000-0000-0000-00000000000e'), 'The team page shows last names');
+reset role;
+
 select test.check(true, 'All database rules checked');

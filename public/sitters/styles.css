@@ -126,6 +126,7 @@ button,input,select{font:inherit}
 .cta-row p{margin:0}
 /* "0% commission forever": plain text (the button next to it is the action), all of it underlined */
 .offer{font:600 17px/1.5 var(--sans);white-space:nowrap;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.offer a{color:inherit;text-decoration:inherit;text-underline-offset:inherit}   /* goes to the founding section, which explains it */
 .cta-top .offer{flex:1;text-align:center}   /* centred in the space between the button and the panel's right edge */
 .info{padding:3px 7px;border-radius:6px;background:#444443;color:var(--light-sage);text-align:center;
   font:400 13px/1.3 var(--sans);letter-spacing:.01em}   /* all regular (Sara, Dec 5): a quiet note, not a push */
@@ -291,6 +292,9 @@ button,input,select{font:inherit}
 .field.bad .err,.terms.bad .err{display:block}
 .field.bad .hint{display:none}
 .err a{color:var(--dark-sage);font-weight:600}
+.form-err{margin:0;padding:10px 12px;border-radius:8px;background:#fdecea;color:#8a1c13;font-size:max(13px,calc(14*var(--cu)));line-height:1.4;outline:none}
+:root[data-pet=cat] .form-err{background:#3a1d1a;color:#f6c9c3}
+.submit .btn:disabled{opacity:.6;cursor:progress}
 .terms{display:flex;flex-direction:column;gap:6px}
 .consent{display:flex;gap:calc(12*var(--cu));align-items:flex-start;font-weight:500;font-size:max(13px,calc(14*var(--cu)));color:var(--medium-grey);line-height:1.3}
 .consent input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--dark-sage)}
@@ -481,6 +485,31 @@ button,input,select{font:inherit}
 .panel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;
   overflow-y:auto;overscroll-behavior:contain;background:#fff}
 .panel::backdrop{background:rgba(20,20,18,.45)}
+/* Terms of Service and Privacy Policy: a reading window over the page (above the sign-up panel when that's open) */
+.legal{width:min(720px,calc(100% - 32px));max-height:min(86vh,900px);margin:auto;padding:0;border:0;border-radius:16px;
+  background:#fff;color:var(--dark-grey);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.legal[open]{display:flex;flex-direction:column}
+.legal::backdrop{background:rgba(20,20,18,.5)}
+.legal-in{overflow-y:auto;overscroll-behavior:contain;padding:40px 40px 32px;font:400 16px/1.6 var(--sans)}
+.legal-in:focus{outline:none}
+.legal h2{margin:0 48px 4px 0;font:700 28px/1.25 var(--serif);color:var(--dark-sage)}
+.legal h3{margin:28px 0 8px;font:600 18px/1.35 var(--sans);color:var(--dark-sage)}
+.legal p,.legal ul{margin:0 0 12px}
+.legal ul{padding-left:22px}
+.legal li{margin-bottom:6px}
+.legal a{color:var(--dark-sage);font-weight:600}
+.legal .updated{font-size:14px;color:#666664}
+.legal-close{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--light-sage);
+  color:var(--dark-sage);display:grid;place-items:center;cursor:pointer}
+.legal-close svg{width:20px;height:20px}
+.legal-close:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media (max-width:699px){.legal{width:100%;max-width:100%;max-height:100%;height:100%;border-radius:0}.legal-in{padding:28px 20px 32px}.legal h2{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.legal[open]{animation:fade-in .25s ease}}
+:root[data-pet=cat] .legal{background:#161715;color:#edece8}
+:root[data-pet=cat] .legal :is(h2,h3){color:#cfe0c3}
+:root[data-pet=cat] .legal a{color:#cfe0c3}
+:root[data-pet=cat] .legal .updated{color:#a3a29e}
+:root[data-pet=cat] .legal-close{background:#2a2b29;color:#edece8}
 .panel .join{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .panel-close{position:fixed;top:24px;right:24px;z-index:5;width:48px;height:48px;border-radius:50%;
   border:0;background:#fff;color:var(--dark-sage);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}

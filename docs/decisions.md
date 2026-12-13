@@ -6,6 +6,23 @@ What we decided, when, and why. Newest first. Each entry names where it lives in
 
 ---
 
+## 2026-12-13 · Founding sitters sign up from the landing (homami.app)
+Sara: the sitter landing's form should create a real account, with the founding sitter offer, and the Terms and Privacy should be there before real sitters sign up.
+- **The landing's form creates a real Homami account** (not a waiting list): first name, last name, email, province, password. It marks the person as offering care, and the confirmation email comes in the look they chose (dog or cat).
+- **Founding sitters: the first 50 sitters per province** who sign up on the landing (Sara, Nov 18). The database hands out the places one at a time per province, so the 51st can't slip in, even at the same second. If a province is full, the person still joins as a sitter, and the confirmation page says so kindly.
+  - *Why in the database:* the place is a promise about money (0% commission forever). It must be right even if two people sign up together, and nobody can give it to themselves.
+- **No "places left" counter** (Sara, Dec 1): the landing only asks "is there a place?", yes or no.
+- **A founding place stays with the person and the province where they got it.** They can change their province later; the place doesn't move or pass to someone else. Nobody can change founding sitter, its province or "signed up from the landing" from the app.
+- **Last name: only for the person and the Homami team**, never shown to other members (kept apart from the profile, which the circle sees).
+- **Anyone can sign up, code optional, now for real:** script 13 (Nov 11) had never been run on the live database, so the app still asked everyone for a code. Script 22 brings the same rule.
+- **Terms of Service and Privacy Policy**: plain-language windows on the landing, opened from the sign-up form (Sara: "a modal"). Contact sara@homami.app, Fuengirola (Málaga, Spain), 18+. *To do before real launch:* the legal name and tax number of who runs Homami, and a check by a lawyer.
+- **The team page** (#/admin) shows founding sitters per province (out of 50), other sitters and members, and each member's last name, province and "Founding sitter".
+- **Where it lives:**
+  - database script 22 (`founding_place_free()`, sign-up rule `handle_new_user()`, `member_private`, `admin_provinces()`, `admin_member_details()`), tests in `supabase/tests/rules.test.sql`;
+  - landing: `public/sitters/app.js` (sign-up form, resend email), `index.html` (Terms and Privacy windows), `confirm.html`; settings written to `sitters/config.js` at build time (`vite.config.ts`);
+  - team page: `src/lib/admin.ts`, `src/screens/TeamPage.tsx`;
+  - Find out more → Your circle and invites ("Who sees my last name?"), Your page as a pet sitter ("What is a founding sitter?").
+
 ## 2026-11-15 · Your location, and pet sitters near you on a map
 Sara: the pin in the city field should find you, and you should see how many pet sitters are near you, and the sitters on a map.
 - **Tapping the pin finds you** (Set up your profile, Edit profile, Pet sitter profile → Where, Ask for pet care → Where, and "Use my location" on Home → Sitters and on the map). The phone asks permission first; you can always type instead.

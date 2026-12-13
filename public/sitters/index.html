@@ -9,7 +9,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Homami for pet sitters">
 <meta property="og:description" content="Your clients already love you. Let their friends know.">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:url" content="https://homami.app/">
+<meta property="og:image" content="https://homami.app/sitters/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Homami for pet sitters: a happy corgi in a woodland garden, next to the title Your clients already love you.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,7 +57,7 @@
         <div class="cta-row">
           <div class="cta-top">
             <a class="btn light lg" href="#join">Become a founding sitter</a>
-            <p class="offer">0% commission forever</p>
+            <p class="offer"><a href="#founding">0% commission forever</a></p>
           </div>
           <p class="info">Founding places are limited to 50 per province. Claim yours before they go.</p>
         </div>
@@ -201,9 +205,10 @@
 
       <div class="submit">
         <div class="terms" id="terms-row">
-          <label class="consent"><input type="checkbox" id="terms" required><span>I agree to the <a href="#join" data-toast="The Terms page comes with the launch.">Terms of Service</a> and acknowledge the <a href="#join" data-toast="The Privacy Policy comes with the launch.">Privacy Policy</a>.</span></label>
+          <label class="consent"><input type="checkbox" id="terms" required><span>I agree to the <a href="#legal-terms" data-legal="legal-terms">Terms of Service</a> and acknowledge the <a href="#legal-privacy" data-legal="legal-privacy">Privacy Policy</a>.</span></label>
           <p class="err" id="terms-err">Please accept the terms to continue.</p>
         </div>
+        <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
         <button class="btn" type="submit">Create account</button>
         <p class="sign">Already have an account? <a href="/?login">Sign in</a></p>
         <p class="small">No download needed. Use the web app in your browser.</p>
@@ -211,6 +216,113 @@
     </form>
     </div>
   </section>
+  <!-- Terms of Service and Privacy Policy: windows over the page (Sara, Dec 13), opened from the sign-up form -->
+  <dialog class="legal" id="legal-terms" aria-labelledby="terms-title">
+    <button class="legal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <article class="legal-in">
+      <h2 id="terms-title">Terms of Service</h2>
+      <p class="updated">Last updated: 13 December 2026</p>
+      <p>These terms explain how Homami works and what we expect from each other. We’ve kept them short and plain. By creating an account you agree to them.</p>
+
+      <h3>1. Who we are</h3>
+      <p>Homami is an app for pet care between people who trust each other. It’s run from Fuengirola (Málaga, Spain). You can write to us at <a href="mailto:sara@homami.app">sara@homami.app</a>.</p>
+
+      <h3>2. What Homami is</h3>
+      <p>Homami helps pet parents find pet sitters through the people they know, and helps sitters work with their clients and be recommended. Sitters on Homami are independent: they aren’t employed by Homami, they set their own prices and services, and they’re responsible for the care they give, their insurance and their taxes. When you book a sitter, the agreement is between you and the sitter.</p>
+
+      <h3>3. Your account</h3>
+      <ul>
+        <li>You need to be at least 18 years old.</li>
+        <li>Use your real name and details, one account per person.</li>
+        <li>Keep your password to yourself. What happens in your account is your responsibility.</li>
+      </ul>
+
+      <h3>4. Founding sitters: 0% commission forever</h3>
+      <p>The first 50 sitters in each province who sign up as sitters on this page become founding sitters. Homami won’t charge founding sitters any commission on the bookings they get through Homami, for as long as they keep their account. Places are given in sign-up order, in the province chosen at sign-up, and can’t be passed on to someone else. If the places in your province are taken, you can still join as a sitter.</p>
+
+      <h3>5. Bookings and payments</h3>
+      <p>Prices, what’s included and the cancellation rules are shown in the app before you book. Payments are handled by Stripe; Homami never sees or stores your full card number. If a booking is cancelled, refunds follow the rules shown when you booked.</p>
+
+      <h3>6. Being a good member</h3>
+      <ul>
+        <li>Be honest: true profiles, real recommendations and reviews.</li>
+        <li>Be kind and respectful. No harassment, spam or misleading messages.</li>
+        <li>Put the pets’ wellbeing first. We suggest meeting before a first booking.</li>
+        <li>Don’t post anything illegal or that isn’t yours to share.</li>
+      </ul>
+      <p>We may remove content or close an account that breaks these rules, and we’ll tell you why.</p>
+
+      <h3>7. What you share</h3>
+      <p>Your photos, posts and messages stay yours. You allow Homami to store them and show them to the people you share them with, only to run the app.</p>
+
+      <h3>8. Safety and responsibility</h3>
+      <p>Recommendations come from members, not from Homami, and Homami doesn’t check sitters’ backgrounds. As far as the law allows, Homami isn’t responsible for what happens during care arranged between members. Nothing in these terms takes away the rights you have by law as a consumer.</p>
+
+      <h3>9. Leaving, and changes</h3>
+      <p>You can stop using Homami at any time and ask us to delete your account by writing to us. If we change these terms in a way that matters, we’ll tell you by email or in the app before the change applies.</p>
+
+      <h3>10. Law</h3>
+      <p>These terms follow Spanish law. If you live in another country of the European Union, you also keep the protection of the consumer laws where you live.</p>
+    </article>
+  </dialog>
+
+  <dialog class="legal" id="legal-privacy" aria-labelledby="privacy-title">
+    <button class="legal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <article class="legal-in">
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <p class="updated">Last updated: 13 December 2026</p>
+      <p>This explains what Homami keeps about you, why, who helps us run it and what you can ask us. We don’t sell your data and we don’t show ads.</p>
+
+      <h3>1. Who looks after your data</h3>
+      <p>Homami, Fuengirola (Málaga, Spain). For anything about your data, write to <a href="mailto:sara@homami.app">sara@homami.app</a>.</p>
+
+      <h3>2. What we keep</h3>
+      <ul>
+        <li><b>Your account:</b> first and last name, email address, province, and your password (stored scrambled: nobody can read it).</li>
+        <li><b>Your profile:</b> photo, city, a short bio, your pets, and, if you’re a sitter, your services, area and prices.</li>
+        <li><b>What you share:</b> posts and photos, recommendations, reviews and messages.</li>
+        <li><b>Bookings and payments:</b> what was booked, when and for how much. Card details stay with Stripe; we only see the last 4 digits.</li>
+        <li><b>Location, if you choose to share it:</b> an approximate position, to show sitters near you.</li>
+        <li><b>Technical records:</b> when you log in, and the usual server logs, to keep the app safe.</li>
+      </ul>
+      <p>Your last name is only seen by you and the Homami team, never by other members.</p>
+
+      <h3>3. Why we use it</h3>
+      <ul>
+        <li>To run Homami for you: your account, your circle, bookings and payments (the contract between us).</li>
+        <li>To keep Homami safe and working: stopping spam and misuse, fixing problems (our legitimate interest).</li>
+        <li>To send the emails the app needs: confirming your email, resetting your password. We don’t send newsletters without asking you first.</li>
+        <li>To keep the records the law asks for, such as payment records.</li>
+      </ul>
+
+      <h3>4. Who sees it</h3>
+      <p>Other members see what you choose to share with them, as shown in the app. A few companies help us run Homami and only use your data for that:</p>
+      <ul>
+        <li><b>Supabase</b>: stores the app’s data (servers in Ireland).</li>
+        <li><b>Vercel</b>: hosts the website and the app.</li>
+        <li><b>Brevo</b>: sends the app’s emails (France).</li>
+        <li><b>Stripe</b>: handles payments.</li>
+        <li><b>OpenStreetMap</b>: shows the map and finds places, if you use the map.</li>
+      </ul>
+      <p>When one of them handles data outside the European Union, it does so under the safeguards the EU requires (such as the European Commission’s standard contractual clauses).</p>
+
+      <h3>5. How long we keep it</h3>
+      <p>For as long as you have an account. If you ask us to delete your account, we delete your data within 30 days, except what the law asks us to keep for longer (such as payment records).</p>
+
+      <h3>6. Cookies and storage on your device</h3>
+      <p>We don’t use advertising or tracking cookies. Your browser only keeps what Homami needs to work: whether you’re logged in, and on this page your choice between the dog and the cat version.</p>
+
+      <h3>7. Your rights</h3>
+      <p>You can ask us to see your data, correct it, delete it, get a copy to take elsewhere, or limit or object to how we use it. Write to <a href="mailto:sara@homami.app">sara@homami.app</a> and we’ll answer within a month. If you think we’re not handling your data well, you can complain to the Spanish data protection authority (Agencia Española de Protección de Datos, <a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+      <h3>8. Age</h3>
+      <p>Homami is for people aged 18 and over.</p>
+
+      <h3>9. Changes</h3>
+      <p>If we change this policy in a way that matters, we’ll tell you by email or in the app.</p>
+    </article>
+  </dialog>
+
   <!-- Sign-up panel: the buttons open it; the form above moves in while it's open -->
   <dialog class="panel" id="join-panel" aria-labelledby="join-title">
     <button class="panel-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -232,6 +344,7 @@
   </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
