@@ -108,15 +108,20 @@ const MEDIA = {
 
   const setVideo = (slot, src, replayEvery, once) => {
     let v = $('video', slot), btn = $('.vid-toggle', slot) || (slot.closest('[aria-hidden="true"]') && $('.hero > .vid-toggle'));
-    if (!src || !motionOK()) {
+    const stop = () => {
       // stop it for good: a video taken out of the page can still play (its rest timer, or a late "playing" event),
       // and that would hide the still of the version now showing (Sara, Dec 9: the cat in the hero vanished)
       if (v) { io && io.unobserve(v); clearTimeout(v._rest); v._gone = true; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
       if (btn) btn.remove();
       slot.classList.remove('playing');
-      return;
-    }
+      v = null; btn = null;
+    };
+    if (!src || !motionOK()) { stop(); return; }
     if (v && v.getAttribute('src') === src) return;
+    // a different video (a switch between light and dark): start again with a new one. Swapping the src of the old one
+    // never loaded the new video (it waits to be told to play, and nothing told it) and kept the old pet's play rules
+    // and "playing" state, so the pet showed as a small still frame and never moved again (Sara, Dec 13).
+    if (v) stop();
     if (!v) {
       v = document.createElement('video');
       v.muted = true; v.loop = !replayEvery && !once; v.playsInline = true; v.preload = 'none';
