@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import clsx from 'clsx'
+import { ICON_STROKE } from '../basics/Icon'
 
 /**
  * ServicePicker — pick one service, e.g. what you're booking a pet sitter for. Each option looks like a
@@ -43,7 +44,7 @@ export function ServicePicker({ options, value, onChange, labelledBy }: ServiceP
               on ? 'border-transparent shadow-[inset_0_0_0_3px_var(--color-soft-sage)]' : 'border-soft-grey',
             )}
           >
-            {Icon && <Icon size={24} strokeWidth={1} absoluteStrokeWidth aria-hidden className="shrink-0 text-dark-grey" />}
+            {Icon && <Icon size={24} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden className="shrink-0 text-dark-grey" />}
             <span className="flex flex-1 flex-col gap-xs">
               <span className="text-body-bold text-dark-grey">{title}</span>
               {description && <span className="text-caption text-medium-grey">{description}</span>}

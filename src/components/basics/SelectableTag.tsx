@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes } from 'react'
 import { Check, Plus } from 'lucide-react'
 import clsx from 'clsx'
 import type { TagColor } from './Tag'
+import { ICON_STROKE } from './Icon'
 
 /**
  * SelectableTag — a Tag you can tap on and off, for picking several options
@@ -44,7 +45,7 @@ export function SelectableTag({ label, selected, onChange, color = 'neutral', cl
       )}
       {...rest}
     >
-      <Icon size={16} strokeWidth={1} absoluteStrokeWidth aria-hidden />
+      <Icon size={16} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden />
       {label}
     </button>
   )

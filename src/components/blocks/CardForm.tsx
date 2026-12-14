@@ -56,7 +56,7 @@ export function CardForm({ onSaved, onCancel }: CardFormProps) {
               borderRadius: token('--radius-input', '4px'),
               spacingUnit: '4px',
             },
-            rules: { '.Input': { borderColor: token('--color-soft-grey', '#cccbc9'), boxShadow: 'none' } },
+            rules: { '.Input': { borderColor: token('--color-soft-grey', '#b5b4b1'), boxShadow: 'none' } },
           },
         })
         const payment = els.create('payment', { layout: 'tabs', wallets: { applePay: 'never', googlePay: 'never' } })
