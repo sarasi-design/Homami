@@ -16,7 +16,8 @@ Sara: the real app is empty, so she can't see what's missing and testers see not
 - **Send feedback** (≡ menu and the Demo strip) opens an email to sara@homami.app with the screen they were on (checklist 9b).
 - People only see what they'd see in the real app (their circle's posts and pets, their own chats and bookings).
 - **Where it lives:** `src/demo/`, `src/screens/DemoWelcome.tsx`, `src/components/blocks/DemoBanner.tsx`, `demo-public/` (photos and the service worker that shows photos testers add); built with `npm run build:demo` into `dist/demo`, served at `/demo/` with the app. The real app's build leaves the demo out.
-- *Open questions:* moving it to demo.homami.app; the app only accepts dogs and cats (the demo's rabbit and guinea pig only appear in posts).
+- **Dogs and cats only, for now** (Sara, Dec 15): the app only accepts dogs and cats, so the demo shows no other animals either.
+- *Open questions:* moving it to demo.homami.app.
 
 ## 2026-12-13 · Founding sitters sign up from the landing (homami.app)
 Sara: the sitter landing's form should create a real account, with the founding sitter offer, and the Terms and Privacy should be there before real sitters sign up.
