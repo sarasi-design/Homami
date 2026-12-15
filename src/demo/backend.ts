@@ -9,7 +9,8 @@
 import { makeWorld, demoSupabaseUrl, PERSONAS, P, type Row } from './world'
 import { refundIfCancelled } from '../lib/cancellation'
 
-const STORAGE_KEY = 'homami-demo:world:v1'
+// v2 (Dec 15): dogs and cats only, so testers who opened v1 get the new world too
+const STORAGE_KEY = 'homami-demo:world:v2'
 export const PHOTO_CACHE = 'homami-demo-photos'
 
 // ---- The world, kept on the phone ---------------------------------------------------------

@@ -11,8 +11,6 @@ pets/nieve-cat-blue-eyes.jpg	https://unsplash.com/photos/white-cat-0UkFKVxWLNs
 pets/lola-cat-longhair.jpg	https://unsplash.com/photos/a-cat-sitting-on-the-ground-in-front-of-a-building-qs5BmMOKL0M
 pets/milo-dog-puppy.jpg	https://unsplash.com/photos/a-cute-puppy-sits-on-a-grassy-field-vktfrt8OxCU
 pets/moka-cat-brown-kitten.jpg	https://unsplash.com/photos/a-fluffy-brown-kitten-sits-on-a-beige-blanket-OvJcsoLnwSg
-pets/nube-rabbit-white.jpg	https://unsplash.com/photos/a-woman-holding-a-small-fluffy-white-rabbit-9o5jUAOjd2s
-pets/pip-guinea-pig-santa.jpg	https://unsplash.com/photos/guinea-pig-wearing-santa-hat-MGNiGtkm7O8
 pets/teddy-dog-grey-muzzle.jpg	https://unsplash.com/photos/a-black-curly-haired-dog-with-a-grey-muzzle-resting-C6QJSUYES9A
 posts/beach-run.jpg	https://unsplash.com/photos/a-white-and-brown-dog-runs-along-a-sandy-beach-4kReItWZLD4
 posts/sunny-window.jpg	https://unsplash.com/photos/a-cat-sits-in-sunlight-by-a-window-zXAywM-mt28
