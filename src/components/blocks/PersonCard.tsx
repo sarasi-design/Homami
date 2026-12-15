@@ -12,10 +12,12 @@ export interface PersonCardProps {
   photoUrl?: string | null
   city?: string | null
   sharedCount?: number
+  /** One line under the name (the demo's "Try it as", Dec 15, 2026) */
+  description?: string
   onOpen?: () => void
 }
 
-export function PersonCard({ name, photoUrl, city, sharedCount, onOpen }: PersonCardProps) {
+export function PersonCard({ name, photoUrl, city, sharedCount, description, onOpen }: PersonCardProps) {
   return (
     <button
       type="button"
@@ -25,6 +27,7 @@ export function PersonCard({ name, photoUrl, city, sharedCount, onOpen }: Person
       <Avatar size="medium" name={name} src={photoUrl ?? undefined} />
       <span className="flex flex-1 flex-col gap-xs">
         <span className="text-body-bold text-dark-grey">{name}</span>
+        {description && <span className="text-label text-dark-grey">{description}</span>}
         <span className="flex flex-wrap items-center gap-x-m gap-y-xs text-label text-medium-grey">
           {city && (
             <span className="inline-flex items-center gap-xs">

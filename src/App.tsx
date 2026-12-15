@@ -11,6 +11,10 @@ import { inviteFromLink } from './lib/inviteLink'
 import { SitterPublicPage } from './screens/SitterPublicPage'
 import { getPublicSitterPage, rememberSitterLink, sitterCodeFromLink } from './lib/recommendations'
 import type { LinkIntent, PublicSitterPage } from './lib/recommendations'
+import { isDemo, sendDemoFeedback } from './demo/isDemo'
+import { DemoWelcome } from './screens/DemoWelcome'
+import { DemoBanner } from './components/blocks/DemoBanner'
+import { demoEmail, demoPersonas } from './demo/personas'
 // The app itself loads once you're logged in, so Sign up and Log in open quickly
 const LoggedIn = lazy(() => import('./LoggedIn').then((m) => ({ default: m.LoggedIn })))
 
@@ -71,6 +75,38 @@ export default function App() {
           setChoosingPassword(false)
         }}
       />
+    )
+  }
+
+  // The demo (/demo/): pick who to try Homami as, and a strip on every page with Feedback and Start over
+  if (isDemo && !session) {
+    return (
+      <DemoWelcome
+        personas={demoPersonas()}
+        onTry={async (key) => {
+          const { error } = await supabase.auth.signInWithPassword({ email: demoEmail(key), password: 'demo' })
+          if (error) throw error
+          window.location.hash = '/'
+        }}
+      />
+    )
+  }
+  if (isDemo && session) {
+    return (
+      <>
+        <DemoBanner
+          onFeedback={() => sendDemoFeedback(session.user.email?.split('@')[0])}
+          onStartOver={async () => {
+            const demo = await import('./demo/backend')
+            await demo.resetDemo()
+            window.location.hash = '/'
+            window.location.reload()
+          }}
+        />
+        <Suspense fallback={null}>
+          <LoggedIn key={session.user.id} session={session} onLoggedOut={() => setScreen({ name: 'login' })} />
+        </Suspense>
+      </>
     )
   }
 

@@ -21,6 +21,7 @@ import { acceptBooking, cancelBooking, declineBooking } from './lib/bookings'
 import { canReview } from './lib/reviews'
 import { callPayments, cardLabel } from './lib/payments'
 import { paymentsConfigured } from './lib/stripe'
+import { isDemo, sendDemoFeedback } from './demo/isDemo'
 import { createRequest, removeRequest, updateRequest } from './lib/requests'
 import { saveMyProfile, saveWants } from './lib/profile'
 import { addPet, removePet, updatePet } from './lib/pets'
@@ -326,6 +327,7 @@ export function LoggedIn({ session, onLoggedOut }: { session: Session; onLoggedO
         onLogOut={handleLogOut}
         onHelp={() => go('/help')}
         onTeam={admin ? () => go('/admin') : undefined}
+        onFeedback={isDemo ? () => sendDemoFeedback(profile.first_name) : undefined}
         recommendations={
           sitter
             ? {

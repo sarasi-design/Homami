@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build && npm run build-storybook -- --quiet -o dist/storybook",
+  "buildCommand": "npm run build && npm run build:demo && npm run build-storybook -- --quiet -o dist/storybook",
   "outputDirectory": "dist",
   "framework": null,
   "redirects": [
@@ -12,6 +12,11 @@
     {
       "source": "/sitters",
       "destination": "/sitters/",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo/",
       "permanent": false
     },
     {

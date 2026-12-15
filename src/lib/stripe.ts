@@ -32,7 +32,7 @@ declare global {
 const key = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
 
 /** Payments only work once the Stripe key is in .env */
-export const paymentsConfigured = !!key
+export const paymentsConfigured = !!key || import.meta.env.VITE_DEMO === '1'
 
 /** True while the key is a test key: the app then explains how to use Stripe's test cards */
 export const testMode = !!key && key.startsWith('pk_test_')

@@ -23,6 +23,16 @@ function sittersConfig(): Plugin {
   };
 }
 
+// The demo (/demo/, Sara Dec 15, 2026): same app, pretend backend inside the browser (src/demo). Built with
+// `npm run build:demo` into dist/demo, with its own public files (demo-public: photos, service worker).
+function demoPage(): Plugin {
+  return {
+    name: 'demo-page',
+    transformIndexHtml: (html) =>
+      html.replace('<title>', '<meta name="robots" content="noindex" />\n    <title>').replace(/<title>(.*?)<\/title>/, '<title>$1 demo</title>'),
+  };
+}
+
 // https://vite.dev/config/
 import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
@@ -30,9 +40,13 @@ import { playwright } from '@vitest/browser-playwright';
 const dirname = import.meta.dirname;
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
-export default defineConfig({
-  plugins: [react(), tailwindcss(), sittersConfig()],
+export default defineConfig(({ mode }) => ({
+  // Fixed at build time, so the real app's build leaves every demo-only line out
+  define: { 'import.meta.env.VITE_DEMO': JSON.stringify(mode === 'demo' ? '1' : '0') },
+  ...(mode === 'demo' ? { base: '/demo/', publicDir: 'demo-public' } : {}),
+  plugins: mode === 'demo' ? [react(), tailwindcss(), demoPage()] : [react(), tailwindcss(), sittersConfig()],
   build: {
+    ...(mode === 'demo' ? { outDir: 'dist/demo' } : {}),
     rolldownOptions: {
       output: {
         // React and Supabase in their own files: phones keep them between updates and only
@@ -86,4 +100,4 @@ export default defineConfig({
       }
     }]
   }
-});
+}));

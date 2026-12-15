@@ -16,6 +16,7 @@ import type { SitterListing } from '../lib/sitters'
 import type { ReviewSummary } from '../lib/reviews'
 import { buildWall, requestCards, sitterCards } from '../lib/wall'
 import { go, goBack } from '../lib/router'
+import { isDemo, sendDemoFeedback } from '../demo/isDemo'
 
 export interface MainTabsProps {
   route: string
@@ -106,6 +107,7 @@ export function MainTabs(p: MainTabsProps) {
       onLogOut={p.onLogOut}
       onHelp={() => go('/help')}
       onTeam={p.isAdmin ? () => go('/admin') : undefined}
+      onFeedback={isDemo ? () => sendDemoFeedback(p.me.name) : undefined}
       unreadChats={p.unreadChats}
       headerMiddle={tab === 'home' ? <ComposerPrompt name={p.me.name} showAvatar={false} onOpen={() => go('/new-post')} /> : undefined}
     >

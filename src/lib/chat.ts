@@ -92,6 +92,22 @@ export async function markChatRead(other: string): Promise<void> {
 
 /** Calls `onMessage` whenever someone sends you a message, straight away. Returns a function to stop. */
 export function onNewMessage(me: string, onMessage: (m: Message) => void): () => void {
+  if (import.meta.env.VITE_DEMO === '1') {
+    // The demo has no live connection: its made-up people answer through the pretend backend
+    let stop = () => {}
+    let stopped = false
+    import('../demo/backend').then((demo) => {
+      if (stopped) return
+      stop = demo.onDemoMessage(me, (row) => {
+        const message = messageSchema.safeParse(row)
+        if (message.success) onMessage(message.data)
+      })
+    })
+    return () => {
+      stopped = true
+      stop()
+    }
+  }
   const channel = supabase
     .channel(`messages-to-${me}-${Math.random().toString(36).slice(2)}`)
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `recipient_id=eq.${me}` }, (payload) => {

@@ -40,6 +40,8 @@ export interface AppLayoutProps {
   onHelp?: () => void
   /** ≡ → Homami team, only for the team */
   onTeam?: () => void
+  /** ≡ → Send feedback (the demo) */
+  onFeedback?: () => void
   children: ReactNode
 }
 
@@ -53,10 +55,10 @@ function profileBadgeLabel(bookings: number, recs: number) {
     .join(', ')
 }
 
-export function AppLayout({ me, bookingsWaiting = 0, newRecommendations = 0, tab, unreadChats, onTab, onOpenProfile, headerMiddle, onLogOut, onHelp, onTeam, children }: AppLayoutProps) {
+export function AppLayout({ me, bookingsWaiting = 0, newRecommendations = 0, tab, unreadChats, onTab, onOpenProfile, headerMiddle, onLogOut, onHelp, onTeam, onFeedback, children }: AppLayoutProps) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-surface">
-      <Header me={{ ...me, onOpen: onOpenProfile, badge: bookingsWaiting + newRecommendations, badgeLabel: profileBadgeLabel(bookingsWaiting, newRecommendations) }} middle={headerMiddle} actions={onLogOut && <AppMenu onLogOut={onLogOut} onHelp={onHelp} onTeam={onTeam} />} />
+      <Header me={{ ...me, onOpen: onOpenProfile, badge: bookingsWaiting + newRecommendations, badgeLabel: profileBadgeLabel(bookingsWaiting, newRecommendations) }} middle={headerMiddle} actions={onLogOut && <AppMenu onLogOut={onLogOut} onHelp={onHelp} onTeam={onTeam} onFeedback={onFeedback} />} />
       <main className={`flex flex-1 flex-col gap-xl px-l pt-s ${bottomNavSpace}`}>{children}</main>
       <BottomNav items={tabsWith(unreadChats)} current={tab} onChange={onTab} />
     </div>
