@@ -6,6 +6,18 @@ What we decided, when, and why. Newest first. Each entry names where it lives in
 
 ---
 
+## 2026-12-15 · A demo to test Homami with friends (/demo/)
+Sara: the real app is empty, so she can't see what's missing and testers see nothing. A separate demo, never mixed with real people.
+- **Same app, pretend backend inside the browser** (`src/demo/backend.ts`). Nothing reaches Supabase or Stripe: no accounts, messages, emails or payments. Each tester has their own copy, kept on their phone until they tap **Start over**.
+  - *Why not a second Supabase project:* the free plan allows two active projects (Homami and Deskbud), and Sara keeps Deskbud. This way is free, and testers can't see or break each other's tries.
+  - *What it doesn't test:* database rules, payments and emails. Those have their own automatic tests, and the real app in Stripe test mode.
+- **Try it as Anna** (pet owner, two cats) **or Dani** (pet sitter). 14 made-up people around the Costa del Sol (`src/demo/world.ts`): faces are AI-generated, never real people; pet and post photos come from Unsplash (`src/demo/photo-credits.txt`). Dates are counted from the day the demo is opened.
+- **Made-up people answer** chat messages with short replies, and sitters accept new booking requests after a few seconds, so testers see the whole flow.
+- **Send feedback** (≡ menu and the Demo strip) opens an email to sara@homami.app with the screen they were on (checklist 9b).
+- People only see what they'd see in the real app (their circle's posts and pets, their own chats and bookings).
+- **Where it lives:** `src/demo/`, `src/screens/DemoWelcome.tsx`, `src/components/blocks/DemoBanner.tsx`, `demo-public/` (photos and the service worker that shows photos testers add); built with `npm run build:demo` into `dist/demo`, served at `/demo/` with the app. The real app's build leaves the demo out.
+- *Open questions:* moving it to demo.homami.app; the app only accepts dogs and cats (the demo's rabbit and guinea pig only appear in posts).
+
 ## 2026-12-13 · Founding sitters sign up from the landing (homami.app)
 Sara: the sitter landing's form should create a real account, with the founding sitter offer, and the Terms and Privacy should be there before real sitters sign up.
 - **The landing's form creates a real Homami account** (not a waiting list): first name, last name, email, province, password. It marks the person as offering care, and the confirmation email comes in the look they chose (dog or cat).

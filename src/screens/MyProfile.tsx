@@ -56,6 +56,8 @@ export interface MyProfileProps {
   onHelp?: () => void
   /** ≡ → Homami team, only for the team */
   onTeam?: () => void
+  /** ≡ → Send feedback (the demo) */
+  onFeedback?: () => void
   onBack?: () => void
   /** Your pet sitter profile, if you offer pet sitting */
   sitter?: SitterProfile | null
@@ -85,7 +87,7 @@ export interface MyProfileProps {
   onInviteSitter?: () => void
 }
 
-export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAddPet, onOpenPet, onLogOut, onHelp, onTeam, onBack, sitter, onSitter, requests, onNewRequest, onOpenRequest, onBookings, bookingsWaiting = 0, onPayments, invite, recommendations, onInviteSitter }: MyProfileProps) {
+export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAddPet, onOpenPet, onLogOut, onHelp, onTeam, onFeedback, onBack, sitter, onSitter, requests, onNewRequest, onOpenRequest, onBookings, bookingsWaiting = 0, onPayments, invite, recommendations, onInviteSitter }: MyProfileProps) {
   const recs = recommendations?.list
   const fresh = recs?.filter((r) => r.created_at > (recommendations?.newSince ?? '')) ?? []
   return (
@@ -93,7 +95,7 @@ export function MyProfile({ name, photoUrl, city, bio, pets, onEditProfile, onAd
       <Header
         title="Your profile"
         onBack={onBack}
-        actions={onLogOut && <AppMenu onLogOut={onLogOut} onHelp={onHelp} onTeam={onTeam} />}
+        actions={onLogOut && <AppMenu onLogOut={onLogOut} onHelp={onHelp} onTeam={onTeam} onFeedback={onFeedback} />}
       />
       <div className="flex flex-1 flex-col gap-xl px-l pb-[40px]">
         <ProfileHero

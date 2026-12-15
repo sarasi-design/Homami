@@ -11,7 +11,9 @@ export function serve(root: string, port: number): Promise<http.Server> {
   const server = http.createServer((req, res) => {
     const { pathname } = new URL(req.url ?? '/', 'http://localhost')
     let file = path.join(root, path.normalize(pathname).replace(/^(\.\.[/\\])+/, ''))
-    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'index.html')
+    // A folder with its own page (the demo at /demo/) gets that page; anything else unknown gets the app
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory() && fs.existsSync(path.join(file, 'index.html'))) file = path.join(file, 'index.html')
+    else if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'index.html')
     for (const rule of rules) {
       if (new RegExp(`^${rule.source}$`).test(pathname)) for (const h of rule.headers) res.setHeader(h.key, h.value)
     }
