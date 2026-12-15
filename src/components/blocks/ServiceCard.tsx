@@ -5,6 +5,7 @@ import { Euro } from 'lucide-react'
 import { Button } from '../basics/Button'
 import { TextInput } from '../basics/TextInput'
 import { Toggle } from '../basics/Toggle'
+import { ICON_STROKE } from '../basics/Icon'
 
 /**
  * ServiceCard — Figma "Service & prices" cards (91:10326): 12px corners, Soft grey border, 16px padding.
@@ -28,7 +29,7 @@ export function ServiceCard({ icon: Icon, title, description, right, children, t
   return (
     <div className="flex flex-col gap-m rounded-card border border-soft-grey p-l">
       <div className="flex items-start gap-m">
-        <Icon size={24} strokeWidth={1} absoluteStrokeWidth aria-hidden className="mt-[2px] shrink-0 text-dark-grey" />
+        <Icon size={24} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden className="mt-[2px] shrink-0 text-dark-grey" />
         <div className="flex flex-1 flex-col gap-xs">
           <p id={titleId} className="text-body-bold text-dark-grey">
             {title}

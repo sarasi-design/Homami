@@ -154,7 +154,7 @@ export const IconOnly: Story = {
         <Fragment key={size}>
           <span className="text-label-bold capitalize">
             {size}
-            <span className="block text-caption text-medium-grey">{{ medium: '44px', small: '36px', xsmall: '30px' }[size]}</span>
+            <span className="block text-caption text-medium-grey">{{ medium: '44px', small: '40px', xsmall: '32px' }[size]}</span>
           </span>
           {variants.map((v) => (
             <IconButton key={v + size} icon={PawPrint} label="Example" size={size} variant={v} />

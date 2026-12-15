@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { Button } from '../basics/Button'
 import { Sheet } from './Sheet'
+import { ICON_STROKE } from '../basics/Icon'
 
 /**
  * ComingSoonSheet — slides up when someone picks something that isn't ready yet ("Stay in exchange for care",
@@ -24,7 +25,7 @@ export function ComingSoonSheet({ open, onClose, icon: Icon, feature, children }
     <Sheet open={open} onClose={onClose} label={`${feature}: coming soon`}>
       <div className="flex flex-col items-center gap-m px-l pt-xl pb-xl text-center">
         <span aria-hidden className="flex size-[56px] items-center justify-center rounded-full bg-light-sage text-primary-sage">
-          <Icon size={28} strokeWidth={1} absoluteStrokeWidth />
+          <Icon size={28} strokeWidth={ICON_STROKE} absoluteStrokeWidth />
         </span>
         <div className="flex flex-col gap-xs">
           <p className="text-overline text-medium-grey">Coming soon</p>

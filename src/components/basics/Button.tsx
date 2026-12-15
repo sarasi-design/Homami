@@ -1,16 +1,17 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import clsx from 'clsx'
+import { ICON_STROKE } from './Icon'
 
 /**
  * Button — Figma "Button" (105:8598)
  *
  * Variant names map to the Figma "Stile" property:
  *   primary = Default (sage) · dark = Dark · neutral = Neutral · outline = Outline · ghost = Ghost
- * Sizes (Oct 2026, after review in Storybook) — shared with IconButton so heights line up:
- *   medium 44px — default; main actions, banners, bottom of screens
- *   small  36px — inside cards, e.g. the Add to Circle / Chat pair
- *   xsmall 30px — inline actions in dense rows, e.g. "Set price"; 14px text
+ * Sizes (Dec 14, 2026: a step bigger, they felt small on phones; was 44 / 36 / 30):
+ *   medium 48px, 20px icon — default; main actions, banners, bottom of screens
+ *   small  40px — inside cards, e.g. the Add to Circle / Chat pair (IconButton small matches)
+ *   xsmall 32px — inline actions in dense rows, e.g. "Set price"; 14px text; tap area extended invisibly to 44px
  * Buttons fit their text; they only stretch when fullWidth is set.
  */
 export type ButtonVariant = 'primary' | 'dark' | 'neutral' | 'outline' | 'ghost'
@@ -58,9 +59,9 @@ const base =
 export type ButtonSize = 'medium' | 'small' | 'xsmall'
 
 const sizeClasses: Record<ButtonSize, { box: string; text: string; icon: number }> = {
-  medium: { box: 'h-[44px] px-[20px] gap-s', text: 'text-body-bold', icon: 24 },
-  small: { box: 'h-[36px] px-l gap-s', text: 'text-body-bold', icon: 20 },
-  xsmall: { box: 'h-[30px] px-m gap-xs', text: 'text-label-bold', icon: 16 },
+  medium: { box: 'h-[48px] px-xl gap-s', text: 'text-body-bold', icon: 20 },
+  small: { box: 'h-[40px] px-l gap-s', text: 'text-body-bold', icon: 20 },
+  xsmall: { box: 'h-[32px] px-m gap-xs after:absolute after:-inset-y-[6px] after:inset-x-0 after:content-[""]', text: 'text-label-bold', icon: 16 },
 }
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -93,9 +94,9 @@ export function Button({
       className={clsx(base, s.box, s.text, variantClasses[variant], fullWidth ? 'w-full' : 'w-fit', className)}
       {...rest}
     >
-      {IconLeft && <IconLeft size={s.icon} strokeWidth={1} absoluteStrokeWidth aria-hidden />}
+      {IconLeft && <IconLeft size={s.icon} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden />}
       <span>{children}</span>
-      {IconRight && <IconRight size={s.icon} strokeWidth={1} absoluteStrokeWidth aria-hidden />}
+      {IconRight && <IconRight size={s.icon} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden />}
     </button>
   )
 }
@@ -103,16 +104,16 @@ export function Button({
 /**
  * IconButton — icon-only buttons are perfect circles (Oct 2026 decision).
  * The icon sits in a square 1:1 box with fully round corners. Same size names as Button:
- *   medium 44px circle, 24px icon — header icons; matches the 44px avatar
- *   small  36px circle, 20px icon — actions inside cards
- *   xsmall 30px circle, 16px icon — badges, e.g. the camera on a photo; tap area extended invisibly to 46px
+ *   medium 44px circle, 24px icon — header icons; matches the 44px avatar (stays 44 when Button medium went to 48)
+ *   small  40px circle, 20px icon — actions inside cards, same height as a small Button
+ *   xsmall 32px circle, 16px icon — badges, e.g. the camera on a photo; tap area extended invisibly to 46px
  */
 export type IconButtonSize = ButtonSize
 
 const iconSizes: Record<IconButtonSize, { box: string; icon: number }> = {
   medium: { box: 'size-[44px]', icon: 24 },
-  small: { box: 'size-[36px]', icon: 20 },
-  xsmall: { box: 'size-[30px] after:absolute after:-inset-[8px] after:content-[""]', icon: 16 },
+  small: { box: 'size-[40px]', icon: 20 },
+  xsmall: { box: 'size-[32px] after:absolute after:-inset-[7px] after:content-[""]', icon: 16 },
 }
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -141,7 +142,7 @@ export function IconButton({
       className={clsx(base, 'shrink-0 p-0', s.box, variantClasses[variant], className)}
       {...rest}
     >
-      <Icon size={s.icon} strokeWidth={1} absoluteStrokeWidth aria-hidden className="shrink-0" />
+      <Icon size={s.icon} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden className="shrink-0" />
     </button>
   )
 }

@@ -3,6 +3,7 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes, ReactNode } from 'rea
 import type { LucideIcon } from 'lucide-react'
 import { Eye, EyeOff } from 'lucide-react'
 import clsx from 'clsx'
+import { ICON_STROKE } from './Icon'
 
 /**
  * TextInput — Figma "InputText" (72:7839)
@@ -131,7 +132,7 @@ export function TextInput({
         {Icon && (
           <Icon
             size={24}
-            strokeWidth={1} absoluteStrokeWidth
+            strokeWidth={ICON_STROKE} absoluteStrokeWidth
             aria-hidden
             className="pointer-events-none absolute right-m top-1/2 -translate-y-1/2 text-dark-grey"
           />
@@ -148,7 +149,7 @@ export function TextInput({
               'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary-sage',
             )}
           >
-            <ActionIcon size={24} strokeWidth={1} absoluteStrokeWidth aria-hidden />
+            <ActionIcon size={24} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden />
           </button>
         )}
       </div>

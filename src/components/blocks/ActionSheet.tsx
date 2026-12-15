@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import clsx from 'clsx'
+import { ICON_STROKE } from '../basics/Icon'
 
 /**
  * ActionSheet — a small menu that slides up from the bottom of the screen, for actions that
@@ -62,7 +63,7 @@ export function ActionSheet({ open, onClose, label, actions }: ActionSheetProps)
                 }}
                 className={clsx(row, a.danger ? 'text-error' : 'text-dark-grey')}
               >
-                {a.icon && <a.icon size={24} strokeWidth={1} absoluteStrokeWidth aria-hidden />}
+                {a.icon && <a.icon size={24} strokeWidth={ICON_STROKE} absoluteStrokeWidth aria-hidden />}
                 {a.label}
               </button>
             </li>

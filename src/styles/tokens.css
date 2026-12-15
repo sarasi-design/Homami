@@ -22,7 +22,8 @@
   /* Colours: neutral */
   --color-surface: #ffffff;
   --color-light-grey: #f2f1ee;
-  --color-soft-grey: #cccbc9;
+  /* Darker since Dec 14, 2026 (was #cccbc9): 1px borders almost vanished on phone screens */
+  --color-soft-grey: #b5b4b1;
   --color-medium-grey: #666664;
   --color-dark-grey: #262625;
 
@@ -85,9 +86,10 @@
   font-weight: 600;
   line-height: 1.3;
 }
+/* Medium since Dec 3, 2026 (Sara), matching Figma; the code had stayed at 400 until Dec 14 */
 @utility text-title {
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.3;
 }
 @utility text-heading-name {
@@ -116,19 +118,20 @@
   font-weight: 600;
   line-height: 1.3;
 }
+/* Small text: 14px and weight 450 since Dec 14, 2026 (was 13px / 400): too small and light on phones */
 @utility text-label-light {
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 450;
   line-height: 20px;
 }
 @utility text-caption {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 450;
   line-height: 1.3;
 }
 @utility text-overline {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 450;
   line-height: 1.3;
   text-transform: uppercase;
 }
