@@ -743,3 +743,15 @@ const MEDIA = {
     window.addEventListener('resize', syncStripHeight);
   }
 }
+
+// "Back to top": the chevron nudges up twice when the footer comes into view (Sara, Dec 28). Not for people who turned motion off.
+(() => {
+  const link = document.querySelector('.to-top');
+  if (!link || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    link.classList.add('nudge');
+    io.disconnect();
+  }, { threshold: 1 });
+  io.observe(link);
+})();
