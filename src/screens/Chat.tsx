@@ -106,7 +106,7 @@ export function ChatThread({ me, person, messages, showBookingTips, error, onSen
   ) : null
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-surface">
+    <div className="mx-auto flex h-[calc(100dvh-var(--demo-strip,0px))] w-full max-w-[480px] flex-col bg-surface">
       <Header onBack={onBack} middle={header} />
       <div className="flex flex-1 flex-col gap-s overflow-y-auto px-l pt-s pb-l" aria-live="polite">
         {person === null ? (

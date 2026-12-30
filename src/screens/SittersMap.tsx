@@ -67,7 +67,7 @@ export function SittersMap({ sitters, me, onLocate, onForget, onOpenSitter, onBa
     )
   }
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-surface">
+    <main className="mx-auto flex h-[calc(100dvh-var(--demo-strip,0px))] w-full max-w-[480px] flex-col bg-surface">
       <Header title="Pet sitters near you" onBack={onBack} />
       <div className="relative min-h-[240px] flex-1">
         <SitterMap className="h-full" sitters={sitters ?? []} me={me} selectedId={selected?.id} onSelect={setPicked} />
