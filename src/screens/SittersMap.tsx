@@ -12,11 +12,12 @@ import { locationNeedsUpdate, nearCountLabel } from '../lib/location'
 
 /**
  * Pet sitters near you — a map (Sara, Nov 15, 2026; database script 21), opened from the Sitters filter on Home.
- *   "4 pet sitters near you", the map with each sitter's photo at their rough spot, and under it the card of the
- *   sitter you tapped (the same card as on the wall), which opens their profile.
- *   Without your location: the sitters still show, with "Use my location" to see who's near you.
+ * Since Dec 30, 2026 the map fills the screen, in Homami's colours, edge to edge:
+ *   tap a sitter's photo → their card (the same as on the wall) floats over the map and opens their profile;
+ *   tap the empty map → the card goes away.
+ *   Under the map, a short strip: "4 pet sitters near you", "Only your rough area is kept" and Remove my location.
+ *   Without your location: the sitters still show, and the strip offers "Use my location".
  *   Before database script 21: a note saying so.
- *   With your location: "Only your rough area is kept" and Remove my location (Nov 15, 2026).
  */
 export interface SittersMapProps {
   /** undefined while loading · null before database script 21 */
@@ -33,7 +34,7 @@ export function SittersMap({ sitters, me, onLocate, onForget, onOpenSitter, onBa
   const [picked, setPicked] = useState<string | null>(null)
   const [finding, setFinding] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
-  const selected = sitters?.find((s) => s.id === picked) ?? sitters?.[0] ?? null
+  const selected = sitters?.find((s) => s.id === picked) ?? null
   const nearCount = sitters?.filter((s) => s.near).length ?? 0
   const forget = async () => {
     if (!onForget) return
@@ -55,43 +56,44 @@ export function SittersMap({ sitters, me, onLocate, onForget, onOpenSitter, onBa
       setFinding(false)
     }
   }
-  return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-surface">
-      <Header title="Pet sitters near you" onBack={onBack} />
-      <div className="flex flex-1 flex-col gap-l px-l pt-s pb-[40px]">
-        {sitters === null ? (
+  if (sitters === null) {
+    return (
+      <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-surface">
+        <Header title="Pet sitters near you" onBack={onBack} />
+        <div className="px-l pt-s">
           <Note title="The map is almost ready">{locationNeedsUpdate}</Note>
-        ) : (
-          <>
-            {me ? (
-              <div className="flex flex-col">
-                <p className="text-body-bold text-dark-grey" aria-live="polite">
-                  {sitters === undefined ? 'Looking for pet sitters…' : nearCountLabel(nearCount)}
-                </p>
-                <p className="text-label text-medium-grey">
-                  Only your rough area is kept, never your address.{' '}
-                  {onForget && <TextLink onClick={forget}>Remove my location</TextLink>}
-                </p>
-                {problem && <p className="text-caption text-error">{problem}</p>}
-              </div>
-            ) : (
-              <Note title="See who’s near you">
-                <span className="flex flex-col gap-s">
-                  Add your location to see how far each pet sitter is. Only your rough area is kept, never your address.
-                  <Button variant="dark" size="small" iconLeft={LocateFixed} className="self-start" disabled={finding} aria-busy={finding || undefined} onClick={locate}>
-                    {finding ? 'Finding you…' : 'Use my location'}
-                  </Button>
-                  {problem && <span className="text-caption text-error">{problem}</span>}
-                </span>
-              </Note>
-            )}
-            <SitterMap className="h-[min(56dvh,460px)]" sitters={sitters ?? []} me={me} selectedId={selected?.id} onSelect={setPicked} />
-            {sitters?.length === 0 && (
-              <p className="text-label text-medium-grey">No pet sitters have added their area yet. They’ll show up here as they do.</p>
-            )}
-            {selected && <SitterPostCard {...selected.card} bare onOpen={() => onOpenSitter(selected.id)} />}
-          </>
+        </div>
+      </main>
+    )
+  }
+  return (
+    <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-surface">
+      <Header title="Pet sitters near you" onBack={onBack} />
+      <div className="relative min-h-[240px] flex-1">
+        <SitterMap className="h-full" sitters={sitters ?? []} me={me} selectedId={selected?.id} onSelect={setPicked} />
+        {selected && (
+          <div className="absolute inset-x-l bottom-xl z-10 rounded-card shadow-nav motion-safe:animate-[sheet-up_200ms_ease-out]" key={selected.id}>
+            <SitterPostCard {...selected.card} onOpen={() => onOpenSitter(selected.id)} />
+          </div>
         )}
+      </div>
+      <div className="flex shrink-0 flex-col px-l pt-xs pb-[max(12px,env(safe-area-inset-bottom))]">
+        <div className="flex min-h-[44px] items-center justify-between gap-m">
+          <p className="text-body-bold text-dark-grey" aria-live="polite">
+            {!me ? 'See who’s near you' : sitters === undefined ? 'Looking for pet sitters…' : nearCountLabel(nearCount)}
+          </p>
+          {me && onForget && <TextLink onClick={forget}>Remove my location</TextLink>}
+          {!me && (
+            <Button variant="dark" size="xsmall" iconLeft={LocateFixed} className="shrink-0" disabled={finding} aria-busy={finding || undefined} onClick={locate}>
+              {finding ? 'Finding you…' : 'Use my location'}
+            </Button>
+          )}
+        </div>
+        <p className="text-caption text-medium-grey">
+          Only your rough area is kept, never your address.
+        </p>
+        {problem && <p className="text-caption text-error">{problem}</p>}
+        {sitters?.length === 0 && <p className="text-caption text-medium-grey">No pet sitters have added their area yet. They’ll show up here as they do.</p>}
       </div>
     </main>
   )

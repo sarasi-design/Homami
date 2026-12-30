@@ -6,6 +6,13 @@ What we decided, when, and why. Newest first. Each entry names where it lives in
 
 ---
 
+## 2026-12-30 · The map of pet sitters: bigger, in Homami's colours
+Sara: a nicer map and an easier page, taking Idealista's full-screen map as inspiration.
+- **The map fills the screen**, edge to edge. A sitter's card floats over it when you tap their photo, and goes away when you tap the map.
+- **Homami's colours**: light grey land, white roads, sage parks, pale blue sea, so the sitters stand out. The pictures still come from OpenStreetMap, free; the app repaints them on the phone (`src/lib/mapColours.ts`).
+- **Only zoom buttons on the map.** Left out on purpose (Sara: too much): drawing an area, search, filters, a distance slider.
+- **Where it lives:** `src/screens/SittersMap.tsx`, `src/components/blocks/SitterMap.tsx`.
+
 ## 2026-12-15 · A demo to test Homami with friends (/demo/)
 Sara: the real app is empty, so she can't see what's missing and testers see nothing. A separate demo, never mixed with real people.
 - **Same app, pretend backend inside the browser** (`src/demo/backend.ts`). Nothing reaches Supabase or Stripe: no accounts, messages, emails or payments. Each tester has their own copy, kept on their phone until they tap **Start over**.
