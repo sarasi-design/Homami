@@ -93,7 +93,8 @@ export default function App() {
   }
   if (isDemo && session) {
     return (
-      <>
+      // The strip is 44px tall: full-screen pages (chat, map) leave room for it
+      <div className="[--demo-strip:44px]">
         <DemoBanner
           onFeedback={() => sendDemoFeedback(session.user.email?.split('@')[0])}
           onStartOver={async () => {
@@ -106,7 +107,7 @@ export default function App() {
         <Suspense fallback={null}>
           <LoggedIn key={session.user.id} session={session} onLoggedOut={() => setScreen({ name: 'login' })} />
         </Suspense>
-      </>
+      </div>
     )
   }
 
