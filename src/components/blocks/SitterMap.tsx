@@ -2,14 +2,20 @@ import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import clsx from 'clsx'
+import { Minus, Plus } from 'lucide-react'
+import { IconButton } from '../basics/Button'
+import { hexToRgb, repaint } from '../../lib/mapColours'
+import type { MapPalette, Rgb } from '../../lib/mapColours'
 
 /**
  * SitterMap — pet sitters on a map, each a round photo pin at their rough spot (about 1 km, never an address).
- * Sara, Nov 15, 2026 (database script 21). OpenStreetMap tiles through Leaflet.
+ * Sara, Nov 15, 2026 (database script 21); new look Dec 30, 2026. OpenStreetMap tiles through Leaflet, repainted in
+ * Homami's colours (src/lib/mapColours.ts), so the sitters stand out and the roads don't.
  *   You: a soft sage circle about 1 km wide ("you're around here"), never a precise dot.
- *   A sitter: their photo (or first letter) in a white ring with a sage border; the chosen one gets a dark ring and comes forward.
+ *   A sitter: their photo (or first letter) in a white ring. The chosen one is bigger, with a dark sage ring.
  *   Two sitters in the same spot are spread a little apart so both can be tapped.
- * Tapping a pin calls `onSelect`; the screen shows that sitter's card under the map.
+ * Zoom: round white + and − buttons in the top-right corner (pinching works too).
+ * Tapping a pin calls `onSelect`; tapping the empty map calls it with null.
  */
 export interface MapSitter {
   id: string
@@ -24,31 +30,76 @@ export interface SitterMapProps {
   /** Your rough location, if you've added it */
   me?: { lat: number; lng: number } | null
   selectedId?: string | null
-  onSelect?: (id: string) => void
+  onSelect?: (id: string | null) => void
   className?: string
 }
 
 const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || undefined
 
+/** The map's colours, from the design tokens; Soft sage and Bubble blue are softened with their pale pair */
+function palette(): MapPalette {
+  const c = (name: string) => hexToRgb(token(`--color-${name}`) ?? '#ffffff')
+  const half = (a: Rgb, b: Rgb) => a.map((v, i) => (v + b[i]) / 2) as Rgb
+  return {
+    land: c('light-grey'),
+    road: c('surface'),
+    edge: c('soft-grey'),
+    text: c('medium-grey'),
+    park: half(c('soft-sage'), c('light-sage')),
+    hill: half(half(c('soft-sage'), c('light-sage')), c('soft-sage')),
+    water: half(c('bubble-blue'), c('pale-bubble')),
+    deepWater: c('bubble-blue'),
+  }
+}
+
+/** OpenStreetMap's pictures, repainted. If the browser won't let us repaint one, it shows as it came. */
+const HomamiTiles = L.GridLayer.extend({
+  createTile(this: L.GridLayer & { seen?: Map<number, Rgb>; colours?: MapPalette }, { x, y, z }: L.Coords, done: L.DoneCallback) {
+    const tile = document.createElement('canvas')
+    tile.width = tile.height = 256
+    const colours = (this.colours ??= palette())
+    const seen = (this.seen ??= new Map())
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      const ctx = tile.getContext('2d', { willReadFrequently: true })
+      if (!ctx) return done(new Error('No canvas'), tile)
+      ctx.drawImage(img, 0, 0, 256, 256)
+      try {
+        const picture = ctx.getImageData(0, 0, 256, 256)
+        repaint(picture.data, colours, seen)
+        ctx.putImageData(picture, 0, 0)
+      } catch {
+        // Not allowed to read this picture: it keeps its own colours
+      }
+      done(undefined, tile)
+    }
+    img.onerror = () => done(new Error('Map picture missing'), tile)
+    img.src = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
+    return tile
+  },
+}) as unknown as new (options: L.GridLayerOptions) => L.GridLayer
+
 function pin(s: MapSitter, selected: boolean) {
-  const el = document.createElement('span')
-  el.className = clsx(
-    'flex size-[44px] items-center justify-center overflow-hidden rounded-full border-2 bg-light-sage text-body-bold text-dark-sage shadow-nav',
-    selected ? 'border-dark-sage outline-2 outline-dark-sage' : 'border-primary-sage',
+  const size = selected ? 60 : 48
+  const face = document.createElement('span')
+  face.className = clsx(
+    'flex size-full items-center justify-center overflow-hidden rounded-full bg-light-sage text-body-bold text-dark-sage shadow-nav',
+    selected ? 'border-[3px] border-dark-sage' : 'border-[3px] border-surface',
   )
   if (s.photoUrl) {
     const img = document.createElement('img')
     img.src = s.photoUrl
     img.alt = ''
     img.className = 'size-full object-cover'
-    el.append(img)
+    face.append(img)
   } else {
-    el.textContent = s.name.slice(0, 1).toUpperCase()
+    face.textContent = s.name.slice(0, 1).toUpperCase()
   }
-  return L.divIcon({ html: el, className: '', iconSize: [44, 44], iconAnchor: [22, 22] })
+  return L.divIcon({ html: face, className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2] })
 }
 
-/** Sitters sharing a spot get spread around it (about 700 m, so both pins show) */
+/** Sitters sharing a spot get spread around it (about 1 km, so both pins show) */
 function spread(sitters: MapSitter[]) {
   const seen = new Map<string, number>()
   return sitters.map((s) => {
@@ -57,7 +108,7 @@ function spread(sitters: MapSitter[]) {
     seen.set(key, n + 1)
     if (n === 0) return s
     const angle = (n * 2 * Math.PI) / 6
-    return { ...s, lat: s.lat + 0.006 * Math.sin(angle), lng: s.lng + 0.008 * Math.cos(angle) }
+    return { ...s, lat: s.lat + 0.01 * Math.sin(angle), lng: s.lng + 0.012 * Math.cos(angle) }
   })
 }
 
@@ -71,15 +122,21 @@ export function SitterMap({ sitters, me, selectedId, onSelect, className }: Sitt
   // The map itself, once
   useEffect(() => {
     if (!box.current) return
-    const m = L.map(box.current, { zoomControl: true, attributionControl: true })
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const m = L.map(box.current, { zoomControl: false, attributionControl: true })
+    m.attributionControl.setPrefix(false)
+    new HomamiTiles({
       maxZoom: 16,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(m)
     m.setView([40, -3.7], 5)
     map.current = m
     layer.current = L.layerGroup().addTo(m)
+    m.on('click', () => pick.current?.(null))
+    // The map fills whatever room the screen gives it
+    const resized = new ResizeObserver(() => m.invalidateSize({ pan: false }))
+    resized.observe(box.current)
     return () => {
+      resized.disconnect()
       m.remove()
       map.current = null
     }
@@ -92,7 +149,7 @@ export function SitterMap({ sitters, me, selectedId, onSelect, className }: Sitt
     const m = map.current
     if (!m) return
     if (me) m.setView([me.lat, me.lng], 12)
-    else if (sitters.length) m.fitBounds(L.latLngBounds(sitters.map((s) => [s.lat, s.lng])), { padding: [40, 40], maxZoom: 12 })
+    else if (sitters.length) m.fitBounds(L.latLngBounds(sitters.map((s) => [s.lat, s.lng])), { paddingTopLeft: [40, 40], paddingBottomRight: [84, 40], maxZoom: 12 })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when you or the list change, not on every new array
   }, [meKey, sittersKey])
 
@@ -113,5 +170,21 @@ export function SitterMap({ sitters, me, selectedId, onSelect, className }: Sitt
     }
   }, [sitters, me, selectedId])
 
-  return <div ref={box} role="region" aria-label="Map of pet sitters" className={clsx('isolate z-0 w-full overflow-hidden rounded-card', className)} />
+  // The one you picked never hides behind its card or the edge
+  useEffect(() => {
+    const s = spread(sitters).find((x) => x.id === selectedId)
+    if (s) map.current?.panInside([s.lat, s.lng], { paddingTopLeft: [48, 48], paddingBottomRight: [72, 260] })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when you pick someone
+  }, [selectedId])
+
+  const button = 'bg-surface shadow-nav'
+  return (
+    <div className={clsx('relative isolate z-0 w-full overflow-hidden', className)}>
+      <div ref={box} role="region" aria-label="Map of pet sitters" className="absolute inset-0 z-0 bg-light-grey! font-sans [&_.leaflet-control-attribution]:text-[11px]" />
+      <div className="absolute top-l right-l z-10 flex flex-col gap-s">
+        <IconButton icon={Plus} label="Zoom in" className={button} onClick={() => map.current?.zoomIn()} />
+        <IconButton icon={Minus} label="Zoom out" className={button} onClick={() => map.current?.zoomOut()} />
+      </div>
+    </div>
+  )
 }
